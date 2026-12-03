@@ -158,6 +158,8 @@ PROFILE_DISPLAY_NAMES: dict[str, str] = {
     "nikon_z9": "Nikon Z 9",
     "nikon_z5_ii": "Nikon Z 5 II",
     "leica_m11": "Leica M11 60MP",
+    "leica_ma_hammertone": "Leica M-A Hammertone",
+    "leica_m11p_hammertone": "Leica M11-P Hammertone 60MP",
     "leica_m6_analog": "Leica M6 Classic 35mm",
     "leica_q3_monochrom": "Leica Q3 Monochrom",
     "leica_sl2": "Leica SL2",
@@ -459,6 +461,30 @@ DEFAULT_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "lighting": "Natural Available Ambient Light with Deep Natural Shadow Gradients",
         "framing": "intimate reportage medium portrait",
         "angle": "eye-level photojournalist",
+        "medium_type": "35mm_rangefinder_digital",
+    },
+    "leica_ma_hammertone": {
+        "lens": "Leica Summilux-M 50mm f/1.4 ASPH Silver Anodized Chrome Edition",
+        "aperture": "f/2.8",
+        "dof": "Pure mechanical 35mm rangefinder silver halide film depth with tactile micro-contrast and Ernst Leitz Wetzlar optical glow",
+        "aspect_ratio": "3:2",
+        "film_stock": "portra_400",
+        "lighting_key": "window_daylight",
+        "lighting": "Available Ambient Daylight with Authentic Mechanical 35mm Film Falloff",
+        "framing": "intimate rangefinder artisan portrait",
+        "angle": "eye-level optical rangefinder",
+        "medium_type": "35mm_rangefinder_analog",
+    },
+    "leica_m11p_hammertone": {
+        "lens": "Leica APO-Summicron-M 50mm f/2 ASPH",
+        "aperture": "f/2.8",
+        "dof": "60MP Triple Resolution RAW (60MP/36MP/18MP) zero-AA rangefinder acuity with coincident-image manual focus precision",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "architectural_skylight",
+        "lighting": "Apochromatic Natural Daylight with Clean Shadow Gradation and Minimalist -P Fidelity",
+        "framing": "three-quarter rangefinder editorial portrait",
+        "angle": "eye-level optical rangefinder",
         "medium_type": "35mm_rangefinder_digital",
     },
     "leica_m6_analog": {
@@ -1067,15 +1093,15 @@ class PromptIntelligenceEngine:
                 score += 35.0  # Flagship medium format resolves unmatched skin and fabric
             elif profile_id in ("sony_a7r_vi", "nikon_d850", "canon_eos_5d_iv"):
                 score += 33.0  # 66.8MP Stacked Full-Frame & Flagship Full-Frame DSLRs
-            elif profile_id in ("canon_eos_r5_ii", "nikon_z9", "leica_sl3_p", "leica_m11", "sony_a7c_ii", "canon_eos_5d_iii", "pentax_k1_ii", "nikon_d780"):
+            elif profile_id in ("canon_eos_r5_ii", "nikon_z9", "leica_sl3_p", "leica_m11", "leica_m11p_hammertone", "sony_a7c_ii", "canon_eos_5d_iii", "pentax_k1_ii", "nikon_d780"):
                 score += 25.0
-            elif profile_id in ("pentax_67ii", "contax_645", "hasselblad_500cm", "mamiya_rz67"):
+            elif profile_id in ("pentax_67ii", "contax_645", "hasselblad_500cm", "mamiya_rz67", "leica_ma_hammertone"):
                 score += 30.0  # Analog character portraits
             elif profile_id in ("panasonic_lumix_g97", "nikon_z50_ii", "fujifilm_x_e5", "canon_eos_250d", "nikon_d3500"):
                 score += 25.0  # Tactile artisan/travel/everyday documentary
 
         elif intent.primary_genre == "street":
-            if profile_id in ("leica_m11", "leica_m6_analog", "ricoh_gr_iv", "fujifilm_gfx100rf", "fujifilm_x_e5"):
+            if profile_id in ("leica_m11", "leica_m11p_hammertone", "leica_ma_hammertone", "leica_m6_analog", "ricoh_gr_iv", "fujifilm_gfx100rf", "fujifilm_x_e5"):
                 score += 40.0
             elif profile_id in ("contax_t2", "nikon_fm2", "leica_q3_monochrom", "canon_powershot_g7x_iii", "sony_a7c_ii", "nikon_z50_ii", "canon_eos_850d", "canon_eos_250d"):
                 score += 35.0
@@ -1219,6 +1245,12 @@ class PromptIntelligenceEngine:
                 score += 60.0
         elif any(k in prompt_lower for k in ["sony venice 6k", "venice 1", "mpc-3610", "base iso 500"]):
             if profile_id == "sony_venice":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["leica m-a", "m-a hammertone", "hammertone m-a", "ernst leitz"]):
+            if profile_id == "leica_ma_hammertone":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["leica m11-p", "leica m-11p", "m11-p", "m-11p", "m-11 p", "triple resolution raw", "2.4m dot", "hammertone"]):
+            if profile_id == "leica_m11p_hammertone":
                 score += 60.0
 
         return score

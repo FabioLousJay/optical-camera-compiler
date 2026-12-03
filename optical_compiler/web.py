@@ -1229,6 +1229,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <option value="cam_leica_m11_noctilux_75mm">Leica M11 60MP // Noctilux-M 75mm f/1.25 ASPH (Cellist Velvet Bokeh Intermission)</option>
             <option value="cam_leica_m11_summicron_90mm">Leica M11 60MP // APO-Summicron-M 90mm f/2 ASPH (Rain-Slicked Boulevard Flaneur)</option>
             <option value="cam_leica_m11_summilux_35mm_asph_ii">Leica M11 60MP // Summilux-M 35mm f/1.4 ASPH II (Latin Quarter Photojournalist)</option>
+            <option value="cam_leica_ma_hammertone_film">Leica M-A Hammertone (£5,700) // Summilux-M 50mm f/1.4 Silver Chrome (1960s M-D Heritage Analog)</option>
+            <option value="cam_leica_m11p_hammertone_digital">Leica M11-P Hammertone (£8,500) // APO-Summicron-M 50mm f/2 (60MP Triple-Res Rangefinder)</option>
           </optgroup>
 
           <optgroup label="🦅 Wildlife & Extreme Telephoto Systems">
@@ -2673,6 +2675,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         "Leica Elmarit-M 28mm f/2.8 (Compact Street)",
         "Leica Tele-Elmarit-M 90mm f/2.8 'Fat Elmarit'"
       ],
+      leica_ma_hammertone: [
+        "Leica Summilux-M 50mm f/1.4 ASPH Silver Anodized Chrome Edition",
+        "Leica APO-Summicron-M 50mm f/2 ASPH Silver Chrome (Benchmark Micro-Contrast)",
+        "Leica Summilux-M 35mm f/1.4 Pre-ASPH 'Steel Rim' (Classic Film Character)",
+        "Leica Summicron-M 50mm f/2 Dual-Range (Ernst Leitz Mechanical Classic)",
+        "Leica Summicron-M 28mm f/2 ASPH (35mm Street & Documentary)"
+      ],
+      leica_m11p_hammertone: [
+        "Leica APO-Summicron-M 50mm f/2 ASPH (60MP Triple-Res Benchmark)",
+        "Leica Summilux-M 50mm f/1.4 ASPH Silver Anodized Chrome Edition",
+        "Leica Summilux-M 35mm f/1.4 ASPH FLE II (Reportage Coincident-Focus Classic)",
+        "Leica Noctilux-M 50mm f/0.95 ASPH (The King of Light)",
+        "Leica APO-Summicron-M 90mm f/2 ASPH (Telephoto Micro-Contrast Prime)"
+      ],
       arri_alexa_35: [
         "Cooke S4/i 50mm T2.0 Cine Prime ('The Cooke Look')",
         "ARRI Signature Prime 47mm T1.8 (Organic Warm Skin Tones)",
@@ -3124,6 +3140,34 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         mood: "The King of Light, dreamy subject isolation, luminous specular falloff",
         timeWeather: "night_city",
         lighting: "tungsten_candle",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_leica_ma_hammertone_film: {
+        profile: "leica_ma_hammertone",
+        lens: "Leica Summilux-M 50mm f/1.4 ASPH Silver Anodized Chrome Edition",
+        aperture: "f/2.8",
+        subject: "Clockmaker inspecting brass pocket-watch escapement at sunlit oak workbench in classic German workshop",
+        framing: "intimate medium environmental artisan portrait",
+        environment: "minimalist historic studio bench with diffused window light, loupe, and brushed steel tools",
+        wardrobe: "charcoal wool waistcoat over crisp off-white cotton shirt with rolled sleeves",
+        mood: "Leica M-A Hammertone Special Edition (£5,700) pure mechanical 35mm analogue film discipline, 1960s M-D heritage finish, honest silver halide grain and timeless micro-contrast",
+        timeWeather: "overcast",
+        lighting: "window_daylight",
+        filmStock: "portra_400",
+        aspectRatio: "3:2"
+      },
+      cam_leica_m11p_hammertone_digital: {
+        profile: "leica_m11p_hammertone",
+        lens: "Leica APO-Summicron-M 50mm f/2 ASPH (60MP Triple-Res Benchmark)",
+        aperture: "f/2.8",
+        subject: "Architectural curator examining cast concrete stair geometry inside quiet modernist gallery at afternoon light",
+        framing: "three-quarter rangefinder editorial portrait",
+        environment: "minimalist concrete gallery atrium with clean geometric shadows and warm oak handrail",
+        wardrobe: "tailored heather-gray cashmere turtleneck and matte slate trousers",
+        mood: "Leica M11-P Hammertone Special Edition (£8,500) 60MP/36MP/18MP Triple Resolution RAW clarity, coincident-image rangefinder precision, 1960s M-D Hammertone heritage craft",
+        timeWeather: "overcast",
+        lighting: "architectural_skylight",
         filmStock: "digital_raw",
         aspectRatio: "3:2"
       },

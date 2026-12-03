@@ -1,0 +1,72 @@
+{
+  "profile_id": "leica_m11p_hammertone",
+  "title": "Leica M11-P Special Edition 'Hammertone' 60MP Rangefinder",
+  "schema_version": "2.0",
+  "purpose": "Special edition Hammertone Leica M11-P 60MP digital rangefinder (£8,500) combining minimalist red-dot-free styling in the heritage 1960s M-D Hammertone finish with Triple Resolution RAW capture (60MP / 36MP / 18MP), coincident-image manual rangefinder focusing, and a 2.4m-dot 3-inch touchscreen.",
+  "hardware_reference": {
+    "edition": "Special Edition 'Hammertone' Leica",
+    "finish": "Hammertone textured gray-silver finish designed for minimalist aesthetic (previously used on just 10 Leica M-D cameras from the 1960s, requiring meticulous craftsmanship)",
+    "camera_type": "60MP Full-Frame Digital Rangefinder",
+    "triple_resolution_raw": [
+      "60MP (DNG)",
+      "36MP (DNG)",
+      "18MP (DNG)"
+    ],
+    "focusing": "Manual focus via coincident-image optical rangefinder",
+    "display": "2.4m dot, 3-inch touchscreen LCD",
+    "launch_price_gbp": 8500
+  },
+  "sensor_and_optics": {
+    "camera_system": "Leica M11-P Special Edition 'Hammertone' (60MP Digital Rangefinder, £8,500)",
+    "sensor_type": "Full-Frame 35mm BSI CMOS with Triple Resolution RAW Capture (60MP / 36MP / 18MP) & Zero Optical Low-Pass Filter",
+    "sensor_dimensions": "36x24mm full-frame BSI CMOS sensor",
+    "full_frame_equivalent": "50mm / 35mm native full-frame M-mount optical projection",
+    "lens": "Leica APO-Summicron-M 50mm f/2 ASPH",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "ISO 64 native base sensitivity (Triple Resolution 60MP / 36MP / 18MP 14-bit DNG RAW)",
+    "dynamic_range": "15 stops dynamic range with natural highlight headroom and shadow recovery",
+    "shutter": "Mechanical & electronic shutter (coincident-image optical rangefinder manual focus + 2.4m-dot 3-inch touchscreen review)"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Available natural ambient daylight, north-window bounce, or restrained architectural tungsten",
+    "light_transport": "Apochromatic Leica light fidelity with seamless tonal transitions, deep clean shadow gradation, and zero synthetic contrast halos"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "60MP non-AA BSI CMOS clarity preserving authentic epidermal skin pores, subtle vellus hair, and micro-relief without digital edge halos",
+      "Signature Leica 3D micro-contrast between subtle tonal steps across matte fabrics, brushed metal, and natural skin",
+      "Clean low-ISO 14-bit tonal smoothness maintaining natural color separation in highlights and deep shadows"
+    ],
+    "depth_and_optics": [
+      "Precise coincident-image manual rangefinder plane focus on near iris and eyelashes with smooth gradual M-glass focus falloff",
+      "Apochromatic edge-to-edge clarity eliminating longitudinal chromatic fringes on metallic jewelry and highlights",
+      "Authentic manual-focus optical perspective free from electronic distortion warping"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "purple fringing",
+      "aggressive denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "airbrushed skin",
+      "plastic poreless skin",
+      "glamour retouching",
+      "computational bokeh",
+      "beauty filter glow",
+      "clipped digital highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "fused limbs",
+      "asymmetrical pupil dilation",
+      "deformed facial features"
+    ]
+  },
+  "execution_directive": "Enforce Leica M11-P Special Edition 'Hammertone' 60MP Triple Resolution RAW digital rangefinder capture: coincident-image manual focus, zero-AA optical micro-contrast, apochromatic cleanliness, and authentic un-smoothed skin texture."
+}

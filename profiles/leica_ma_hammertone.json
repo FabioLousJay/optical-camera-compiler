@@ -1,0 +1,68 @@
+{
+  "profile_id": "leica_ma_hammertone",
+  "title": "Leica M-A Special Edition 'Hammertone' 35mm Analog Rangefinder",
+  "schema_version": "2.0",
+  "purpose": "Special edition Hammertone Leica M-A pure mechanical 35mm analogue film rangefinder (£5,700). Features the distinctive speckled Hammertone finish previously used on just 10 Leica M-D cameras from the 1960s, pairing Ernst Leitz Wetzlar minimalist mechanical craftsmanship with classic 35mm silver halide film optics.",
+  "hardware_reference": {
+    "edition": "Special Edition 'Hammertone' Leica",
+    "finish": "Hammertone textured gray-silver finish requiring meticulous care and craftsmanship (heritage of just 10 Leica M-D cameras from the 1960s)",
+    "heritage_engravings": "Ernst Leitz Wetzlar Germany / top-plate M-A script engraving",
+    "camera_type": "Pure mechanical 35mm analogue film rangefinder (zero battery, zero light meter, zero LCD)",
+    "focusing": "Manual focus via coincident-image optical rangefinder",
+    "shutter": "Mechanical horizontal cloth focal-plane shutter (1s to 1/1000s + B) with mechanical thumb advance lever",
+    "launch_price_gbp": 5700
+  },
+  "sensor_and_optics": {
+    "camera_system": "Leica M-A Special Edition 'Hammertone' (Pure Mechanical 35mm Film Rangefinder, £5,700)",
+    "sensor_type": "35mm analogue film negative (36x24mm full-frame gate)",
+    "sensor_dimensions": "36x24mm 35mm film gate",
+    "full_frame_equivalent": "50mm / 35mm true full-frame rangefinder perspective",
+    "lens": "Leica Summilux-M 50mm f/1.4 ASPH Silver Anodized Chrome Edition",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "Mechanical ISO 400 (Kodak Tri-X 400 silver halide / Kodak Portra 400 color negative)",
+    "dynamic_range": "13+ stops authentic silver halide film highlight latitude and deep tactile shadows",
+    "shutter": "Pure mechanical horizontal focal-plane shutter (1s–1/1000s + B), coincident-image rangefinder manual focus"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Sunny 16 / hand-metered natural ambient daylight or practical tungsten street light",
+    "light_transport": "Honest mechanical 35mm film exposure discipline with organic specular roll-off, warm metallic chrome flare control, and natural shadow density"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Authentic silver halide film grain structure with crisp coincident-image rangefinder focal-plane lock",
+      "Honest, unretouched human skin texture preserving subtle pores, fine vellus hair, and micro-variation without digital smoothing or sharpening",
+      "Distinctive Leica M-mount micro-contrast separating metallic textures, wool weaves, and architectural patina"
+    ],
+    "depth_and_optics": [
+      "Classic German silver-chrome Summilux/Summicron focus transition with smooth 3D pop wide open to f/2.8",
+      "Gentle organic optical vignette and subtle highlight halation characteristic of mechanical 35mm cinema/still emulsions",
+      "True rectilinear optical geometry free of electronic distortion profiles"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "electronic noise smearing",
+      "EXIF-style digital crispness",
+      "HDR tone mapping"
+    ],
+    "skin_and_lighting_drift": [
+      "airbrushed skin",
+      "plastic poreless skin",
+      "beauty filter glow",
+      "computational bokeh",
+      "clipped digital whites",
+      "waxy skin"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "fused limbs",
+      "asymmetrical pupil dilation",
+      "deformed facial features"
+    ]
+  },
+  "execution_directive": "Enforce Leica M-A Special Edition 'Hammertone' pure mechanical 35mm analogue film character: coincident-image rangefinder manual focus, authentic silver halide grain, classic Ernst Leitz Wetzlar optical micro-contrast, and unretouched human skin."
+}
