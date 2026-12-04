@@ -25,6 +25,9 @@ class MidjourneyAdapter(BaseAdapter):
     target_engine = TargetEngine.MIDJOURNEY
 
     def compile(self, scene: SceneInput, profile: CameraProfile) -> CompiledPayload:
+        if scene.lean_mode:
+            return self._compile_lean(scene, profile)
+
         optics = profile.sensor_and_optics
         lighting = profile.lighting_and_exposure
         shield = profile.negative_embeddings
@@ -547,4 +550,101 @@ class MidjourneyAdapter(BaseAdapter):
             negative_prompt=negative_prompt,
             parameters=parameters,
             metadata=metadata,
+        )
+
+    def _compile_lean(self, scene: SceneInput, profile: CameraProfile) -> CompiledPayload:
+        """Compile a strict Sub-60-Word subject-first Midjourney prompt."""
+        optics = profile.sensor_and_optics
+        lighting = profile.lighting_and_exposure
+        clean_camera = optics.camera_system.split("(")[0].strip()
+        clean_lens = (scene.lens or optics.lens).split("(")[0].strip()
+        aperture_val = (scene.aperture or optics.aperture_sweet_spot).split("(")[0].strip()
+
+        # Subject/pose/expression/accessories MUST come first
+        lead_parts = []
+        if scene.framing and scene.framing.lower() not in ("not specified", "none"):
+            lead_parts.append(f"{scene.framing.strip()}, {scene.subject.strip()}")
+        else:
+            lead_parts.append(scene.subject.strip())
+        if scene.environment and scene.environment.lower() not in ("not specified", "none"):
+            lead_parts.append(f"in {scene.environment.strip()}")
+        if scene.wardrobe and scene.wardrobe.lower() not in ("not specified", "none"):
+            lead_parts.append(f"wearing {scene.wardrobe.strip()}")
+        if scene.is_monochrome:
+            lead_parts.append("monochrome B&W")
+        if scene.has_hand_lock:
+            lead_parts.append("natural 5-finger hand anatomy")
+
+        # Concise camera + lighting + natural skin finish
+        light_raw = (scene.lighting or lighting.primary_lighting or "").split(".")[0].split(",")[0].strip()
+        tail_parts = [f"shot on {clean_camera}", f"{clean_lens} {aperture_val}"]
+        if light_raw:
+            tail_parts.append(light_raw)
+        if scene.film_stock:
+            tail_parts.append(scene.film_stock.split("(")[0].strip())
+        if scene.human_skin_realism:
+            tail_parts.append("natural skin pores")
+
+        effective_ar = "2.39:1" if (scene.is_anamorphic and scene.aspect_ratio in ("4:5", "2.39:1")) else scene.aspect_ratio
+        flags = []
+        if effective_ar and effective_ar not in ("follow_original", "original", "auto"):
+            flags.append(f"--ar {effective_ar}")
+        flags.extend(["--style raw", "--v 8.2"])
+
+        banned_mj = ["plastic skin", "airbrushed", "CGI"]
+        if scene.suppress_text_branding and not scene.has_product_lock:
+            banned_mj.extend(["text", "watermark"])
+        if scene.is_monochrome:
+            banned_mj.append("color")
+        no_str = f"--no {', '.join(banned_mj)}"
+        flags_str = " ".join(flags) + " " + no_str
+
+        # Enforce hard Sub-60-Word total ceiling while prioritizing Subject + Camera/Optics
+        max_total_words = 58
+        flag_words = len(flags_str.split())
+        prose_budget = max(12, max_total_words - flag_words)
+
+        prose_clauses = [p.strip(" ,") for p in (*lead_parts, *tail_parts) if p and p.strip(" ,")]
+        chosen: list[str] = []
+        used_words = 0
+        for idx, clause in enumerate(prose_clauses):
+            c_words = clause.split()
+            if used_words + len(c_words) <= prose_budget:
+                chosen.append(clause)
+                used_words += len(c_words)
+            elif idx == 0:
+                chosen.append(" ".join(c_words[:prose_budget]))
+                used_words = prose_budget
+                break
+
+        # Guarantee clean_camera stays represented if lead was long
+        if clean_camera.lower() not in " ".join(chosen).lower() and chosen:
+            cam_clause = f"shot on {clean_camera} {aperture_val}"
+            cam_len = len(cam_clause.split())
+            if cam_len < prose_budget:
+                lead_words = chosen[0].split()
+                keep_n = max(6, prose_budget - cam_len)
+                chosen = [" ".join(lead_words[:keep_n]), cam_clause]
+
+        positive_base = ", ".join(chosen)
+        full_mj_prompt = f"{positive_base} {flags_str}".strip()
+
+        return CompiledPayload(
+            target_engine=self.target_engine,
+            positive_prompt=full_mj_prompt,
+            negative_prompt=", ".join(banned_mj),
+            parameters={
+                "aspect_ratio": scene.aspect_ratio,
+                "style": "raw",
+                "version": "8.2",
+                "no": banned_mj,
+                "lean_mode": True,
+                "word_count": len(full_mj_prompt.split()),
+            },
+            metadata={
+                "camera_system": optics.camera_system,
+                "lens": optics.lens,
+                "aperture": aperture_val,
+                "lean_mode": True,
+            },
         )

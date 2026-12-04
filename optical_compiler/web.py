@@ -2411,7 +2411,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               Positive Optical Simulation + Anti-Artifact Shield (Ready for 1-Click Copy & Paste)
             </div>
           </div>
-          <div style="display: flex; gap: 0.4rem; align-items: center;">
+          <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
+            <label style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; font-family: var(--font-mono); color: #fcd34d; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.32); padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer;" title="Lean Serialization Mode: prunes inactive/null JSON blocks and caps Midjourney/Gemini prompts to concise subject-first order (&lt;60 words for Midjourney)">
+              <input type="checkbox" id="chkLeanMode" onchange="compile()" style="accent-color: var(--accent-amber);">
+              <span>⚡ Lean Mode (&lt;60w MJ / Pruned JSON)</span>
+            </label>
+            <span id="promptSizeBadge" style="font-size: 0.68rem; color: var(--text-secondary); font-family: var(--font-mono); background: rgba(148, 163, 184, 0.1); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(148, 163, 184, 0.25);">-- words</span>
             <span id="fireflyCharBadge" style="display: none; font-size: 0.68rem; color: var(--accent-green); font-family: var(--font-mono); background: rgba(16, 185, 129, 0.12); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.3);">✓ 1,024 CHAR SAFE LOCK</span>
             <span id="targetBadge" style="font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-mono); background: rgba(56, 189, 248, 0.1); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.2);">IMAGEN 3 PROSE</span>
           </div>
@@ -5954,6 +5959,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         skin_lighting: (document.getElementById('skinLightingSelect') && document.getElementById('skinLightingSelect').value !== 'none') ? document.getElementById('skinLightingSelect').value : null,
         sequential_recon_orchestrator: (activeRefMode === 'sequential_recon'),
         processing_path: (document.getElementById('processingPathSelect') ? document.getElementById('processingPathSelect').value : 'path_b'),
+        lean_mode: document.getElementById('chkLeanMode') ? document.getElementById('chkLeanMode').checked : false,
       };
 
       try {
@@ -5978,8 +5984,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     function renderOutput(data) {
       currentPayload = data;
       // Display the unified prompt (positive payload + anti-artifact negative shield) in the primary output
-      document.getElementById('positiveOutput').textContent = data.unified_prompt || data.positive_prompt || '';
+      const displayedText = data.unified_prompt || data.positive_prompt || '';
+      document.getElementById('positiveOutput').textContent = displayedText;
       document.getElementById('negativeOutput').textContent = data.negative_prompt || 'None required for this engine (negative constraints are baked into the positive prompt flags).';
+
+      const sizeBadge = document.getElementById('promptSizeBadge');
+      if (sizeBadge) {
+        const trimmed = displayedText.trim();
+        const wordCount = trimmed ? trimmed.split(/\\s+/).length : 0;
+        const charCount = trimmed.length;
+        const isLean = Boolean(data.parameters && data.parameters.lean_mode);
+        sizeBadge.textContent = `${isLean ? '⚡ ' : ''}${wordCount}w • ${charCount.toLocaleString()} chars`;
+        sizeBadge.style.color = isLean ? '#fcd34d' : 'var(--text-secondary)';
+        sizeBadge.style.borderColor = isLean ? 'rgba(245, 158, 11, 0.4)' : 'rgba(148, 163, 184, 0.25)';
+      }
 
       // Live 1,024-character limit telemetry badge for Adobe Firefly
       const fireflyBadge = document.getElementById('fireflyCharBadge');
@@ -8855,6 +8873,7 @@ class StudioAPIHandler(BaseHTTPRequestHandler):
                 skin_lighting=body.get("skin_lighting") or body.get("skin_lighting_modifier"),
                 sequential_recon_orchestrator=body.get("sequential_recon_orchestrator") or body.get("sequential_recon_4x", False),
                 processing_path=body.get("processing_path"),
+                lean_mode=bool(body.get("lean_mode", False)),
             )
             self._send_json(payload.to_dict())
         except Exception as err:

@@ -2907,6 +2907,7 @@ class SceneInput:
     sequential_recon_orchestrator: Optional[SequentialReconstructionOrchestratorSpec] = None
     processing_path: Optional[ProcessingPath] = None
     universal_medium_format_override: bool = False
+    lean_mode: bool = False
 
     @property
     def has_universal_medium_format_override(self) -> bool:

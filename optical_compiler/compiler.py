@@ -144,6 +144,7 @@ class OpticalCompiler:
         sequential_recon_orchestrator: Optional[Union[bool, dict, SequentialReconstructionOrchestratorSpec]] = None,
         processing_path: Optional[Union[str, ProcessingPath]] = None,
         universal_medium_format_override: bool = False,
+        lean_mode: bool = False,
     ) -> CompiledPayload:
         """Compile a scene description into a model-specific, zero-artifact prompt payload.
 
@@ -476,6 +477,7 @@ class OpticalCompiler:
                 sequential_recon_orchestrator=seq_orchestrator_obj,
                 processing_path=p_path or (seq_orchestrator_obj.processing_path if seq_orchestrator_obj else None),
                 universal_medium_format_override=universal_medium_format_override,
+                lean_mode=lean_mode,
             )
 
         else:
@@ -606,6 +608,8 @@ class OpticalCompiler:
                 scene_input.processing_path = p_path
             if universal_medium_format_override:
                 scene_input.universal_medium_format_override = universal_medium_format_override
+            if lean_mode:
+                scene_input.lean_mode = lean_mode
 
         # Auto-extract environment from subject if none was explicitly provided
         if not scene_input.environment:
@@ -682,13 +686,14 @@ class OpticalCompiler:
         # 6. Compile via target adapter
         adapter = get_adapter(engine)
         payload = adapter.compile(scene_input, active_profile)
-        # 7. Universal Professional Acuity Shield (all camera profiles, lenses, and engines)
-        from .pro_acuity import apply_pro_acuity_shield
+        # 7. Universal Professional Acuity Shield (skipped in Lean Mode to enforce strict token budget)
+        if not scene_input.lean_mode:
+            from .pro_acuity import apply_pro_acuity_shield
 
-        apply_pro_acuity_shield(
-            payload,
-            lens_text=str(scene_input.lens or getattr(active_profile.sensor_and_optics, "lens", "") or ""),
-        )
+            apply_pro_acuity_shield(
+                payload,
+                lens_text=str(scene_input.lens or getattr(active_profile.sensor_and_optics, "lens", "") or ""),
+            )
         payload.metadata.setdefault("hardware_profile", active_profile.profile_id)
         payload.metadata["policy_safe"] = scene_input.is_policy_safe
         if "aspect_ratio" not in payload.parameters:

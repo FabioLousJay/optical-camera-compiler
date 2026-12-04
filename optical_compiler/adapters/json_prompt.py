@@ -30,6 +30,32 @@ from .runway import RunwayAdapter
 from .sdxl import SDXLAdapter
 
 
+def _prune_lean_dict(value: Any) -> Any:
+    """Recursively strip None, empty containers, 'Not specified', and inactive feature gates."""
+    if isinstance(value, dict):
+        if value.get("active") is False:
+            return None
+        pruned: dict[str, Any] = {}
+        for k, v in value.items():
+            clean_v = _prune_lean_dict(v)
+            if clean_v is None:
+                continue
+            if clean_v == {} or clean_v == []:
+                continue
+            if isinstance(clean_v, str) and clean_v == "Not specified":
+                continue
+            pruned[k] = clean_v
+        return pruned or None
+    if isinstance(value, list):
+        items = []
+        for item in value:
+            clean_item = _prune_lean_dict(item)
+            if clean_item is not None and clean_item != {} and clean_item != []:
+                items.append(clean_item)
+        return items or None
+    return value
+
+
 class JSONAllInOneAdapter(BaseAdapter):
     """Compiles prompts into a unified, all-in-one structured JSON specification."""
 
@@ -534,33 +560,76 @@ class JSONAllInOneAdapter(BaseAdapter):
                 "sequential_orchestrator_drift": shield.sequential_orchestrator_drift if (scene.has_sequential_recon_orchestrator or ref_mode == ReferenceMode.SEQUENTIAL_RECON_4X) else [],
                 "all_negative_tokens": all_neg_tokens,
             },
-            "compiled_prompts": {
-                "gpt_images": gpt_payload.positive_prompt,
-                "gemini_imagen3": imagen_payload.positive_prompt,
-                "midjourney_v8_2": mj_payload.positive_prompt,
-                "flux": flux_payload.positive_prompt,
-                "flux_ultra_raw": flux_raw_payload.positive_prompt,
-                "adobe_firefly_5": firefly_payload.positive_prompt,
-                "runway_gen4": runway_payload.positive_prompt,
-                "humain_image_1": humain_payload.positive_prompt,
-                "sdxl": {
-                    "positive_prompt": sdxl_payload.positive_prompt,
-                    "negative_prompt": sdxl_payload.negative_prompt,
-                },
-                "unified_master_prompt": flux_payload.unified_prompt,
-            },
+            "compiled_prompts": (
+                {
+                    "midjourney_lean": mj_payload.positive_prompt,
+                    "gemini_imagen_lean": imagen_payload.positive_prompt,
+                }
+                if scene.lean_mode
+                else {
+                    "gpt_images": gpt_payload.positive_prompt,
+                    "gemini_imagen3": imagen_payload.positive_prompt,
+                    "midjourney_v8_2": mj_payload.positive_prompt,
+                    "flux": flux_payload.positive_prompt,
+                    "flux_ultra_raw": flux_raw_payload.positive_prompt,
+                    "adobe_firefly_5": firefly_payload.positive_prompt,
+                    "runway_gen4": runway_payload.positive_prompt,
+                    "humain_image_1": humain_payload.positive_prompt,
+                    "sdxl": {
+                        "positive_prompt": sdxl_payload.positive_prompt,
+                        "negative_prompt": sdxl_payload.negative_prompt,
+                    },
+                    "unified_master_prompt": flux_payload.unified_prompt,
+                }
+            ),
         }
+
+        if scene.lean_mode:
+            # Exclude inactive feature blocks, null fields, empty lists, and bloated redundant essays
+            all_in_one_data["serialization_mode"] = "lean"
+            all_in_one_data.pop("hardware_rendering_target", None)
+            all_in_one_data.pop("content_classification", None)
+            if scene.human_skin_realism:
+                all_in_one_data["human_skin_realism_override_protocol"] = {
+                    "active": True,
+                    "core_rule": "Human skin realism outranks maximum sharpness; skin remains softer than eyes, eyelashes, and hair strands.",
+                }
+            all_in_one_data["camera_hardware"] = {
+                "profile_id": profile.profile_id,
+                "camera_system": optics.camera_system,
+                "sensor": {
+                    "dimensions": optics.sensor_dimensions,
+                    "iso_base": optics.iso_base,
+                    "dynamic_range": optics.dynamic_range,
+                },
+                "optics": {
+                    "lens": scene.lens or optics.lens,
+                    "aperture": scene.aperture or optics.aperture_sweet_spot,
+                    "shutter": optics.shutter,
+                },
+                "lighting": (scene.lighting or lighting.primary_lighting or "").split(".")[0].strip(),
+            }
+            all_in_one_data["negative_shield"] = {
+                "render_defects": shield.render_defects[:5],
+                "skin_and_lighting_drift": shield.skin_and_lighting_drift[:6],
+                "branding_and_text": shield.branding_and_text[:5] if scene.suppress_text_branding else [],
+            }
+            all_in_one_data = _prune_lean_dict(all_in_one_data) or {}
+            neg_str = ", ".join(dict.fromkeys(shield.skin_and_lighting_drift[:6] + shield.render_defects[:5]))
+        else:
+            neg_str = ", ".join(all_neg_tokens)
 
         json_str = json.dumps(all_in_one_data, indent=2)
 
         return CompiledPayload(
             target_engine=self.target_engine,
             positive_prompt=json_str,
-            negative_prompt=", ".join(all_neg_tokens),
+            negative_prompt=neg_str,
             parameters={
                 "aspect_ratio": scene.aspect_ratio,
                 "output_resolution": resolution_str,
                 "format": "json",
+                "lean_mode": scene.lean_mode,
             },
             metadata=all_in_one_data,
         )

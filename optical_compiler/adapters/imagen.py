@@ -24,6 +24,9 @@ class ImagenAdapter(BaseAdapter):
     target_engine = TargetEngine.IMAGEN
 
     def compile(self, scene: SceneInput, profile: CameraProfile) -> CompiledPayload:
+        if scene.lean_mode:
+            return self._compile_lean(scene, profile)
+
         optics = profile.sensor_and_optics
         lighting = profile.lighting_and_exposure
         micro = profile.micro_detail_and_physics
@@ -500,4 +503,74 @@ class ImagenAdapter(BaseAdapter):
             negative_prompt=negative_prompt,
             parameters=parameters,
             metadata=metadata,
+        )
+
+    def _compile_lean(self, scene: SceneInput, profile: CameraProfile) -> CompiledPayload:
+        """Compile a concise subject-first natural-language photograph prompt for Gemini/Imagen."""
+        optics = profile.sensor_and_optics
+        lighting = profile.lighting_and_exposure
+        shield = profile.negative_embeddings
+
+        clean_camera = optics.camera_system.split("(")[0].strip()
+        clean_lens = (scene.lens or optics.lens).split("(")[0].strip()
+        aperture_val = (scene.aperture or optics.aperture_sweet_spot).split("(")[0].strip()
+
+        subject_bits = []
+        if scene.framing and scene.framing.lower() not in ("not specified", "none"):
+            subject_bits.append(f"{scene.framing.strip()} of {scene.subject.strip()}")
+        else:
+            subject_bits.append(f"Photograph of {scene.subject.strip()}")
+        if scene.wardrobe and scene.wardrobe.lower() not in ("not specified", "none"):
+            subject_bits.append(f"wearing {scene.wardrobe.strip()}")
+        if scene.environment and scene.environment.lower() not in ("not specified", "none"):
+            subject_bits.append(f"set in {scene.environment.strip()}")
+        if scene.mood and scene.mood.lower() not in ("not specified", "none"):
+            subject_bits.append(scene.mood.strip())
+
+        sentence_1 = ", ".join(subject_bits) + "."
+
+        f_num = 5.6
+        try:
+            if "f/" in aperture_val:
+                f_num = float(aperture_val.replace("f/", "").split()[0])
+            elif "T" in aperture_val:
+                f_num = float(aperture_val.replace("T", "").split()[0])
+        except Exception:
+            f_num = 5.6
+        dof_note = "shallow creamy background bokeh" if f_num <= 2.8 else "crisp edge-to-edge focal plane clarity"
+
+        light_src = (scene.lighting or lighting.primary_lighting or "").split(".")[0].strip()
+        emulsion_note = f", {scene.film_stock.split('(')[0].strip()}" if scene.film_stock else ""
+        sentence_2 = f"Shot on {clean_camera} with {clean_lens} at {aperture_val} ({dof_note}){emulsion_note}; lighting: {light_src}."
+
+        constraints = []
+        if scene.is_monochrome:
+            constraints.append("Pure panchromatic monochrome luminance.")
+        if scene.has_hand_lock:
+            constraints.append("Natural five-finger anatomical hand proportions.")
+        if scene.sharpness_protocol:
+            constraints.append("Focus locked sharply on the near eye and eyelashes.")
+        if scene.human_skin_realism:
+            constraints.append("Preserve authentic unretouched skin texture with natural pores; avoid airbrushing, plastic smoothing, or CGI artifacts.")
+
+        prompt_text = " ".join([sentence_1, sentence_2, *constraints]).strip()
+        neg_tokens = list(dict.fromkeys(shield.render_defects[:4] + shield.skin_and_lighting_drift[:4]))
+
+        return CompiledPayload(
+            target_engine=self.target_engine,
+            positive_prompt=prompt_text,
+            negative_prompt=", ".join(neg_tokens),
+            parameters={
+                "aspect_ratio": scene.aspect_ratio,
+                "safety_filter": "block_some",
+                "person_generation": "allow_adult",
+                "lean_mode": True,
+                "word_count": len(prompt_text.split()),
+            },
+            metadata={
+                "camera_system": optics.camera_system,
+                "lens": clean_lens,
+                "aperture": aperture_val,
+                "lean_mode": True,
+            },
         )
