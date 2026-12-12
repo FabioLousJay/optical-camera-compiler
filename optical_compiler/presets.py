@@ -8,18 +8,26 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Sony FE 85mm F1.4 GM II (SEL85F14GM2) [High Hit-Rate Portrait]",
         "Sony FE 50mm F1.2 GM (SEL50F12GM) [Environmental Micro-Contrast]",
         "Sony FE 135mm F1.8 GM (SEL135F18GM) [Compression Texture Monster]",
+        "Sigma 85mm f/1.4 DG DN Art (E-mount Compact Portrait Master)",
+        "Sigma 28-70mm f/2.8 DG DN | C (Super-Fast Lightweight Walkaround Zoom)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (All-in-One Tele-Travel Hybrid Zoom)",
     ],
     "canon_eos_r5_ii": [
         "Canon RF 85mm F1.2L USM (Reference Portrait Prime)",
         "Canon RF 100mm f/2.8L Macro IS USM (1.4x Focus-Stacked Macro)",
         "Canon RF 50mm F1.2L USM (Micro-Contrast & Natural DOF)",
         "Canon RF 135mm F1.8L IS USM (Subject Separation & IS)",
+        "Canon RF 28-70mm f/2.8 IS STM (Compact Constant-f/2.8 Weather-Sealed Travel Zoom)",
+        "Canon RF 100-400mm f/5.6-8 IS USM (Lightweight 635g Nano USM Wildlife Telephoto)",
+        "Canon RF 50mm f/1.8 STM (Featherweight 160g Everyday & Street Prime)",
     ],
     "nikon_z9": [
         "NIKKOR Z 600mm f/4 TC VR S @ 840mm f/5.6 (Super-Telephoto Wildlife Compression)",
         "NIKKOR Z 135mm f/1.8 S Plena (Zero Vignetting Texture Monster)",
         "NIKKOR Z 85mm f/1.2 S (Reference Portrait Prime)",
         "NIKKOR Z 50mm f/1.2 S (High-Acutance Standard)",
+        "NIKKOR Z 24-70mm f/2.8 S II (Mark II Silky Swift AF Flagship Standard Zoom)",
+        "NIKKOR Z 24-120mm f/4 S (All-Rounder Travel & Documentary Zoom)",
     ],
     "phase_one_iq4": [
         "Schneider Kreuznach 110mm LS f/2.8 Blue Ring (Portrait Compression & Maximum Resolving Authority)",
@@ -123,6 +131,9 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Sony FE 24-70mm F2.8 GM II (SEL2470GM2) [Studio, Fashion & Landscape Workhorse]",
         "Sony FE 90mm F2.8 Macro G OSS (SEL90M28G) [1:1 Microscopic Dermal & Horology Macro]",
         "Sony FE 16-35mm F2.8 GM II (SEL1635GM2) [16-Stop Dynamic Range Landscape & Architecture]",
+        "Sigma 85mm f/1.4 DG DN Art (66.8MP High-Acuity Compact Portrait Prime)",
+        "Sigma 28-70mm f/2.8 DG DN | C (Lightweight Constant-f/2.8 Walkaround)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (Single-Lens Expedition Travel Zoom)",
     ],
     "sony_a7rv": [
         "Sony FE 90mm f/2.8 Macro G OSS (1:1 Micro-Bench Reproduction)",
@@ -130,6 +141,9 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Sony FE 85mm f/1.4 GM II (Portrait Specialist)",
         "Sony FE 135mm f/1.8 GM (Razor-Sharp Background Dissolution)",
         "Sony FE 24-70mm f/2.8 GM II (Versatile Commercial Standard)",
+        "Sigma 85mm f/1.4 DG DN Art (61MP Compact Portrait Prime)",
+        "Sigma 28-70mm f/2.8 DG DN | C (Lightweight Constant-f/2.8 Walkaround)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (Travel & Outdoor All-in-One Zoom)",
     ],
     "sony_fx_series": [
         "Sony FE 50mm f/1.2 GM @ f/2.8 (Venice Cine Sweet Spot)",
@@ -144,6 +158,8 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Sony FE 35mm F1.4 GM (SEL35F14GM) [Narrative Handheld Environmental Prime]",
         "Sony FE 85mm F1.4 GM II (SEL85F14GM2) [Close-Up Character & Skin Latitude]",
         "Sony FE 24-70mm F2.8 GM II (SEL2470GM2) [Lightweight Compact Gimbal Zoom]",
+        "Sigma 28-70mm f/2.8 DG DN | C (Lightweight 470g Silent-AF Gimbal Zoom)",
+        "Sigma 85mm f/1.4 DG DN Art (Compact Narrative Portrait Prime)",
     ],
     "sony_fx3": [
         "Sony FE 35mm F1.4 GM (SEL35F14GM) [Low-Light ISO 12800 Run-and-Gun Prime]",
@@ -151,6 +167,9 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Sony FE 50mm F1.2 GM (SEL50F12GM) [S-Cinetone Night Exterior Isolation]",
         "Sony FE 16-35mm F2.8 GM II (SEL1635GM2) [Tight Interior Practical Wide]",
         "Sony FE 85mm F1.4 GM II (SEL85F14GM2) [Shallow Intimate Low-Light Portrait]",
+        "Sigma 28-70mm f/2.8 DG DN | C (470g Compact Silent-AF Handheld Cinema Zoom)",
+        "Sigma 85mm f/1.4 DG DN Art (Compact Low-Light Portrait Prime)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (Single-Lens Travel Documentary Zoom)",
     ],
     "sony_fx6": [
         "Sony FE 24-70mm F2.8 GM II (SEL2470GM2) [Variable ND Documentary Standard]",
@@ -158,6 +177,9 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Sony FE 50mm F1.2 GM (SEL50F12GM) [Electronic ND Daylight Wide-Open Prime]",
         "Sony FE 85mm F1.4 GM II (SEL85F14GM2) [Commercial Interview & Narrative Prime]",
         "Sony FE 16-35mm F2.8 GM II (SEL1635GM2) [Handheld Steadicam Wide]",
+        "Sigma 28-70mm f/2.8 DG DN | C (Compact Variable-ND Gimbal Zoom)",
+        "Sigma 85mm f/1.4 DG DN Art (Lightweight Documentary Portrait Prime)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (All-in-One ENG & Travel Zoom)",
     ],
     "sony_fx9": [
         "Sony FE PZ 28-135mm F4 G OSS (SELP28135G) [ENG Shoulder-Mount Servo Zoom]",
@@ -197,6 +219,9 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Canon RF 70-200mm F2.8L IS USM Z (Action & Sports Master)",
         "Canon RF 400mm F2.8L IS USM (Super-Telephoto Action)",
         "Canon RF 24-70mm F2.8L IS USM (Universal Fast Zoom)",
+        "Canon RF 28-70mm f/2.8 IS STM (Lightweight Constant-f/2.8 Backup Standard Zoom)",
+        "Canon RF 100-400mm f/5.6-8 IS USM (Featherweight Field Telephoto Zoom)",
+        "Canon RF 50mm f/1.8 STM (Compact Low-Profile Documentary Prime)",
     ],
     "leica_sl3_p": [
         "Leica APO-Summicron-SL 50mm f/2 ASPH (Apochromatic Benchmark)",
@@ -286,6 +311,7 @@ LENS_CATALOG: dict[str, list[str]] = {
         "NIKKOR Z 85mm f/1.8 S (Natural Portrait Separation)",
         "NIKKOR Z 24-120mm f/4 S (All-Rounder Travel & Documentary)",
         "NIKKOR Z 40mm f/2 (Compact Everyday Street)",
+        "NIKKOR Z 24-70mm f/2.8 S II (Mark II Flagship Constant-f/2.8 S-Line Zoom)",
     ],
     "canon_eos_r6_iii": [
         "Canon RF 24-70mm F2.8L IS USM (Universal Fast Standard Zoom)",
@@ -293,6 +319,9 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Canon RF 50mm F1.2L USM (Micro-Contrast & Natural DOF)",
         "Canon RF 85mm F1.2L USM (Reference Portrait Prime)",
         "Canon RF 24-105mm F4L IS USM (All-Rounder Event & Documentary)",
+        "Canon RF 28-70mm f/2.8 IS STM (Compact Constant-f/2.8 Everyday & Travel Zoom)",
+        "Canon RF 100-400mm f/5.6-8 IS USM (Lightweight Nano USM Telephoto Zoom)",
+        "Canon RF 50mm f/1.8 STM (Ultra-Compact Nifty-Fifty Walkaround Prime)",
     ],
     "canon_powershot_g7x_iii": [
         "Integrated 8.8-36.8mm f/1.8-2.8 IS Lens @ 24mm f/1.8 equiv (Fast Wide Snapshot)",
@@ -335,6 +364,9 @@ LENS_CATALOG: dict[str, list[str]] = {
         "Sony FE 24mm F2.8 G (SEL24F28G Compact Environmental Wide)",
         "Sony FE 85mm F1.8 (SEL85F18 Lightweight Portrait Separation Prime)",
         "Sony FE 20-70mm F4 G (SEL2070G Ultra-Wide-to-Portrait Travel Zoom)",
+        "Sigma 28-70mm f/2.8 DG DN | C (470g Compact Constant-f/2.8 Standard Zoom)",
+        "Sigma 85mm f/1.4 DG DN Art (Compact Low-Light Portrait Prime)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (25mm-Wide All-in-One Travel Zoom)",
     ],
     "nikon_d850": [
         "AF-S NIKKOR 105mm f/1.4E ED (Reference 3D Hi-Fi Portrait & Editorial Prime)",
