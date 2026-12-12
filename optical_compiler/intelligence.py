@@ -1028,14 +1028,21 @@ class PromptIntelligenceEngine:
             "beach", "ocean", "sea", "river", "pool", "terrace", "courtyard", "balcony", "porch",
             "veranda", "outside", "outdoors", "exterior", "street", "sidewalk", "alley", "boulevard",
             "plaza", "square", "rooftop", "desert", "mountain", "plains", "savanna", "field",
-            "nature", "wilderness", "open-air", "open air"
+            "nature", "wilderness", "open-air", "open air",
+            "snow", "snowing", "snowfall", "snowy", "blizzard", "winter", "fog", "foggy", "mist",
+            "rain", "rainy", "overcast", "storm", "evening dusk", "twilight"
         ]
         is_outdoor = any(w in text for w in outdoor_cues)
         extracted_env = cls.extract_environment_phrase(prompt)
 
         # Extract Lighting cues
         lighting_cues = []
-        light_keywords = ["golden hour", "sunset", "dusk", "dawn", "sunlight", "sunbeam", "sun", "afternoon", "window", "strobe", "flash", "neon", "candle", "tungsten", "overcast", "fog", "rain", "dark", "shadow", "chiaroscuro", "high-key", "low-key"]
+        light_keywords = [
+            "golden hour", "sunset", "dusk", "dawn", "sunlight", "sunbeam", "sun", "afternoon",
+            "evening", "twilight", "window", "strobe", "flash", "neon", "candle", "tungsten",
+            "overcast", "fog", "foggy", "snow", "snowing", "snowfall", "rain", "dark", "shadow",
+            "chiaroscuro", "high-key", "low-key"
+        ]
         for lk in light_keywords:
             if lk in text:
                 lighting_cues.append(lk)
@@ -1142,9 +1149,11 @@ class PromptIntelligenceEngine:
 
         # Special flag and keyword affinities
         prompt_lower = intent.raw_prompt.lower()
-        if any(w in prompt_lower for w in ["mist", "rain", "weather", "waterfall", "wilderness", "hike", "hiking", "alpine", "expedition", "outdoor", "moss"]):
-            if profile_id == "om_system_om5_ii":
+        if any(w in prompt_lower for w in ["mist", "rain", "rainy", "fog", "foggy", "snow", "snowing", "snowfall", "snowy", "blizzard", "winter", "weather", "waterfall", "wilderness", "hike", "hiking", "alpine", "expedition", "outdoor", "moss"]):
+            if profile_id in ("om_system_om5_ii", "pentax_k1_ii"):
                 score += 40.0
+            elif profile_id in ("sony_a7c_ii", "nikon_z9", "canon_eos_r5_ii", "leica_m11"):
+                score += 18.0
 
         if any(w in prompt_lower for w in ["vlog", "snapshot", "flash", "party", "izakaya", "café", "casual", "friends", "yokocho"]):
             if profile_id == "canon_powershot_g7x_iii":
@@ -1524,13 +1533,21 @@ class PromptIntelligenceEngine:
             skin_lighting = spec.get("skin_lighting")
 
             # Outdoor / on-location lighting harmonization
-            if intent.is_outdoor_intent and (lighting_key in ("strobe_para", "beauty_dish", "rembrandt_key") or "strobe" in lighting.lower()):
-                if any(w in prompt.lower() for w in ["golden hour", "sunset", "dusk", "dawn", "low-angle sun"]):
+            has_overcast_weather = any(
+                w in prompt.lower()
+                for w in ("overcast", "cloud", "rain", "rainy", "fog", "foggy", "mist", "snow", "snowing", "snowfall", "snowy", "blizzard", "winter")
+            )
+            if intent.is_outdoor_intent and (
+                lighting_key in ("strobe_para", "beauty_dish", "rembrandt_key")
+                or "strobe" in lighting.lower()
+                or (has_overcast_weather and lighting_key == "golden_hour")
+            ):
+                if has_overcast_weather:
+                    lighting_key = "window_daylight"
+                    lighting = "Soft Overcast & Diffused Fog/Snow Natural Daylight with Cool Atmospheric Depth and Organic Tonal Gradation"
+                elif any(w in prompt.lower() for w in ["golden hour", "sunset", "dusk", "dawn", "low-angle sun"]):
                     lighting_key = "golden_hour"
                     lighting = "Low-Angle Golden Hour Sunlight with Warm Ambient Fill and Organic Open-Air Shadow Dynamics"
-                elif any(w in prompt.lower() for w in ["overcast", "cloud", "rain", "fog", "mist"]):
-                    lighting_key = "window_daylight"
-                    lighting = "Soft Overcast Natural Daylight with Gentle Open-Air Diffusion and Natural Tonal Gradation"
                 else:
                     lighting_key = "window_daylight"
                     lighting = "Directional Natural Daylight with Soft Open-Air Fill, Balanced Outdoor Ambience and Organic Shadow Falloff"

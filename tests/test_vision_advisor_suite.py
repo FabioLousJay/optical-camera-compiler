@@ -1,0 +1,149 @@
+"""Verification suite for Local Ollama Vision Prompt Advisor & snow/fog weather intelligence."""
+
+from __future__ import annotations
+
+import io
+import json
+import unittest
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+from optical_compiler.intelligence import PromptIntelligenceEngine
+from optical_compiler.vision_advisor import analyze_reference_image, get_vision_status
+from optical_compiler.web import HTML_TEMPLATE, StudioAPIHandler
+
+
+class _FakeHTTPResponse:
+    def __init__(self, payload: dict) -> None:
+        self._data = json.dumps(payload).encode("utf-8")
+
+    def read(self) -> bytes:
+        return self._data
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args) -> None:
+        return None
+
+
+class VisionAdvisorSuiteTest(unittest.TestCase):
+    def test_weather_snow_fog_no_longer_uses_studio_strobe(self) -> None:
+        intent = PromptIntelligenceEngine.extract_intent(
+            "Portrait of a man standing in a snowing day, foggy evening dusk"
+        )
+        self.assertTrue(intent.is_outdoor_intent)
+        self.assertIn("snowing", intent.lighting_cues)
+        self.assertIn("fog", intent.lighting_cues)
+
+        recs = PromptIntelligenceEngine.recommend_rigs(
+            "Man in dark wool coat standing in a snowing day, fog evening dusk",
+            num_recommendations=3,
+        )
+        self.assertEqual(len(recs), 3)
+        for rec in recs:
+            self.assertEqual(rec.lighting_key, "window_daylight")
+            self.assertNotIn("strobe", rec.lighting.lower())
+
+    def test_get_vision_status_orders_installed_vision_models(self) -> None:
+        fake_tags = {
+            "models": [
+                {"name": "llama3.2:latest"},
+                {"name": "qwen3-vl:8b"},
+                {"name": "qwen3-vl:30b"},
+                {"name": "qwen3-vl:235b-cloud"},
+            ]
+        }
+        with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(fake_tags)):
+            st = get_vision_status()
+        self.assertTrue(st["ollama_reachable"])
+        self.assertTrue(st["ready"])
+        self.assertEqual(st["recommended_model"], "qwen3-vl:30b")
+        self.assertEqual(st["vision_models"], ["qwen3-vl:30b", "qwen3-vl:8b"])
+        self.assertNotIn("qwen3-vl:235b-cloud", st["vision_models"])
+
+    def test_analyze_reference_image_returns_prompt_and_3_compiled_rigs(self) -> None:
+        fake_tags = {"models": [{"name": "qwen3-vl:30b"}]}
+        fake_chat = {
+            "message": {
+                "content": json.dumps({
+                    "observed_subject": "Middle-aged man with trimmed beard wearing dark wool coat",
+                    "observed_lighting": "Indoor neutral light",
+                    "transformed_scene": "Middle-aged man with trimmed beard in dark wool coat standing outdoors in falling snow and dense evening fog",
+                    "framing": "three-quarter environmental portrait",
+                    "environment": "snowy twilight avenue shrouded in dense evening fog",
+                    "wardrobe": "heavy dark wool coat with snowflakes on shoulders",
+                    "mood": "quiet cold winter atmosphere with soft diffused fog light",
+                })
+            }
+        }
+        captured_chat_reqs: list[dict] = []
+
+        def fake_urlopen(req, timeout=10):
+            url = req if isinstance(req, str) else req.full_url
+            if url.endswith("/api/tags"):
+                return _FakeHTTPResponse(fake_tags)
+            captured_chat_reqs.append(json.loads(req.data.decode("utf-8")))
+            return _FakeHTTPResponse(fake_chat)
+
+        tiny_png_b64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            res = analyze_reference_image(
+                data_url=tiny_png_b64,
+                user_goal="Man in the reference image, in a snowing day, fog evening",
+                target="midjourney",
+                lean_mode=True,
+                num_recommendations=3,
+            )
+
+        self.assertEqual(res["model_used"], "qwen3-vl:30b")
+        self.assertEqual(res["keep_alive"], 0)
+        self.assertEqual(captured_chat_reqs[0]["keep_alive"], 0)
+        self.assertEqual(len(res["recommendations"]), 3)
+        for rec in res["recommendations"]:
+            self.assertTrue(rec["compiled_prompt"].strip())
+            self.assertLessEqual(len(rec["compiled_prompt"].split()), 60)
+
+    def test_web_ui_elements_and_http_endpoints(self) -> None:
+        for dom_id in (
+            'id="visionAdvisorStatusBadge"',
+            'id="visionGoalInput"',
+            'id="visionModelSelect"',
+            'id="btnRunVisionAdvisor"',
+            "copyRecCompiledPrompt",
+        ):
+            self.assertIn(dom_id, HTML_TEMPLATE)
+
+        def call_handler(method: str, path: str, body: bytes = b"") -> tuple[int, bytes]:
+            headers = [f"{method} {path} HTTP/1.1", "Host: localhost"]
+            if body:
+                headers.append(f"Content-Length: {len(body)}")
+                headers.append("Content-Type: application/json")
+            headers.extend(["", ""])
+            raw = "\r\n".join(headers).encode("utf-8") + body
+            sock = MagicMock()
+            sock.makefile.return_value = io.BytesIO()
+            h = StudioAPIHandler.__new__(StudioAPIHandler)
+            h.rfile = io.BytesIO(raw)
+            h.wfile = io.BytesIO()
+            h.connection = sock
+            h.client_address = ("127.0.0.1", 55555)
+            h.server = MagicMock()
+            h.close_connection = False
+            h.handle_one_request()
+            h.wfile.seek(0)
+            head, _, content = h.wfile.read().partition(b"\r\n\r\n")
+            code = int(head.decode("utf-8").split("\r\n")[0].split(" ")[1])
+            return code, content
+
+        with patch("optical_compiler.vision_advisor.get_vision_status", return_value={"ollama_reachable": True, "ready": True, "vision_models": ["qwen3-vl:30b"], "recommended_model": "qwen3-vl:30b"}):
+            code, content = call_handler("GET", "/api/vision/status")
+        self.assertEqual(code, 200)
+        self.assertEqual(json.loads(content)["recommended_model"], "qwen3-vl:30b")
+
+        code_bad, _ = call_handler("POST", "/api/vision/analyze", b'{"user_goal":"snow"}')
+        self.assertEqual(code_bad, 400)
+
+
+if __name__ == "__main__":
+    unittest.main()

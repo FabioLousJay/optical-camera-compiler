@@ -1768,6 +1768,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <!-- Reference Workflow Modes & Anti-Drift Controls -->
         <div id="refControls" style="display: none; flex-direction: column; gap: 0.75rem; margin-top: 0.15rem;">
+          <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 0.7rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem;">
+              <strong style="font-size: 0.75rem; color: var(--accent-green); font-family: var(--font-mono);">👁️ LOCAL VISION PROMPT ADVISOR (OLLAMA • UNRESTRICTED)</strong>
+              <span id="visionAdvisorStatusBadge" style="font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-muted);">Checking local Ollama...</span>
+            </div>
+            <div style="font-size: 0.69rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.35;">
+              Reads your attached photo locally (zero cloud filters) + applies your desired outcome below to write the scene prompt and generate <strong>3 different calibrated camera options</strong>. Auto-unloads RAM immediately after answering.
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+              <input type="text" class="custom-input" id="visionGoalInput" placeholder="Desired outcome from photo (optional): e.g. Man in the photo in a snowing day, fog evening..." style="font-size: 0.75rem;">
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+                <select id="visionModelSelect" style="flex: 1; min-width: 170px; background: var(--bg-input); border: 1px solid var(--border-subtle); color: #fff; padding: 0.38rem 0.5rem; border-radius: 5px; font-size: 0.71rem; font-family: var(--font-mono);">
+                  <option value="">Auto (Best Installed Vision Model)</option>
+                </select>
+                <button type="button" id="btnRunVisionAdvisor" onclick="runVisionPromptAdvisor()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: 1px solid rgba(52, 211, 153, 0.6); color: #fff; padding: 0.42rem 0.85rem; border-radius: 6px; font-size: 0.73rem; font-family: var(--font-mono); font-weight: 700; cursor: pointer;">
+                  <span id="btnVisionAdvisorText">👁️ Analyze Photo → Prompt + 3 Cameras</span>
+                </button>
+              </div>
+              <div id="visionSummaryBox" style="display: none; margin-top: 0.25rem; padding: 0.55rem; border-radius: 6px; background: rgba(9, 12, 16, 0.75); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.71rem; line-height: 1.4; color: #e2e8f0;"></div>
+            </div>
+          </div>
           <div style="background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 6px; padding: 0.5rem 0.65rem; font-size: 0.7rem; color: #ddd6fe; line-height: 1.35;">
             <strong style="color: #fff;">Subject Reference + Custom Prompt Workflow:</strong> Attach your subject photo here + type your custom scene in <strong>02. Scene Creative Intent</strong> &rarr; click <strong>Generate Locally (Qwen-Image-2.1)</strong>. Select <strong>🎯 Subject + Prompt</strong> below to lock facial identity/body build while changing the pose, outfit, or setting.
           </div>
@@ -4555,6 +4576,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     async function init() {
       setupDragAndDrop();
       await loadProfiles();
+      if (typeof refreshVisionStatus === 'function') {
+        refreshVisionStatus();
+      }
       // Initialize in clean Build Your Own state so user prompts are never contaminated with residual presets
       if (document.getElementById('cameraPresetSelect')) {
         document.getElementById('cameraPresetSelect').value = 'none';
@@ -5015,6 +5039,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
             <div class="advisor-scene-box">${rec.enhanced_scene}</div>
           </div>
+          ${rec.compiled_prompt ? `
+          <div>
+            <div style="font-size: 0.65rem; text-transform: uppercase; font-weight: 700; color: #34d399; margin-bottom: 0.2rem; letter-spacing: 0.04em;">
+              🎯 Ready Prompt (${(rec.compiled_target || 'flux').toUpperCase()}):
+            </div>
+            <div class="advisor-scene-box" style="max-height: 115px; overflow-y: auto; font-family: var(--font-mono); font-size: 0.68rem;">${rec.compiled_prompt.replace(/</g, '&lt;')}</div>
+          </div>` : ''}
           <div class="advisor-rationale-box">
             💡 ${rec.rationale}
           </div>
@@ -5028,6 +5059,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <button type="button" class="btn-apply-form" onclick="applyRigRecommendation(${idx}, false)">
               <span>📋 Apply to Form</span>
             </button>
+            ${rec.compiled_prompt ? `
+            <button type="button" class="btn-apply-form" style="border-color: rgba(16,185,129,0.5); color: var(--accent-green);" onclick="copyRecCompiledPrompt(${idx})">
+              <span>📄 Copy Prompt</span>
+            </button>` : ''}
           </div>
         `;
         cardsEl.appendChild(card);
@@ -5040,6 +5075,135 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     function closeRigAdvisor() {
       const container = document.getElementById('rigAdvisorContainer');
       if (container) container.style.display = 'none';
+    }
+
+    function copyRecCompiledPrompt(index) {
+      const rec = currentRigRecommendations[index];
+      if (!rec) return;
+      const text = rec.compiled_unified_prompt || rec.compiled_prompt || rec.enhanced_scene || '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Copied compiled prompt for ' + (rec.camera_name || 'Camera Option ' + (index + 1)));
+      });
+    }
+
+    async function refreshVisionStatus() {
+      const badge = document.getElementById('visionAdvisorStatusBadge');
+      const sel = document.getElementById('visionModelSelect');
+      try {
+        const res = await fetch('/api/vision/status');
+        if (!res.ok) return;
+        const st = await res.json();
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = '';
+          const vmodels = st.vision_models || [];
+          if (vmodels.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = st.ollama_reachable ? 'No Vision Model Yet (Pulling / Install)' : 'Ollama Offline';
+            sel.appendChild(opt);
+          } else {
+            vmodels.forEach((m, idx) => {
+              const opt = document.createElement('option');
+              opt.value = m;
+              opt.textContent = idx === 0 ? `${m} (Recommended)` : m;
+              sel.appendChild(opt);
+            });
+            if (prev && vmodels.includes(prev)) sel.value = prev;
+          }
+        }
+        if (badge) {
+          if (!st.ollama_reachable) {
+            badge.textContent = 'Ollama Offline';
+            badge.style.color = '#f87171';
+          } else if (st.ready) {
+            badge.textContent = `${st.recommended_model}: READY`;
+            badge.style.color = 'var(--accent-green)';
+          } else {
+            badge.textContent = `Ollama Online (Waiting for ${st.preferred_default})`;
+            badge.style.color = 'var(--accent-amber)';
+          }
+        }
+      } catch (e) {
+        if (badge) {
+          badge.textContent = 'Vision Check Error';
+          badge.style.color = '#f87171';
+        }
+      }
+    }
+
+    async function runVisionPromptAdvisor() {
+      if (!refData || (!refData.saved_path && !refData.data_uri)) {
+        alert('Please attach or paste a reference photo first.');
+        return;
+      }
+      const btn = document.getElementById('btnRunVisionAdvisor');
+      const btnTxt = document.getElementById('btnVisionAdvisorText');
+      const summaryBox = document.getElementById('visionSummaryBox');
+      const goalVal = document.getElementById('visionGoalInput') ? document.getElementById('visionGoalInput').value.trim() : '';
+      const modelVal = document.getElementById('visionModelSelect') ? document.getElementById('visionModelSelect').value : '';
+      const isLean = document.getElementById('chkLeanMode') ? document.getElementById('chkLeanMode').checked : false;
+      const origLabel = btnTxt ? btnTxt.textContent : '👁️ Analyze Photo → Prompt + 3 Cameras';
+
+      if (btn) btn.disabled = true;
+      if (btnTxt) btnTxt.textContent = '⏳ Reading photo locally (~15-35s)...';
+      if (summaryBox) {
+        summaryBox.style.display = 'block';
+        summaryBox.textContent = 'Running local Ollama vision inspection (RAM auto-unloads immediately after completion)...';
+      }
+
+      try {
+        const res = await fetch('/api/vision/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image_path: refData.saved_path || null,
+            data_url: refData.saved_path ? null : refData.data_uri,
+            user_goal: goalVal,
+            model: modelVal || null,
+            target: typeof activeTarget !== 'undefined' ? activeTarget : 'flux',
+            lean_mode: isLean,
+            num_recommendations: 3
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Vision analysis failed');
+
+        if (summaryBox) {
+          summaryBox.style.display = 'block';
+          const esc = (v) => String(v || '').replace(/</g, '&lt;');
+          summaryBox.innerHTML =
+            `<div><strong style="color:var(--accent-green);">Model:</strong> ${esc(data.model_used)} (RAM unloaded)</div>` +
+            (data.observed_subject ? `<div style="margin-top:3px;"><strong style="color:#94a3b8;">Observed Subject:</strong> ${esc(data.observed_subject)}</div>` : '') +
+            `<div style="margin-top:3px;"><strong style="color:var(--accent-cyan);">Generated Base Prompt:</strong> ${esc(data.transformed_scene)}</div>`;
+        }
+
+        // Populate form fields cleanly with the generated scene & switch to Subject + Prompt if user requested a transformation
+        if (document.getElementById('subjectInput')) document.getElementById('subjectInput').value = data.transformed_scene || '';
+        if (document.getElementById('scenarioPromptInput')) document.getElementById('scenarioPromptInput').value = data.transformed_scene || '';
+        if (document.getElementById('environmentInput') && data.environment) document.getElementById('environmentInput').value = data.environment;
+        if (document.getElementById('wardrobeInput') && data.wardrobe) document.getElementById('wardrobeInput').value = data.wardrobe;
+        if (document.getElementById('moodInput') && data.mood) document.getElementById('moodInput').value = data.mood;
+        if (goalVal && typeof setRefMode === 'function') {
+          setRefMode('transform');
+        }
+
+        currentRigRecommendations = data.recommendations || [];
+        renderRigAdvisorCards(currentRigRecommendations, data.transformed_scene || goalVal);
+        if (typeof compile === 'function') compile();
+        showToast('👁️ Generated base prompt + 3 calibrated camera options!');
+      } catch (err) {
+        console.error('Vision advisor error:', err);
+        if (summaryBox) {
+          summaryBox.style.display = 'block';
+          summaryBox.innerHTML = `<span style="color:#f87171;">❌ ${String(err.message || err).replace(/</g, '&lt;')}</span>`;
+        }
+        refreshVisionStatus();
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnTxt) btnTxt.textContent = origLabel;
+      }
     }
 
     function applyRigRecommendation(index, compileNow) {
@@ -7872,6 +8036,15 @@ class StudioAPIHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": str(err)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
             return
 
+        if parsed_path == "/api/vision/status":
+            try:
+                from .vision_advisor import get_vision_status
+
+                self._send_json(get_vision_status())
+            except Exception as err:
+                self._send_json({"error": str(err)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            return
+
         if parsed_path == "/api/photonqc/status":
             try:
                 from pathlib import Path
@@ -7981,6 +8154,7 @@ class StudioAPIHandler(BaseHTTPRequestHandler):
             "/api/recon-4x",
             "/api/png-lock-upscale",
             "/api/recommend-rigs",
+            "/api/vision/analyze",
             "/api/sequential-recon-4x",
             "/api/photonqc/export",
             "/api/photonqc/restore",
@@ -8827,6 +9001,36 @@ class StudioAPIHandler(BaseHTTPRequestHandler):
                 })
             except Exception as err:
                 self._send_json({"error": str(err)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            return
+
+        if parsed_path == "/api/vision/analyze":
+            from pathlib import Path
+            from .vision_advisor import analyze_reference_image
+
+            image_path = body.get("image_path")
+            data_url = body.get("data_url")
+            if not image_path and not data_url:
+                self._send_json({"error": "Attach a reference image first ('image_path' or 'data_url' required)."}, status=HTTPStatus.BAD_REQUEST)
+                return
+            try:
+                repo_root = Path(__file__).resolve().parent.parent
+                result = analyze_reference_image(
+                    image_path=image_path,
+                    data_url=data_url,
+                    user_goal=str(body.get("user_goal") or ""),
+                    model=body.get("model"),
+                    target=str(body.get("target") or "flux"),
+                    lean_mode=bool(body.get("lean_mode", False)),
+                    num_recommendations=int(body.get("num_recommendations", 3)),
+                    repo_root=repo_root,
+                )
+                self._send_json(result)
+            except FileNotFoundError as err:
+                self._send_json({"error": str(err)}, status=HTTPStatus.BAD_REQUEST)
+            except ValueError as err:
+                self._send_json({"error": str(err)}, status=HTTPStatus.BAD_REQUEST)
+            except Exception as err:
+                self._send_json({"error": str(err)}, status=HTTPStatus.SERVICE_UNAVAILABLE)
             return
 
         # /api/compile
