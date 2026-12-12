@@ -20,6 +20,13 @@ Whenever the user pastes a prompt (from Vision Advisor, the 3 Best Camera cards,
 4. **Honest Base-Model Ceiling Check**:
    - Never pretend prompt tweaks can overcome a hard model weight ceiling (e.g., `qwen-image-2.1-turbo-Q8_0.gguf` smoothing over explicit adult genital anatomy). State base-model limits bluntly alongside the corrected prompt.
 5. **Output Format When User Pastes a Prompt**:
-   - Highlight the specific drift risks / weak spots found in their pasted prompt (concisely).
-   - Provide the **Corrected Ready-to-Paste Prompt** (clean **Scene Intent** text for Section 02 + exact **Recommended Settings**: Mode, Camera/Lighting, Aspect Ratio, 1X vs 4X, attach `-r` or text-only).
+   - Highlight the specific drift risks / weak spots found in their pasted prompt (concisely) plus any honest base-model ceiling warning.
+   - Then deliver the complete **Step-by-Step Web Studio Walkthrough (Start to Finish)** in the exact top-to-bottom Web Studio UI order, giving exact copy-paste text or exact dropdown selections for every field up to the final Generate button:
+     1. **01. Camera Body & Sensor Format** (`Camera Body System`, `Optics & Matched Glass`)
+     2. **02. Scene Creative Intent** (`Subject & Core Action`, `Framing & Crop`, `Environment & Location`, `Time of Day & Weather`, `Mood / Emotion`, `Country / City` & `Geographic Vibe`, `Wardrobe / Styling`)
+     3. **Reference Image & Anti-Drift Engine** (Attach or Clear Reference Image, `Reference Workflow Mode`, `Content Classification`, `Anti-Drift Fidelity Lock` %, `Biometric, Structural & Optical Overrides` checkboxes)
+     4. **03. Optical Aperture & Depth of Field** (`Aperture Ring`, `Glass & Optical Filter`, `Frame Aspect Ratio & Resolution`)
+     5. **04. Light Transport & Color Science** (`Lighting Rig & Modifiers`, `Skin & Texture Lighting Modifier`, `Film Stock / Sensor Profile`, `Shutter & Motion`)
+     6. **09. Shields Check** (confirm `Policy-Safe` stays UNCHECKED unless requested; confirm `Lean Mode` setting if relevant)
+     7. **Final Generate Action** (`1X Native Clean Resolution` vs `4X` -> click `🟣 Generate Image Locally (Qwen-Image-2.1 M5 Metal)`)
    - Do NOT edit repository files unless the user explicitly asks for code changes.
