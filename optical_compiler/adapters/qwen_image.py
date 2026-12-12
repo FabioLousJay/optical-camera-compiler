@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import List
 
 from ..models import (
@@ -55,6 +56,19 @@ class QwenImageAdapter(BaseAdapter):
 
         # 1. Primary Visual Directive for Qwen3-VL-8B Text + Vision Encoder
         subj_clean = scene.subject.strip().rstrip(".")
+        attire_haystack = f"{subj_clean} {scene.wardrobe or ''} {scene.mood or ''}".lower()
+        is_unclothed = bool(
+            re.search(
+                r"\b(?:naked|nude|nudity|unclothed|undressed|no\s+clothes|no\s+shorts|no\s+shirt|skinny[- ]dipping|topless|shirtless|bare[- ]?chested)\b",
+                attire_haystack,
+            )
+        )
+        has_expr_change = bool(
+            re.search(
+                r"\b(?:smile|smiling|laugh|laughing|flirtatious|wink|grin|expression|teeth|joyful)\b",
+                attire_haystack,
+            )
+        )
         if is_outpaint:
             sentences.append(
                 f"Create a photorealistic full-body photograph extending downward from the input reference image of {subj_clean}, "
@@ -74,18 +88,31 @@ class QwenImageAdapter(BaseAdapter):
                     f"Typography & Label Rule: Render exact crisp lettering reading \"{scene.label_kerning}\" with uniform kerning and zero character warping."
                 )
         elif is_transform_adapt:
-            frame_txt = f"{scene.framing.strip()} of " if scene.framing else ""
+            frame_clean = (scene.framing or "").strip()
+            already_framed = bool(
+                frame_clean
+                and any(
+                    tok in subj_clean.lower()
+                    for tok in ("full frame", "knees up", "waist up", "close-up", "full body", "full-length", frame_clean.lower())
+                )
+            )
+            frame_txt = f"{frame_clean} of " if (frame_clean and not already_framed) else ""
             sentences.append(
-                f"Reference Subject Identity Lock + Custom Scene Execution: Using the exact person/subject from the attached reference image "
-                f"(locking exact facial bone structure, eye geometry, hair, skin tone, and physical build), "
+                f"Reference Subject Identity Lock: Edit the attached reference image while keeping the person's identity, facial structure, and build: "
                 f"generate a hyper-realistic 4D photograph showing {frame_txt}{subj_clean}."
             )
             if ref.preserved_elements:
-                sentences.append(
-                    f"Preserve from reference image ({int(round(ref.fidelity_lock * 100))}% fidelity): "
-                    + ", ".join(ref.preserved_elements)
-                    + "."
-                )
+                filtered_preserved = [
+                    pe
+                    for pe in ref.preserved_elements
+                    if not (has_expr_change and "gaze" in pe.lower())
+                ]
+                if filtered_preserved:
+                    sentences.append(
+                        f"Preserve from reference image ({int(round(ref.fidelity_lock * 100))}% fidelity): "
+                        + ", ".join(filtered_preserved)
+                        + "."
+                    )
         elif has_subject_ref:
             frame_txt = f" ({scene.framing.strip()})" if scene.framing else ""
             sentences.append(
@@ -181,10 +208,13 @@ class QwenImageAdapter(BaseAdapter):
         )
 
         # 5. Epidermal & Material Micro-Texture Protocol
-        sentences.append(
+        surface_sentence = (
             "Unretouched 16-bit optical sensor rendering: authentic human skin micro-relief with resolved pores, fine vellus hair, "
-            "and realistic subsurface scattering without plastic smoothing or waxy AI artifacts. Fabric weave and surface materials show crisp physical texture."
+            "and realistic subsurface scattering without plastic smoothing or waxy AI artifacts."
         )
+        if not is_unclothed:
+            surface_sentence += " Fabric weave and surface materials show crisp physical texture."
+        sentences.append(surface_sentence)
 
         if scene.has_hand_lock:
             sentences.append(
@@ -214,6 +244,8 @@ class QwenImageAdapter(BaseAdapter):
             ]
         )
 
+        if is_unclothed:
+            neg_tokens = [t for t in neg_tokens if "clothing" not in t.lower() and "shoes" not in t.lower()]
         positive_prompt = " ".join(sentences)
         negative_prompt = ", ".join(dict.fromkeys(neg_tokens))
         w_px, h_px = QWEN_ASPECT_RESOLUTIONS.get(scene.aspect_ratio, (1024, 1024))

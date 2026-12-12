@@ -6486,6 +6486,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const refImgPath = (typeof refData !== 'undefined' && refData && refData.active && (refData.absolute_path || refData.saved_path))
           ? (refData.absolute_path || refData.saved_path)
           : null;
+        let qwenRefMode = null;
+        if (refImgPath && typeof activeRefMode !== 'undefined') {
+          qwenRefMode = 'restore_upscale';
+          if (activeRefMode === 'sequential_recon') qwenRefMode = 'sequential_recon_4x';
+          if (activeRefMode === 'depixelate') qwenRefMode = 'depixelate_gfx100rf';
+          if (activeRefMode === 'transform') qwenRefMode = 'transform_adapt';
+          if (activeRefMode === 'outpaint') qwenRefMode = 'outpaint_full_body';
+          if (activeRefMode === 'product') qwenRefMode = 'product_lock';
+        }
         const res = await fetch('/api/qwen-image/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -6495,6 +6504,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             aspect_ratio: aspect,
             seed: Math.floor(Math.random() * 1000000),
             ref_image_path: refImgPath,
+            ref_mode: qwenRefMode,
             apply_lightroom_pyramid: true,
             pyramid_scale: pyrScale
           })
@@ -8207,6 +8217,7 @@ class StudioAPIHandler(BaseHTTPRequestHandler):
                     cfg_scale=float(body["cfg_scale"]) if body.get("cfg_scale") is not None else None,
                     seed=int(body.get("seed", 42)),
                     ref_image_path=body.get("ref_image_path"),
+                    ref_mode=body.get("ref_mode"),
                     apply_lightroom_pyramid=bool(body.get("apply_lightroom_pyramid", True)),
                     pyramid_scale=int(body.get("pyramid_scale", 1)),
                 )

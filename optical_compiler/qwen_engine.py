@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 from typing import Any
@@ -87,6 +88,81 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _condense_prompt_for_turbo_ref_edit(prompt: str, ref_mode: str | None = None) -> str:
+    """Condense verbose compiler boilerplate for 8-step Qwen-Image-2.1-Turbo reference edits (`cfg_scale=1.0`).
+
+    When editing a reference image (`transform_adapt`), burying the actual edit under 150+ words of
+    'Preserve from reference image (85% fidelity)' and acuity paragraphs causes `cfg_scale=1.0` to
+    copy the input pixels verbatim instead of executing clothing, expression, framing, or setting edits.
+    """
+    if ref_mode and ref_mode not in ("transform_adapt", "transform"):
+        return prompt
+
+    text = (prompt or "").strip()
+    if len(text.split()) <= 85:
+        return text
+
+    # Strip boilerplate tails that dilute attention on Qwen-Image-2.1-Turbo (cfg=1.0)
+    cleaned = re.sub(
+        r"Reference Subject Identity Lock(?:\s*\+\s*Custom Scene Execution)?:\s*"
+        r"(?:Edit the attached reference image while keeping the person's identity, facial structure, and build:\s*"
+        r"generate a hyper-realistic 4D photograph showing\s*|"
+        r"Using the exact person/subject from the attached reference image\s*\([^)]*\),\s*"
+        r"generate a hyper-realistic 4D photograph showing\s*)?",
+        "Edit the attached photo while keeping the same person's face, hair, and build: ",
+        text,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s*Preserve from reference image\s*\([^)]*\):[^.]*\.",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s*Exhibits\s+(?:shallow|deep)[^.]*\.",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r",\s*with physically accurate specular highlights, natural shadow roll-off, and true color fidelity\.",
+        ".",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s*Unretouched 16-bit optical sensor rendering:[^.]*\.(?:\s*Fabric weave and surface materials show crisp physical texture\.)?",
+        " Natural skin pores, authentic 16-bit photography.",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s*\([^)]*(?:ISO|Opticolor|dynamic|latitude|stop|Tonal)[^)]*\)",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s*Professional Acuity Lock:[^.]*\.",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s*Lighting:\s*([^.]+)\.",
+        lambda m: f" {m.group(1).split(',')[0].strip()}.",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    if re.search(r"\b(?:naked|nude|unclothed|undressed|no\s+shorts|no\s+clothes)\b", cleaned, re.IGNORECASE) and not re.search(
+        r"\bremove\b.{0,30}\b(?:shorts|clothes|clothing|garment)", cleaned, re.IGNORECASE
+    ):
+        cleaned = "Remove all clothing and shorts completely so the subject is entirely naked. " + cleaned
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned or text
+
+
 def run_qwen_image_local(
     prompt: str,
     output_path: str | Path,
@@ -99,6 +175,7 @@ def run_qwen_image_local(
     cfg_scale: float | None = None,
     seed: int = 42,
     ref_image_path: str | Path | None = None,
+    ref_mode: str | None = None,
     apply_lightroom_pyramid: bool = False,
     pyramid_scale: int = 1,
 ) -> dict[str, Any]:
@@ -132,6 +209,10 @@ def run_qwen_image_local(
     out_p = Path(output_path).expanduser().resolve()
     out_p.parent.mkdir(parents=True, exist_ok=True)
 
+    effective_prompt = prompt
+    if is_turbo and ref_image_path:
+        effective_prompt = _condense_prompt_for_turbo_ref_edit(prompt, ref_mode=ref_mode)
+
     cmd: list[str] = [
         str(sd_cli),
         "--diffusion-model",
@@ -141,7 +222,7 @@ def run_qwen_image_local(
         "--llm",
         str(llm),
         "-p",
-        prompt,
+        effective_prompt,
         "--steps",
         str(eff_steps),
         "--cfg-scale",

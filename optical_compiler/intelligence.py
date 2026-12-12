@@ -1024,13 +1024,14 @@ class PromptIntelligenceEngine:
                 env_cues.append(ek)
 
         outdoor_cues = [
-            "garden", "backyard", "yard", "patio", "lawn", "lake", "park", "forest", "woods",
-            "beach", "ocean", "sea", "river", "pool", "terrace", "courtyard", "balcony", "porch",
-            "veranda", "outside", "outdoors", "exterior", "street", "sidewalk", "alley", "boulevard",
-            "plaza", "square", "rooftop", "desert", "mountain", "plains", "savanna", "field",
-            "nature", "wilderness", "open-air", "open air",
-            "snow", "snowing", "snowfall", "snowy", "blizzard", "winter", "fog", "foggy", "mist",
-            "rain", "rainy", "overcast", "storm", "evening dusk", "twilight"
+            "garden", "backyard", "yard", "patio", "lawn", "lake", "pond", "creek", "stream",
+            "waterfall", "park", "forest", "woods", "trees", "greenery", "foliage", "sunlight",
+            "bright sun", "daylight", "sunshine", "sunny", "beach", "ocean", "sea", "river",
+            "pool", "terrace", "courtyard", "balcony", "porch", "veranda", "outside", "outdoors",
+            "exterior", "street", "sidewalk", "alley", "boulevard", "plaza", "square", "rooftop",
+            "desert", "mountain", "plains", "savanna", "field", "nature", "wilderness", "open-air",
+            "open air", "snow", "snowing", "snowfall", "snowy", "blizzard", "winter", "fog",
+            "foggy", "mist", "rain", "rainy", "overcast", "storm", "evening dusk", "twilight"
         ]
         is_outdoor = any(w in text for w in outdoor_cues)
         extracted_env = cls.extract_environment_phrase(prompt)
@@ -1320,19 +1321,36 @@ class PromptIntelligenceEngine:
         if clean_user_scene.endswith("."):
             clean_user_scene = clean_user_scene[:-1]
 
-        # Enforce Gaze Anchor for portraits if people are present and gaze not already described
+        # Enforce Gaze Anchor for portraits if people are present and gaze/expression not already described
         gaze_anchor = ""
         scene_lower = clean_user_scene.lower()
-        has_gaze_cue = any(g in scene_lower for g in ["eye contact", "facing camera", "looking at camera", "gaze anchor", "direct gaze"])
+        has_gaze_cue = any(
+            g in scene_lower
+            for g in [
+                "eye contact", "facing camera", "faces the camera", "faces camera",
+                "looking at camera", "gaze anchor", "direct gaze", "smile", "smiling",
+                "laugh", "flirtatious", "expression", "wink", "grin"
+            ]
+        )
         if not has_gaze_cue and intent.primary_genre in ("portrait", "fashion", "documentary") and any(w in scene_lower for w in ["man", "woman", "person", "watchmaker", "tailor", "model", "face", "girl", "boy", "artisan", "elderly", "client", "worker"]):
             gaze_anchor = ", facing camera with direct eye contact, natural dignified posture and expression"
+
+        is_unclothed = any(
+            w in scene_lower
+            for w in ("naked", "nude", "unclothed", "undressed", "shirtless", "no clothes", "no shorts")
+        )
+        micro_detail = (
+            "visible epidermal pores and natural bare skin micro-texture"
+            if is_unclothed
+            else "visible epidermal pores and fine textile weave"
+        )
 
         if tier == 1:
             # Primary Optical Master: Maximum micro-relief and resolving authority
             return (
                 f"{clean_user_scene}{gaze_anchor}. "
                 f"Masterwork photographic capture on {camera_title} with {lens}. "
-                f"Tack-sharp focus on primary focal plane with natural micro-contrast and visible epidermal pores and fine textile weave. "
+                f"Tack-sharp focus on primary focal plane with natural micro-contrast and {micro_detail}. "
                 f"{lighting}. "
                 f"{dof}, preserving organic tonal gradation and unretouched authentic physical materiality."
             )
@@ -1566,7 +1584,14 @@ class PromptIntelligenceEngine:
                 clean_user_scene = clean_user_scene[:-1]
             gaze_anchor = ""
             scene_lower = clean_user_scene.lower()
-            has_gaze_cue = any(g in scene_lower for g in ["eye contact", "facing camera", "looking at camera", "gaze anchor", "direct gaze"])
+            has_gaze_cue = any(
+                g in scene_lower
+                for g in [
+                    "eye contact", "facing camera", "faces the camera", "faces camera",
+                    "looking at camera", "gaze anchor", "direct gaze", "smile", "smiling",
+                    "laugh", "flirtatious", "expression", "wink", "grin"
+                ]
+            )
             if not has_gaze_cue and intent.primary_genre in ("portrait", "fashion", "documentary") and any(w in scene_lower for w in ["man", "woman", "person", "watchmaker", "tailor", "model", "face", "girl", "boy", "artisan", "elderly", "client", "worker"]):
                 gaze_anchor = ", facing camera with direct eye contact, natural dignified posture and expression"
             pure_scene = f"{clean_user_scene}{gaze_anchor}."

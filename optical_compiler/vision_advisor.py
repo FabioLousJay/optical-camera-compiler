@@ -275,7 +275,7 @@ def analyze_reference_image(
         "observed_subject, observed_lighting, transformed_scene, framing, environment, wardrobe, mood. "
         "Rules: "
         "(1) observed_subject must describe the real person/subject in the image accurately (age cues, skin tone, hair, facial hair, build, expression, visible clothing). "
-        "(2) If user_goal requests a new setting, weather, time of day, or aesthetic outcome, transformed_scene MUST keep the reference subject's identity and key features while placing them coherently into the requested outcome (never quote user instructions robotically; write vivid photographic prose). "
+        "(2) If user_goal requests a new setting, weather, attire change/removal, framing change, or expression change, transformed_scene MUST keep the reference subject's identity and key features while using clear concrete visual phrasing for the edits (e.g. removing specific visible garments if nudity/outfit change is asked, pulling framing back if wider shot is asked, visible open-mouthed smile if smiling is asked) in vivid photographic prose. "
         "(3) If user_goal is empty, transformed_scene must faithfully describe the attached photo as a photographic scene prompt. "
         "(4) Do NOT mention camera models or lenses inside transformed_scene — our deterministic Optical Compiler supplies the 3 camera rigs."
     )

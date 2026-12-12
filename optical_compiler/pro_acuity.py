@@ -45,6 +45,16 @@ PRO_ACUITY_POSITIVE_DIRECTIVE = (
     "correct footwear, true rectilinear perspective."
 )
 
+WARDROBE_TOKENS: frozenset[str] = frozenset({"inconsistent clothing", "inconsistent clothing folds", "wrong shoes"})
+_UNCLOTHED_RE = re.compile(
+    r"\b(?:naked|nude|nudity|unclothed|undressed|no\s+clothes|no\s+shorts|no\s+shirt|skinny[- ]dipping|topless|shirtless|bare[- ]?chested)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_unclothed_prompt(text: str) -> bool:
+    return bool(_UNCLOTHED_RE.search(text or ""))
+
 # Engines whose prompt format is length-capped or encodes negatives inline in the positive prompt.
 _SKIP_POSITIVE_DIRECTIVE = {"midjourney", "firefly"}
 _MIDJOURNEY_EXCLUDED = frozenset({"deformed anatomy"})
@@ -60,16 +70,22 @@ def _lens_is_wide_or_fisheye(lens_text: str) -> bool:
     return bool(focals) and min(focals) < 28.0
 
 
-def pro_acuity_negatives(lens_text: str = "") -> list[str]:
-    """Return the universal negative token list, adapted to the selected lens."""
+def pro_acuity_negatives(lens_text: str = "", unclothed: bool = False) -> list[str]:
+    """Return the universal negative token list, adapted to the selected lens and attire."""
     wide = _lens_is_wide_or_fisheye(lens_text)
-    return [t for t in PRO_ACUITY_NEGATIVES if not (wide and t in WIDE_ANGLE_TOKENS)]
+    return [
+        t
+        for t in PRO_ACUITY_NEGATIVES
+        if not (wide and t in WIDE_ANGLE_TOKENS) and not (unclothed and t in WARDROBE_TOKENS)
+    ]
 
 
 def apply_pro_acuity_shield(payload: Any, lens_text: str = "") -> Any:
     """Merge the Professional Acuity Shield into a `CompiledPayload` in place and return it."""
     engine = getattr(payload.target_engine, "value", str(payload.target_engine)).lower()
-    tokens = pro_acuity_negatives(lens_text)
+    positive = payload.positive_prompt or ""
+    unclothed = _is_unclothed_prompt(positive)
+    tokens = pro_acuity_negatives(lens_text, unclothed=unclothed)
     if engine == "midjourney":
         # Project rule: Midjourney `--no` must never carry anatomy nouns (they turn subjects away).
         tokens = [t for t in tokens if t not in _MIDJOURNEY_EXCLUDED]
@@ -78,7 +94,11 @@ def apply_pro_acuity_shield(payload: Any, lens_text: str = "") -> Any:
     is_structured_neg = neg_text.lstrip().startswith(("{", "["))
     added: list[str] = []
     if not is_structured_neg:
-        existing = [t.strip() for t in neg_text.split(",") if t.strip()]
+        existing = [
+            t.strip()
+            for t in neg_text.split(",")
+            if t.strip() and not (unclothed and t.strip().lower() in WARDROBE_TOKENS)
+        ]
         seen = {t.lower() for t in existing}
         added = [t for t in tokens if t.lower() not in seen]
         merged = existing + added
@@ -90,7 +110,6 @@ def apply_pro_acuity_shield(payload: Any, lens_text: str = "") -> Any:
             payload.parameters["exclude_from_image"] = ", ".join(merged)
         payload.negative_prompt = ", ".join(merged)
 
-    positive = payload.positive_prompt or ""
     is_structured_pos = positive.lstrip().startswith(("{", "["))
     if engine == "midjourney":
         # `--no` is the final Midjourney flag; extend it in place so the shield is actually enforced.
@@ -104,6 +123,8 @@ def apply_pro_acuity_shield(payload: Any, lens_text: str = "") -> Any:
         and "Professional Acuity Lock" not in positive
     ):
         directive = PRO_ACUITY_POSITIVE_DIRECTIVE
+        if unclothed:
+            directive = directive.replace(" consistent wardrobe and correct footwear,", "")
         if _lens_is_wide_or_fisheye(lens_text):
             directive = directive.replace(", true rectilinear perspective.", ".")
         payload.positive_prompt = f"{positive.rstrip()} {directive}"
@@ -111,5 +132,6 @@ def apply_pro_acuity_shield(payload: Any, lens_text: str = "") -> Any:
     payload.metadata["pro_acuity_shield"] = {
         "negatives_applied": tokens,
         "wide_lens_exemption": _lens_is_wide_or_fisheye(lens_text),
+        "wardrobe_exemption": unclothed,
     }
     return payload

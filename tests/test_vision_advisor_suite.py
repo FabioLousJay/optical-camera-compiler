@@ -166,6 +166,58 @@ class VisionAdvisorSuiteTest(unittest.TestCase):
                 self.assertEqual(out_im.size, (1600, 1200))
             self.assertLess(len(decoded), 256 * 1024)
 
+    def test_unclothed_outdoor_pond_compile_and_turbo_condense(self) -> None:
+        from optical_compiler import compile_scene
+        from optical_compiler.models import ReferenceImageInput, ReferenceMode, SceneInput
+        from optical_compiler.qwen_engine import _condense_prompt_for_turbo_ref_edit
+
+        user_prompt = (
+            "Full frame portrait from knees up of the same middle-aged man, now completely naked with wet skin "
+            "glistening under bright natural sunlight; he stands confidently by a calm pond, trees and greenery "
+            "in the background, his expression a flirtatious, open, and beautiful full smile as he faces the camera."
+        )
+        recs = PromptIntelligenceEngine.recommend_rigs(user_prompt, target="qwen_image", num_recommendations=3)
+        self.assertEqual(recs[0].lighting_key, "window_daylight")
+        self.assertNotIn("strobe", recs[0].lighting.lower())
+        self.assertNotIn("dignified", recs[0].clean_scene.lower())
+
+        compiled = compile_scene(
+            SceneInput(
+                subject=recs[0].clean_scene,
+                framing="Full frame, from knees up portrait",
+                lighting=recs[0].lighting,
+                lens=recs[0].lens,
+                aperture=recs[0].aperture,
+                aspect_ratio="4:5",
+                reference=ReferenceImageInput(
+                    filename="portrait_input.jpg",
+                    mode=ReferenceMode.TRANSFORM_ADAPT,
+                    fidelity_lock=0.85,
+                    preserved_elements=[
+                        "facial geometry and bone structure",
+                        "eye shape and gaze direction",
+                        "anatomical proportions",
+                    ],
+                ),
+            ),
+            profile=recs[0].profile_id,
+            target="qwen_image",
+        )
+        pos_low = compiled.positive_prompt.lower()
+        self.assertNotIn("consistent wardrobe", pos_low)
+        self.assertNotIn("fabric weave", pos_low)
+        self.assertNotIn("eye shape and gaze direction", pos_low)
+        self.assertNotIn("inconsistent clothing", compiled.negative_prompt.lower())
+
+        condensed = _condense_prompt_for_turbo_ref_edit(compiled.positive_prompt, ref_mode="transform_adapt")
+        self.assertIn("completely naked", condensed.lower())
+        self.assertIn("phase one", condensed.lower())
+        self.assertLess(len(condensed.split()), len(compiled.positive_prompt.split()))
+        self.assertEqual(
+            _condense_prompt_for_turbo_ref_edit(compiled.positive_prompt, ref_mode="restore_upscale"),
+            compiled.positive_prompt,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
