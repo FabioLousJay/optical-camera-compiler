@@ -1,0 +1,58 @@
+{
+  "profile_id": "sony_fx30",
+  "title": "Sony FX30 Super 35 / APS-C Cinema Line Camera (ILME-FX30)",
+  "schema_version": "2.0",
+  "purpose": "Compact Super 35 / APS-C E-mount Cinema Line body featuring a 26.1MP Exmor R BSI sensor (6K oversampled 4K60p, 4K120p), Dual Base ISO 800/2500, 14+ stops DR, active cooling, and S-Cinetone color \u2014 native Cinema host for Sigma 18-50mm f/2.8 DC DN | C.",
+  "sensor_and_optics": {
+    "camera_system": "Sony FX30 Super 35 Cinema Line (ILME-FX30)",
+    "sensor_type": "23.3 x 15.5mm Super 35 / APS-C Exmor R BSI CMOS (26.1MP stills / 20.1MP 6K oversampled cinema, BIONZ XR)",
+    "sensor_dimensions": "23.3x15.5mm Super 35 / APS-C Cinema sensor (26.1MP)",
+    "full_frame_equivalent": "1.5x Super 35 E-mount cinema perspective (classic 35mm motion-picture frame)",
+    "lens": "Sigma 18-50mm f/2.8 DC DN | C (E-mount, 27-75mm equivalent cinema standard)",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "Dual Base ISO 800 / 2500 (S-Log3 Cine EI)",
+    "dynamic_range": "14+ stops dynamic range in 10-bit 4:2:2 All-Intra S-Log3 & S-Cinetone",
+    "shutter": "180-degree cinema shutter angle (1/48s cadence) with 5-axis Active Mode IBIS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Practical tungsten interior, moody daylight, or dusk ambient lighting calibrated around Dual Base ISO 800/2500",
+    "light_transport": "Authentic Super 35 cinematic tonal roll-off with S-Cinetone pastel skin fidelity and zero harsh broadcast sharpness"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "6K-oversampled Super 35 cinema detail with organic highlight compression and subtle cinema grain",
+      "Natural S-Cinetone dermal color fidelity preserving pores and skin texture without camcorder sharpening",
+      "Smooth low-noise dark shadow latitude at Dual Base ISO 2500"
+    ],
+    "depth_and_optics": [
+      "Classic Super 35 cinematic field of view matching Hollywood 35mm film gates",
+      "Smooth f/2.8 focus falloff with Fast Hybrid Eye AF tracking",
+      "Zero digital edge halos or synthetic HDR glow"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "illustration",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression banding"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "camcorder video look",
+      "computational bokeh",
+      "clipped highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "fused limbs",
+      "deformed facial features"
+    ]
+  },
+  "execution_directive": "Enforce Sony FX30 (ILME-FX30) Super 35 / APS-C 6K-oversampled cinema signature with Dual Base ISO 800/2500, 14+ stops latitude, and S-Cinetone skin rendition."
+}

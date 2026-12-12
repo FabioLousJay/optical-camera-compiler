@@ -1,0 +1,54 @@
+{
+  "profile_id": "canon_eos_c80",
+  "title": "Canon EOS C80 Full-Frame BSI Stacked RF Cinema Camera",
+  "schema_version": "2.0",
+  "purpose": "Dedicated RF-mount Cinema EOS camera built around a 19MP Full-Frame Back-Illuminated Stacked CMOS sensor with Triple Base ISO (800 / 3200 / 12800), internal ND filters, 6K30p RAW, and 4K120p cinema output.",
+  "sensor_and_optics": {
+    "camera_system": "Canon EOS C80 Full-Frame RF Cinema Camera",
+    "sensor_type": "36.0 x 19.0mm Full-Frame BSI Stacked Cinema CMOS (Triple Base ISO 800 / 3200 / 12800, DIGIC DV7)",
+    "sensor_dimensions": "36.0x19.0mm 17:9 DCI full-frame cinema sensor",
+    "full_frame_equivalent": "35mm native full-frame RF cinema mount",
+    "lens": "Canon RF 24-70mm F2.8L IS USM or Canon RF 35mm F1.4L VCM",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "Triple Base ISO 800 / 3200 / 12800 (Canon Log 2 / Log 3)",
+    "dynamic_range": "16 stops dynamic range in Canon Log 2 / 12-bit Cinema RAW Light LT",
+    "shutter": "180-degree cinema shutter angle with motorized internal ND filters (up to 10 stops)"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Bright open-air sun tamed via internal NDs at T2.8 or dim night practicals captured cleanly at Triple Base ISO 12800",
+    "light_transport": "16-stop Canon Log 2 highlight roll-off producing creamy motion-picture skin tones and deep cinema blacks"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Organic cinema-grade 6K-oversampled grain and true-to-life dermal texture without broadcast edge enhancement",
+      "Spotless low-light shadows at Triple Base ISO 3200/12800",
+      "Zero highlight clipping in bright sky or specular skin sheen"
+    ],
+    "depth_and_optics": [
+      "Shallow full-frame f/2.8 cinema depth maintained even in noon sun via internal ND glass",
+      "Dual Pixel CMOS AF II face/eye tracking",
+      "Clean optical cinema bokeh from RF L-series primes and zooms"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "camcorder video sharpness",
+      "compression banding"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "clipped digital highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features"
+    ]
+  },
+  "execution_directive": "Enforce Canon EOS C80 Full-Frame BSI Stacked RF cinema aesthetics with Triple Base ISO (800/3200/12800), 16-stop Canon Log 2 latitude, and internal ND shallow-DOF control."
+}

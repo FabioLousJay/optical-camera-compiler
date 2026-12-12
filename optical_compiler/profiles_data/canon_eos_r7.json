@@ -1,0 +1,56 @@
+{
+  "profile_id": "canon_eos_r7",
+  "title": "Canon EOS R7 Flagship 32.5MP APS-C Mirrorless",
+  "schema_version": "2.0",
+  "purpose": "Canon's flagship 32.5MP APS-C RF-mount mirrorless hybrid featuring DIGIC X processing, up to 8-stop coordinated 5-axis IBIS, 15fps mechanical / 30fps electronic speed, dual UHS-II slots, and Dual Pixel CMOS AF II \u2014 native Canon host for Sigma 18-50mm f/2.8 DC DN | C (RF mount).",
+  "sensor_and_optics": {
+    "camera_system": "Canon EOS R7 32.5MP APS-C Mirrorless",
+    "sensor_type": "22.3 x 14.8mm APS-C Dual Pixel CMOS AF II sensor (32.5MP, DIGIC X processor)",
+    "sensor_dimensions": "22.3x14.8mm APS-C high-density sensor (32.5MP)",
+    "full_frame_equivalent": "1.6x Canon APS-C crop factor RF-mount (29-80mm equivalent on Sigma 18-50mm f/2.8 DC DN | C)",
+    "lens": "Sigma 18-50mm f/2.8 DC DN | C (RF mount, 29-80mm equivalent)",
+    "aperture_sweet_spot": "f/4.0",
+    "iso_base": "ISO 100 base sensitivity",
+    "dynamic_range": "13.5+ stops dynamic range with 14-bit C-RAW and warm Canon skin color science",
+    "shutter": "15 fps mechanical / 30 fps electronic with up to 8-stop coordinated 5-axis IBIS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Bright natural outdoor daylight, open shade, or golden hour showing signature flattering Canon dermal warmth",
+    "light_transport": "High-density 32.5MP APS-C pixel fidelity with DIGIC X highlight roll-off and rich organic skin tones"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Dense 32.5MP APS-C detail resolving fine hair, wildlife plumage, and natural human skin texture",
+      "Warm authentic Canon subsurface skin tones free of yellow-green cast or waxy smoothing",
+      "Sharp corner-to-corner RF optical resolution"
+    ],
+    "depth_and_optics": [
+      "Dual Pixel CMOS AF II Eye Detection locking onto subject iris at 15\u201330 fps",
+      "1.6x telephoto reach and crisp depth across RF / RF-S lenses",
+      "Zero perspective warping or synthetic blur"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Canon EOS R7 32.5MP APS-C RF-mount resolving density with Dual Pixel CMOS AF II precision and authentic warm Canon color science."
+}

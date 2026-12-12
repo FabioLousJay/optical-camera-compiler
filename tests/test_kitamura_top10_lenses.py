@@ -70,6 +70,64 @@ class KitamuraTop10LensesTest(unittest.TestCase):
                 "NIKKOR Z 24-120mm f/4 S",
                 "NIKKOR Z 24-70mm f/2.8 S II",
             ],
+            "sony_a6700": [
+                "Sigma 18-50mm f/2.8 DC DN | C",
+                "Sigma 28-70mm f/2.8 DG DN | C",
+                "Sigma 85mm f/1.4 DG DN Art",
+                "Tamron 25-200mm f/2.8-5.6 Di III VXD G2",
+            ],
+            "sony_fx30": [
+                "Sigma 18-50mm f/2.8 DC DN | C",
+                "Sigma 28-70mm f/2.8 DG DN | C",
+            ],
+            "sony_a9_iii": [
+                "Sigma 85mm f/1.4 DG DN Art",
+                "Sigma 28-70mm f/2.8 DG DN | C",
+                "Tamron 25-200mm f/2.8-5.6 Di III VXD G2",
+            ],
+            "sony_a7_v": [
+                "Sigma 28-70mm f/2.8 DG DN | C",
+                "Sigma 85mm f/1.4 DG DN Art",
+                "Tamron 25-200mm f/2.8-5.6 Di III VXD G2",
+            ],
+            "sony_a7cr": [
+                "Sigma 85mm f/1.4 DG DN Art",
+                "Sigma 28-70mm f/2.8 DG DN | C",
+                "Tamron 25-200mm f/2.8-5.6 Di III VXD G2",
+            ],
+            "canon_eos_r7": [
+                "Sigma 18-50mm f/2.8 DC DN | C",
+                "Canon RF 28-70mm f/2.8 IS STM",
+                "Canon RF 100-400mm f/5.6-8 IS USM",
+                "Canon RF 50mm f/1.8 STM",
+            ],
+            "canon_eos_r3": [
+                "Canon RF 28-70mm f/2.8 IS STM",
+                "Canon RF 100-400mm f/5.6-8 IS USM",
+                "Canon RF 50mm f/1.8 STM",
+            ],
+            "canon_eos_r5_c": [
+                "Canon RF 28-70mm f/2.8 IS STM",
+                "Canon RF 100-400mm f/5.6-8 IS USM",
+                "Canon RF 50mm f/1.8 STM",
+            ],
+            "canon_eos_c80": [
+                "Canon RF 28-70mm f/2.8 IS STM",
+                "Canon RF 100-400mm f/5.6-8 IS USM",
+                "Canon RF 50mm f/1.8 STM",
+            ],
+            "nikon_z8": [
+                "NIKKOR Z 24-70mm f/2.8 S II",
+                "NIKKOR Z 24-120mm f/4 S",
+            ],
+            "nikon_z6_iii": [
+                "NIKKOR Z 24-120mm f/4 S",
+                "NIKKOR Z 24-70mm f/2.8 S II",
+            ],
+            "nikon_zf": [
+                "NIKKOR Z 24-120mm f/4 S",
+                "NIKKOR Z 24-70mm f/2.8 S II",
+            ],
         }
 
         for profile_id, substrings in expected_matrix.items():
@@ -88,9 +146,10 @@ class KitamuraTop10LensesTest(unittest.TestCase):
 
     def test_apsc_dc_dn_not_misapplied_to_full_frame_bodies(self) -> None:
         ff_bodies = (
-            "sony_a1_ii", "sony_a7c_ii", "sony_a7r_vi", "sony_a7rv",
+            "sony_a1_ii", "sony_a7c_ii", "sony_a7r_vi", "sony_a7rv", "sony_a9_iii", "sony_a7_v", "sony_a7cr",
             "sony_fx3", "sony_fx5", "sony_fx6", "sony_fx9", "sony_burano", "sony_venice",
-            "canon_eos_r1", "canon_eos_r5_ii", "canon_eos_r6_iii",
+            "canon_eos_r1", "canon_eos_r5_ii", "canon_eos_r6_iii", "canon_eos_r3", "canon_eos_r5_c", "canon_eos_c80",
+            "nikon_z9", "nikon_z8", "nikon_z6_iii", "nikon_zf", "nikon_z5_ii",
         )
         for pid in ff_bodies:
             for lens in LENS_CATALOG.get(pid, []):

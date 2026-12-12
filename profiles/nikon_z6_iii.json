@@ -1,0 +1,56 @@
+{
+  "profile_id": "nikon_z6_iii",
+  "title": "Nikon Z 6 III Partially-Stacked 24.5MP Full-Frame Hybrid",
+  "schema_version": "2.0",
+  "purpose": "World's first Partially-Stacked 24.5MP Full-Frame CMOS mirrorless camera powered by EXPEED 7, offering a 4000-nit ultra-bright EVF, 8-stop Focus-Point VR, -10 EV low-light AF, and internal 6K60p N-RAW.",
+  "sensor_and_optics": {
+    "camera_system": "Nikon Z 6 III 24.5MP Partially-Stacked Full-Frame",
+    "sensor_type": "35.9 x 23.9mm Full-Frame Partially-Stacked CMOS sensor (24.5MP, EXPEED 7)",
+    "sensor_dimensions": "35.9x23.9mm full-frame partially-stacked sensor (24.5MP)",
+    "full_frame_equivalent": "35mm native full-frame Z-mount",
+    "lens": "NIKKOR Z 24-120mm f/4 S or NIKKOR Z 24-70mm f/2.8 S II",
+    "aperture_sweet_spot": "f/4.0",
+    "iso_base": "ISO 100 base sensitivity (-10 EV low-light AF sensitivity)",
+    "dynamic_range": "14+ stops dynamic range with 14-bit RAW and Rich Tone Portrait Picture Control",
+    "shutter": "14 fps mechanical / 20 fps RAW electronic with 8.0-stop Focus-Point VR"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Low-light twilight, practical dusk streetlamps, or balanced natural daylight leveraging -10 EV AF and 8-stop VR",
+    "light_transport": "Partially-stacked 24.5MP readout delivering clean shadow grain and natural Nikon skin accuracy"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Rich 24.5MP full-frame midtone density and clean dermal micro-texture without over-sharpening",
+      "Focus-Point VR locking razor sharpness right at the active eye point",
+      "Natural low-light atmospheric character with zero smeared chroma noise"
+    ],
+    "depth_and_optics": [
+      "Z-mount large-diameter optical transmission delivering smooth focus falloff",
+      "Zero perspective distortion and clean S-Line micro-contrast",
+      "Authentic Picture Control tonal balance"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Nikon Z 6 III 24.5MP partially-stacked full-frame EXPEED 7 precision with 8-stop Focus-Point VR and NIKKOR Z S-Line optics."
+}

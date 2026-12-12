@@ -1250,6 +1250,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <option value="cam_sony_fx9_6k_oversample">Sony FX9 (PXW-FX9) // 6K Oversampled Full-Frame Cinema ENG</option>
             <option value="cam_sony_burano_pl_ibis">Sony BURANO // 8.6K 16-bit X-OCN PL-Mount IBIS Cinema</option>
             <option value="cam_sony_venice_6k_anamorphic">Sony VENICE (MPC-3610) // 6K Open Gate 1.8x Anamorphic Cinema</option>
+            <option value="cam_sony_fx30_s35_cinema">Sony FX30 (ILME-FX30) // Sigma 18-50mm f/2.8 DC DN (Super 35 / APS-C Dual Base ISO)</option>
+            <option value="cam_canon_r5c_8k_hybrid">Canon EOS R5 C // RF 28-70mm f/2.8 IS STM (45MP Stills &amp; 8K Cinema RF Hybrid)</option>
+            <option value="cam_canon_c80_cinema">Canon EOS C80 // RF 24-70mm F2.8L (BSI Stacked Triple Base ISO RF Cinema)</option>
           </optgroup>
 
           <optgroup label="🎞️ Analog Sheet Film, Large & Medium Formats">
@@ -1272,6 +1275,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <option value="cam_fujifilm_xe5_reala_street">Fujifilm X-E5 40.2MP // XF 27mm f/2.8 R WR @ f/5.6 (Best Travel Camera Overall // Reala Ace Kyoto Street)</option>
             <option value="cam_sony_a7c_ii_cinetone">Sony Alpha 7C II 33MP // FE 40mm F2.5 G @ f/2.8 (S-Cinetone Milan Street Style)</option>
             <option value="cam_nikon_z50_ii_street">Nikon Z50 II 20.9MP // NIKKOR Z DX 24mm f/1.7 @ f/2.8 (Picture Control Ceramicist Workshop)</option>
+            <option value="cam_sony_a6700_sigma1850">Sony Alpha 6700 26.0MP // Sigma 18-50mm f/2.8 DC DN | C (APS-C AI Recognition Hybrid)</option>
+            <option value="cam_canon_r7_apsc">Canon EOS R7 32.5MP // Sigma 18-50mm f/2.8 DC DN (RF) (Flagship APS-C 8-Stop IBIS)</option>
+            <option value="cam_nikon_zf_heritage">Nikon Z f 24.5MP // NIKKOR Z 40mm f/2 SE (Heritage Brass-Dial Full-Frame Mirrorless)</option>
           </optgroup>
 
           <optgroup label="🌲 Weather-Sealed Adventure & Hybrid Documentary">
@@ -1302,6 +1308,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <option value="cam_canon_eos_r6_iii_allrounder">Canon EOS R6 Mark III 32.5MP // RF 24-70mm f/2.8L (All-Rounder Architect Studio)</option>
             <option value="cam_nikon_z5_ii_allrounder">Nikon Z 5 II 24MP // NIKKOR Z 24-70mm f/4 S (All-Rounder Documentary Craft)</option>
             <option value="cam_panasonic_s1rii_micro">Panasonic LUMIX S1R II // Lumix S 100mm f/2.8 Macro (1:1 Orchid Micro-Science)</option>
+            <option value="cam_sony_a9_iii_global">Sony Alpha 9 III 24.6MP // FE 50mm F1.2 GM (Global Shutter 1/80,000s Sync Flagship)</option>
+            <option value="cam_sony_a7_v_hybrid">Sony Alpha 7 V 33.0MP // Sigma 28-70mm f/2.8 DG DN (Partially-Stacked BIONZ XR2 Hybrid)</option>
+            <option value="cam_sony_a7cr_travel61mp">Sony Alpha 7CR 61.0MP // Sigma 85mm f/1.4 DG DN Art (Compact High-Res Full-Frame)</option>
+            <option value="cam_canon_r3_flagship">Canon EOS R3 24.1MP // RF 85mm F1.2L USM (Stacked Integrated-Grip Eye Control AF)</option>
+            <option value="cam_nikon_z8_flagship">Nikon Z 8 45.7MP // NIKKOR Z 24-70mm f/2.8 S II (Stacked EXPEED 7 ISO 64 Flagship)</option>
+            <option value="cam_nikon_z6iii_hybrid">Nikon Z 6 III 24.5MP // NIKKOR Z 24-120mm f/4 S (Partially-Stacked 8-Stop Focus-Point VR)</option>
           </optgroup>
 
           <optgroup label="🔭 DSLR Hall of Fame (Best DSLRs Overall & Category Leaders)">
@@ -3008,6 +3020,112 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         "HD PENTAX-FA 77mm f/1.8 Limited (Legendary Hand-Machined Aluminum Portrait Prime)",
         "HD PENTAX-D FA 15-30mm F2.8 ED SDM WR (Weather-Sealed Landscape & AstroTracer Ultra-Wide)",
         "HD PENTAX-D FA 24-70mm F2.8 ED SDM WR (Rugged Expedition Full-Frame Standard Zoom)"
+      ],
+      nikon_z50_ii: [
+        "NIKKOR Z DX 24mm f/1.7 (36mm equivalent Fast Prime)",
+        "NIKKOR Z DX 16-50mm f/3.5-6.3 VR (Ultra-Compact Pancake Zoom)",
+        "NIKKOR Z 28mm f/2.8 SE (42mm equivalent Heritage Prime)",
+        "NIKKOR Z DX 12-28mm f/3.5-5.6 PZ VR (Ultra-Wide Travel & Vlog Zoom)",
+        "NIKKOR Z DX 50-250mm f/4.5-6.3 VR (Telephoto Action & Detail)",
+        "NIKKOR Z 24-70mm f/2.8 S II (Mark II Flagship Constant-f/2.8 S-Line Zoom, 36-105mm equiv.)",
+        "NIKKOR Z 24-120mm f/4 S (All-Rounder Travel & Documentary Zoom, 36-180mm equiv.)"
+      ],
+      sony_a6700: [
+        "Sigma 18-50mm f/2.8 DC DN | C (E-mount, 27-75mm equivalent — #1 Bestseller in Japan)",
+        "Sony E 16-55mm F2.8 G (SEL1655G Constant-f/2.8 APS-C G Zoom)",
+        "Sigma 28-70mm f/2.8 DG DN | C (FE-mount, 42-105mm equiv. Compact Constant-f/2.8 Zoom)",
+        "Sigma 85mm f/1.4 DG DN Art (FE-mount, 127.5mm equiv. Low-Light Portrait Prime)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (FE-mount, 37.5-300mm equiv. Travel Zoom)",
+        "Sony FE 35mm F1.4 GM (SEL35F14GM, 52.5mm equiv. Standard Prime)"
+      ],
+      sony_fx30: [
+        "Sigma 18-50mm f/2.8 DC DN | C (E-mount, 27-75mm equiv. Compact Super 35 Cinema Zoom)",
+        "Sony E 16-55mm F2.8 G (SEL1655G Super 35 Constant-f/2.8 Cine Zoom)",
+        "Sony E PZ 10-20mm F4 G (SELP1020G Internal Power-Zoom Gimbal Wide)",
+        "Sigma 28-70mm f/2.8 DG DN | C (FE-mount, 42-105mm equiv. Standard Cinema Zoom)",
+        "Sigma 85mm f/1.4 DG DN Art (FE-mount, 127.5mm equiv. Telephoto Cinema Portrait Prime)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (FE-mount Documentary Reach Zoom)"
+      ],
+      sony_a9_iii: [
+        "Sony FE 50mm F1.2 GM (SEL50F12GM Reference High-Speed Prime)",
+        "Sony FE 70-200mm F2.8 GM OSS II (SEL70200GM2 120fps Sports & Action Zoom)",
+        "Sony FE 300mm F2.8 GM OSS (SEL300F28GM Featherweight Sports Prime)",
+        "Sigma 85mm f/1.4 DG DN Art (Compact Low-Light Portrait Prime)",
+        "Sigma 28-70mm f/2.8 DG DN | C (470g Compact Constant-f/2.8 Standard Zoom)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (All-in-One Travel & Sideline Zoom)"
+      ],
+      sony_a7_v: [
+        "Sigma 28-70mm f/2.8 DG DN | C (470g Compact Constant-f/2.8 Standard Zoom)",
+        "Sony FE 24-70mm F2.8 GM II (SEL2470GM2 Flagship Pro Standard Zoom)",
+        "Sigma 85mm f/1.4 DG DN Art (Compact Low-Light Portrait Prime)",
+        "Sony FE 50mm F1.4 GM (SEL50F14GM Compact Master Standard Prime)",
+        "Sony FE 35mm F1.4 GM (SEL35F14GM Natural Environmental Storytelling)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (25mm-Wide All-in-One Travel Zoom)"
+      ],
+      sony_a7cr: [
+        "Sigma 85mm f/1.4 DG DN Art (Compact High-Res Portrait Prime)",
+        "Sony FE 40mm F2.5 G (SEL40F25G Ultra-Compact Street Prime)",
+        "Sigma 28-70mm f/2.8 DG DN | C (470g Compact Constant-f/2.8 Standard Zoom)",
+        "Sony FE 24-70mm F2.8 GM II (SEL2470GM2 Flagship Standard Zoom)",
+        "Tamron 25-200mm f/2.8-5.6 Di III VXD G2 (25mm-Wide Travel Superzoom)"
+      ],
+      canon_eos_r7: [
+        "Sigma 18-50mm f/2.8 DC DN | C (RF mount, 29-80mm equivalent APS-C Standard Zoom)",
+        "Canon RF-S 18-150mm F3.5-6.3 IS STM (29-240mm equiv. Compact Travel Zoom)",
+        "Canon RF 28-70mm f/2.8 IS STM (45-112mm equiv. Weather-Sealed Constant-f/2.8 Zoom)",
+        "Canon RF 100-400mm f/5.6-8 IS USM (160-640mm equiv. Handheld Wildlife Reach)",
+        "Canon RF 50mm f/1.8 STM (80mm equiv. Ultra-Compact Portrait Prime)",
+        "Canon RF 85mm F1.2L USM (136mm equiv. Reference Telephoto Portrait Prime)"
+      ],
+      canon_eos_r3: [
+        "Canon RF 28-70mm F2L USM (Iconic Constant-f/2.0 Medium-Format-Look Standard Zoom)",
+        "Canon RF 85mm F1.2L USM (Reference Professional Portrait Prime)",
+        "Canon RF 24-70mm F2.8L IS USM (Flagship Commercial & Reportage Standard Zoom)",
+        "Canon RF 135mm F1.8L IS USM (Stabilized Telephoto Editorial Portrait Prime)",
+        "Canon RF 28-70mm f/2.8 IS STM (Lightweight Constant-f/2.8 Everyday & Travel Zoom)",
+        "Canon RF 100-400mm f/5.6-8 IS USM (Lightweight Nano USM Telephoto Zoom)",
+        "Canon RF 50mm f/1.8 STM (Ultra-Compact Nifty-Fifty Walkaround Prime)"
+      ],
+      canon_eos_r5_c: [
+        "Canon RF 28-70mm f/2.8 IS STM (Compact Constant-f/2.8 Gimbal & Hybrid Zoom)",
+        "Canon RF 24-70mm F2.8L IS USM (Pro 8K Cinema & Stills Standard Zoom)",
+        "Canon RF 50mm F1.2L USM (Micro-Contrast & Lush Low-Light Prime)",
+        "Canon RF 35mm F1.4L VCM (Voice Coil Cinema & Stills Wide Prime)",
+        "Canon RF 85mm F1.2L USM (Reference Portrait & Hero Close-Up Prime)",
+        "Canon RF 100-400mm f/5.6-8 IS USM (Lightweight Telephoto Reach)",
+        "Canon RF 50mm f/1.8 STM (Ultra-Compact Nifty-Fifty Prime)"
+      ],
+      canon_eos_c80: [
+        "Canon RF 24-70mm F2.8L IS USM (Cinema Production Workhorse Zoom)",
+        "Canon RF 28-70mm F2L USM (Fast Constant-f/2.0 Cinema Zoom)",
+        "Canon RF 35mm F1.4L VCM (De-Clicked Iris Cinema & Documentary Prime)",
+        "Canon RF 28-70mm f/2.8 IS STM (Lightweight Handheld Rig Standard Zoom)",
+        "Canon RF 100-400mm f/5.6-8 IS USM (Lightweight Telephoto Reach)",
+        "Canon RF 50mm f/1.8 STM (Ultra-Compact Nifty-Fifty Prime)"
+      ],
+      nikon_z8: [
+        "NIKKOR Z 24-70mm f/2.8 S II (Mark II Flagship Constant-f/2.8 S-Line Zoom)",
+        "NIKKOR Z 24-120mm f/4 S (All-Rounder Travel & Commercial Zoom)",
+        "NIKKOR Z 85mm f/1.2 S (Ultra-Creamy S-Line Portrait Flagship)",
+        "NIKKOR Z 135mm f/1.8 S Plena (Zero-Vignetting Circular Bokeh Master)",
+        "NIKKOR Z 50mm f/1.2 S (Reference S-Line Standard Prime)",
+        "NIKKOR Z 70-200mm f/2.8 VR S (Flagship Telephoto Sports & Portrait Zoom)"
+      ],
+      nikon_z6_iii: [
+        "NIKKOR Z 24-120mm f/4 S (All-Rounder Travel & Documentary S-Line Zoom)",
+        "NIKKOR Z 24-70mm f/2.8 S II (Mark II Flagship Constant-f/2.8 S-Line Zoom)",
+        "NIKKOR Z 50mm f/1.8 S (Tack-Sharp S-Line Standard Prime)",
+        "NIKKOR Z 85mm f/1.8 S (Clean S-Line Portrait Prime)",
+        "NIKKOR Z 35mm f/1.4 (Available-Light Street & Cinema Prime)",
+        "NIKKOR Z 70-200mm f/2.8 VR S (Telephoto Action & Compression Zoom)"
+      ],
+      nikon_zf: [
+        "NIKKOR Z 40mm f/2 SE (Special Edition Classic Heritage Street Prime)",
+        "NIKKOR Z 24-120mm f/4 S (Versatile S-Line Travel & Documentary Zoom)",
+        "NIKKOR Z 24-70mm f/2.8 S II (Mark II Flagship Constant-f/2.8 S-Line Zoom)",
+        "NIKKOR Z 50mm f/1.2 S (Reference S-Line Standard Prime)",
+        "NIKKOR Z 85mm f/1.8 S (Lightweight Portrait Prime)",
+        "NIKKOR Z 26mm f/2.8 (Ultra-Slim FX Street Pancake Prime)"
       ]
     };
 
@@ -4214,6 +4332,174 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         timeWeather: "golden_hour",
         lighting: "window_daylight",
         filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_sony_a6700_sigma1850: {
+        profile: "sony_a6700",
+        lens: "Sigma 18-50mm f/2.8 DC DN | C (E-mount, 27-75mm equivalent — #1 Bestseller in Japan)",
+        aperture: "f/4.0",
+        subject: "Street fashion photographer pausing under cedar eaves during brisk morning commute, crisp natural skin detail and spontaneous glance",
+        framing: "three-quarter street documentary portrait",
+        environment: "Shibuya side-street with clean stone paving, brushed steel café storefront, and soft reflected morning daylight",
+        wardrobe: "tailored olive field jacket over fine charcoal knit",
+        mood: "Sony Alpha 6700 26.0MP APS-C BSI AI Eye AF precision, Sigma 18-50mm f/2.8 DC DN | C snappy micro-contrast",
+        timeWeather: "morning_fog",
+        lighting: "window_daylight",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_sony_fx30_s35_cinema: {
+        profile: "sony_fx30",
+        lens: "Sigma 18-50mm f/2.8 DC DN | C (E-mount, 27-75mm equiv. Compact Super 35 Cinema Zoom)",
+        aperture: "f/2.8",
+        subject: "Indie musician tuning a weathered acoustic guitar backstage beside warm dressing-room vanity bulbs",
+        framing: "cinematic Super 35 medium portrait",
+        environment: "Intimate timber backstage greenroom with coiled instrument cables and warm practical tungsten glow",
+        wardrobe: "vintage washed denim jacket over black cotton tee",
+        mood: "Sony FX30 Super 35 6K-oversampled cinema frame, Dual Base ISO 800/2500 shadow purity, S-Cinetone skin tones",
+        timeWeather: "night",
+        lighting: "tungsten_candle",
+        filmStock: "arri_logc4",
+        aspectRatio: "16:9"
+      },
+      cam_sony_a9_iii_global: {
+        profile: "sony_a9_iii",
+        lens: "Sony FE 50mm F1.2 GM (SEL50F12GM Reference High-Speed Prime)",
+        aperture: "f/2.8",
+        subject: "Track sprinter exploding from starting blocks through fine misted water spray frozen razor-sharp at 1/80,000s",
+        framing: "decisive high-speed full-body action frame",
+        environment: "Sun-drenched Olympic stadium track lane with crisp chalk lines and suspended airborne water droplets",
+        wardrobe: "technical compression racing singlet and track spikes",
+        mood: "Sony Alpha 9 III Global Shutter zero rolling distortion, 1/80,000s flash sync overpowering midday sun",
+        timeWeather: "noon_sun",
+        lighting: "strobe_para",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_sony_a7_v_hybrid: {
+        profile: "sony_a7_v",
+        lens: "Sigma 28-70mm f/2.8 DG DN | C (470g Compact Constant-f/2.8 Standard Zoom)",
+        aperture: "f/4.0",
+        subject: "Industrial furniture designer inspecting walnut joinery inside a sunlit timber studio, relaxed authentic presence",
+        framing: "three-quarter editorial portrait",
+        environment: "Nordic woodworking loft with tall factory windows and sawdust suspended in warm afternoon daylight",
+        wardrobe: "heavy indigo work shirt and raw selvedge apron",
+        mood: "Sony Alpha 7 V 33MP partially-stacked OLPF-less sharpness with BIONZ XR2 truthful skin warmth",
+        timeWeather: "afternoon",
+        lighting: "window_daylight",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_sony_a7cr_travel61mp: {
+        profile: "sony_a7cr",
+        lens: "Sigma 85mm f/1.4 DG DN Art (Compact High-Res Portrait Prime)",
+        aperture: "f/2.8",
+        subject: "Violin restorer holding an amber varnished scroll near a stone courtyard window, extraordinary 61MP micro-texture",
+        framing: "three-quarter compact full-frame portrait",
+        environment: "Historic Cremona stone luthier workshop bathed in soft directional Italian afternoon sun",
+        wardrobe: "fine beige linen shirt with rolled sleeves",
+        mood: "Sony Alpha 7CR 61.0MP OLPF-less pocketable medium-format acuity, Sigma 85mm f/1.4 DG DN Art creaminess",
+        timeWeather: "afternoon",
+        lighting: "window_daylight",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_canon_r7_apsc: {
+        profile: "canon_eos_r7",
+        lens: "Sigma 18-50mm f/2.8 DC DN | C (RF mount, 29-80mm equivalent APS-C Standard Zoom)",
+        aperture: "f/4.0",
+        subject: "Wildlife conservationist tracking coastal seabirds from windswept basalt cliffs, crisp 32.5MP feather and windbreaker detail",
+        framing: "three-quarter outdoor expedition portrait",
+        environment: "Rugged North Atlantic sea cliffs with rolling coastal mist and muted sea-spray daylight",
+        wardrobe: "weatherproof slate-navy shell jacket and binoculars strap",
+        mood: "Canon EOS R7 32.5MP APS-C reach with Sigma 18-50mm f/2.8 DC DN RF clarity and 8-stop IBIS stability",
+        timeWeather: "overcast",
+        lighting: "window_daylight",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_canon_r3_flagship: {
+        profile: "canon_eos_r3",
+        lens: "Canon RF 85mm F1.2L USM (Reference Professional Portrait Prime)",
+        aperture: "f/2.0",
+        subject: "Prima ballerina standing poised backstage beside velvet curtains illuminated by warm golden stage spill",
+        framing: "integrated-grip flagship three-quarter portrait",
+        environment: "Grand opera house wings with warm tungsten practicals and soft rim haze",
+        wardrobe: "classic ivory satin rehearsal wrap",
+        mood: "Canon EOS R3 24.1MP stacked BSI Eye Control AF precision, luminous RF 85mm f/1.2L shallow depth",
+        timeWeather: "golden_hour",
+        lighting: "golden_hour",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_canon_r5c_8k_hybrid: {
+        profile: "canon_eos_r5_c",
+        lens: "Canon RF 28-70mm f/2.8 IS STM (Compact Constant-f/2.8 Gimbal & Hybrid Zoom)",
+        aperture: "f/4.0",
+        subject: "Architectural lighting director adjusting a brass gallery fixture in soft afternoon skylight",
+        framing: "hybrid 8K cinema and 45MP stills medium portrait",
+        environment: "Contemporary concrete museum gallery with warm timber benches and diffused clerestory light",
+        wardrobe: "minimalist tailored slate overshirt",
+        mood: "Canon EOS R5 C 45MP stills sharpness merged with active-cooled 8K Cinema EOS dynamic roll-off",
+        timeWeather: "afternoon",
+        lighting: "window_daylight",
+        filmStock: "arri_logc4",
+        aspectRatio: "16:9"
+      },
+      cam_canon_c80_cinema: {
+        profile: "canon_eos_c80",
+        lens: "Canon RF 24-70mm F2.8L IS USM (Cinema Production Workhorse Zoom)",
+        aperture: "f/2.8",
+        subject: "Jazz trumpeter seated inside a dimly lit basement club illuminated by warm single-source tungsten practicals",
+        framing: "cinematic 17:9 DCI medium frame",
+        environment: "Brick jazz cellar with gleaming brass horn reflections and soft atmospheric haze",
+        wardrobe: "classic charcoal tailored blazer over unbuttoned collar",
+        mood: "Canon EOS C80 BSI Stacked Triple Base ISO 3200/12800 cleanliness with 16-stop Canon Log 2 highlight roll-off",
+        timeWeather: "night",
+        lighting: "tungsten_candle",
+        filmStock: "arri_logc4",
+        aspectRatio: "16:9"
+      },
+      cam_nikon_z8_flagship: {
+        profile: "nikon_z8",
+        lens: "NIKKOR Z 24-70mm f/2.8 S II (Mark II Flagship Constant-f/2.8 S-Line Zoom)",
+        aperture: "f/4.0",
+        subject: "Orchestral conductor reviewing sheet music beside tall arched conservatory windows in pure ISO 64 daylight",
+        framing: "three-quarter flagship hybrid portrait",
+        environment: "Historic limestone conservatory hall bathed in crisp afternoon north light",
+        wardrobe: "tailored black wool frock coat and crisp cotton cuffs",
+        mood: "Nikon Z 8 45.7MP stacked EXPEED 7 precision at ISO 64 base sensitivity with NIKKOR Z 24-70mm f/2.8 S II clarity",
+        timeWeather: "afternoon",
+        lighting: "window_daylight",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_nikon_z6iii_hybrid: {
+        profile: "nikon_z6_iii",
+        lens: "NIKKOR Z 24-120mm f/4 S (All-Rounder Travel & Documentary S-Line Zoom)",
+        aperture: "f/4.0",
+        subject: "Coastal lighthouse keeper standing on a wet stone jetty at blue hour beneath glowing twilight clouds",
+        framing: "three-quarter twilight documentary portrait",
+        environment: "North Sea granite harbor pier with damp reflections and distant amber beacon light",
+        wardrobe: "heavy waxed fisherman's jacket and wool knit beanie",
+        mood: "Nikon Z 6 III partially-stacked -10 EV autofocus and 8-stop Focus-Point VR twilight sharpness",
+        timeWeather: "blue_hour",
+        lighting: "window_daylight",
+        filmStock: "digital_raw",
+        aspectRatio: "3:2"
+      },
+      cam_nikon_zf_heritage: {
+        profile: "nikon_zf",
+        lens: "NIKKOR Z 40mm f/2 SE (Special Edition Classic Heritage Street Prime)",
+        aperture: "f/2.8",
+        subject: "Independent bookshop owner stacking vintage first editions inside a rain-streaked storefront window",
+        framing: "classic 40mm heritage street portrait",
+        environment: "Edinburgh old-town stone bookshop with warm interior reading lamps against cool overcast rain",
+        wardrobe: "herringbone tweed vest and tortoise-shell glasses",
+        mood: "Nikon Z f 24.5MP BSI heritage tactile aesthetic paired with NIKKOR Z 40mm f/2 SE micro-contrast",
+        timeWeather: "overcast",
+        lighting: "window_daylight",
+        filmStock: "classic_chrome",
         aspectRatio: "3:2"
       }
     };

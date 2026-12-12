@@ -1,0 +1,57 @@
+{
+  "profile_id": "sony_a9_iii",
+  "title": "Sony Alpha 9 III Global Shutter Flagship (ILCE-9M3)",
+  "schema_version": "2.0",
+  "purpose": "World's first full-frame Global Shutter stacked mirrorless camera (24.6MP), enabling 120fps blackout-free capture, zero rolling-shutter distortion, and high-speed flash sync up to 1/80,000s at every shutter speed.",
+  "sensor_and_optics": {
+    "camera_system": "Sony Alpha 9 III 24.6MP Global Shutter (ILCE-9M3)",
+    "sensor_type": "35.6 x 23.8mm Full-Frame Global Shutter Stacked Exmor RS CMOS (24.6MP, BIONZ XR + AI Processing Unit)",
+    "sensor_dimensions": "35.6x23.8mm full-frame global shutter sensor (24.6MP)",
+    "full_frame_equivalent": "35mm native full-frame E-mount",
+    "lens": "Sony FE 50mm F1.2 GM (SEL50F12GM) or Sigma 85mm f/1.4 DG DN Art",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "ISO 250 base sensitivity (1/80,000s global electronic shutter flash sync)",
+    "dynamic_range": "14 stops dynamic range with zero rolling-shutter skew",
+    "shutter": "Global electronic shutter up to 1/80,000s and 120 fps blackout-free RAW"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Ultra-high-speed strobe sync up to 1/80,000s overpowering bright midday sun for razor-frozen action and airborne droplets",
+    "light_transport": "Simultaneous all-pixel global readout eliminating skew, flash banding, and motion smear completely"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Absolute zero rolling shutter distortion on fast athletic limbs, moving garments, or airborne water",
+      "G-Master / Sigma Art micro-contrast with authentic epidermal skin detail and clean tonal transitions",
+      "Zero computational sharpening artifacts or banding"
+    ],
+    "depth_and_optics": [
+      "Blackout-free 120 fps AI tracking locked onto the subject's eyes",
+      "Shallow full-frame optical separation with circular aperture highlights",
+      "True rectilinear optical accuracy without motion wobble"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "motion blur",
+      "rolling shutter distortion",
+      "digital sharpening halos",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights",
+      "flash banding"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "warped limbs",
+      "deformed facial features"
+    ]
+  },
+  "execution_directive": "Enforce Sony Alpha 9 III (ILCE-9M3) full-frame Global Shutter precision with 1/80,000s high-speed flash sync and zero rolling-shutter distortion."
+}

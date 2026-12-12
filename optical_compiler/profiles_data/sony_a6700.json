@@ -1,0 +1,60 @@
+{
+  "profile_id": "sony_a6700",
+  "title": "Sony Alpha 6700 APS-C Flagship Hybrid (ILCE-6700)",
+  "schema_version": "2.0",
+  "purpose": "Flagship 26.0MP APS-C Back-Illuminated Exmor R E-mount hybrid built around BIONZ XR + dedicated AI Processing Unit, 5-axis IBIS, 759-point Real-time Recognition AF, and 10-bit 4:2:2 4K120p capture \u2014 native match for Sigma 18-50mm f/2.8 DC DN | C.",
+  "sensor_and_optics": {
+    "camera_system": "Sony Alpha 6700 26.0MP APS-C (ILCE-6700)",
+    "sensor_type": "23.3 x 15.5mm APS-C Exmor R Back-Illuminated CMOS sensor (26.0MP effective, BIONZ XR + dedicated AI Processing Unit)",
+    "sensor_dimensions": "23.3x15.5mm APS-C Exmor R sensor (26.0MP)",
+    "full_frame_equivalent": "1.5x APS-C crop E-mount native perspective (27-75mm equivalent with Sigma 18-50mm f/2.8 DC DN | C)",
+    "lens": "Sigma 18-50mm f/2.8 DC DN | C (E-mount, 27-75mm equivalent)",
+    "aperture_sweet_spot": "f/4.0",
+    "iso_base": "ISO 100 base sensitivity (Dual Base ISO 800 / 2500 in S-Log3)",
+    "dynamic_range": "14+ stops dynamic range with lossless compressed 14-bit RAW and S-Cinetone",
+    "shutter": "11 fps mechanical/electronic burst with 5-axis 5-stop optical IBIS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Natural open-air daylight or window-lit environmental scene exposing balanced 14-stop APS-C highlight roll-off",
+    "light_transport": "Exmor R BSI photon efficiency with S-Cinetone / Creative Look natural skin coloration and clean shadow retention"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Crisp 26.0MP APS-C resolving power with authentic skin pores, eyebrow hairs, and optical micro-contrast",
+      "Natural 1.5x crop perspective compression with smooth Sigma f/2.8 DC DN transition",
+      "Zero plastic airbrushing, zero digital oversharpening halos"
+    ],
+    "depth_and_optics": [
+      "AI-driven Real-time Eye AF locked cleanly on the near iris",
+      "Balanced f/4.0 APS-C sweet-spot acutance from foreground subject to environmental depth cues",
+      "Clean rectilinear optical geometry across compact E-mount glass"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "illustration",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "beauty filter glow",
+      "computational bokeh",
+      "blown highlights",
+      "crushed shadows"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "fused limbs",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Sony Alpha 6700 (ILCE-6700) 26.0MP APS-C Exmor R BSI + AI Recognition AF precision with natural E-mount optical clarity and organic tonal roll-off."
+}

@@ -1,0 +1,56 @@
+{
+  "profile_id": "canon_eos_r3",
+  "title": "Canon EOS R3 Stacked Integrated-Grip RF Flagship",
+  "schema_version": "2.0",
+  "purpose": "Professional weather-sealed integrated-grip RF flagship built around a 24.1MP Back-Illuminated Stacked CMOS sensor, DIGIC X, Eye Control AF, 30fps RAW burst, up to 8-stop IBIS, and internal 6K60p RAW.",
+  "sensor_and_optics": {
+    "camera_system": "Canon EOS R3 24.1MP Stacked Full-Frame",
+    "sensor_type": "36.0 x 24.0mm Full-Frame Back-Illuminated Stacked CMOS (24.1MP, DIGIC X)",
+    "sensor_dimensions": "36.0x24.0mm full-frame stacked sensor (24.1MP)",
+    "full_frame_equivalent": "35mm native full-frame RF-mount",
+    "lens": "Canon RF 28-70mm F2L USM or Canon RF 85mm F1.2L USM",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "ISO 100 base sensitivity",
+    "dynamic_range": "14.5 stops dynamic range with 14-bit stacked RAW readout",
+    "shutter": "30 fps blackout-free electronic shutter, Eye Control AF, 8-stop coordinated IBIS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Editorial natural light, outdoor golden hour, or studio flash showcasing Canon's rich stacked full-frame skin rendition",
+    "light_transport": "High-speed stacked BSI light gathering with spotless shadows and luminous Canon highlight transitions"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Clean 24.1MP large-pixel stacked full-frame organic grain structure and authentic dermal pores",
+      "Minimal rolling shutter and crisp high-speed motion capture",
+      "Zero plastic skin smoothing or artificial HDR contrast"
+    ],
+    "depth_and_optics": [
+      "L-series RF optical micro-contrast with creamy f/2.0\u2013f/2.8 spatial separation",
+      "Eye Control AF locked onto the subject's primary eye",
+      "Integrated magnesium-alloy vertical-grip editorial stability"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "motion blur",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Canon EOS R3 24.1MP stacked BSI full-frame RF flagship character with rich Canon skin tones, Eye Control AF, and L-series optical precision."
+}

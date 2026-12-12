@@ -1,0 +1,56 @@
+{
+  "profile_id": "canon_eos_r5_c",
+  "title": "Canon EOS R5 C Hybrid 45MP Stills & 8K Cinema RF Camera",
+  "schema_version": "2.0",
+  "purpose": "Dual-system Canon RF flagship combining full 45.0MP full-frame stills architecture with an active-cooled Cinema EOS engine shooting 8K60p internal Cinema RAW Light, Timecode I/O, and native RF optical versatility.",
+  "sensor_and_optics": {
+    "camera_system": "Canon EOS R5 C 45MP Stills & 8K Cinema RF",
+    "sensor_type": "36.0 x 24.0mm Full-Frame CMOS sensor (45.0MP dual Stills/Cinema EOS OS, DIGIC X + active cooling fan)",
+    "sensor_dimensions": "36.0x24.0mm full-frame hybrid cinema/stills sensor (45.0MP)",
+    "full_frame_equivalent": "35mm native full-frame RF-mount",
+    "lens": "Canon RF 28-70mm f/2.8 IS STM or Canon RF 50mm F1.2L USM",
+    "aperture_sweet_spot": "f/4.0",
+    "iso_base": "Dual Base ISO 800 / 3200 in Cinema Log 3 (ISO 100 in Stills)",
+    "dynamic_range": "14+ stops dynamic range in 12-bit Cinema RAW Light & 14-bit C-RAW",
+    "shutter": "Full-frame mechanical/electronic stills shutter + Cinema EOS 180-degree shutter angle"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Directional natural daylight or cinema tungsten lighting anchored to Canon Log 3 / Cinema Gamut roll-off",
+    "light_transport": "Smooth Canon highlight saturation curve preserving delicate facial tones and 45MP surface acuity"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "True 45.0MP full-frame still resolution merged with Cinema EOS tonal depth",
+      "Natural epidermal pores and fine textures without oversharpened digital edges",
+      "Zero chroma smear across deep shadows"
+    ],
+    "depth_and_optics": [
+      "8K-grade RF lens resolving precision across center and corners",
+      "Dual Pixel CMOS AF II focus lock on subject eyes",
+      "Zero distortion or synthetic bokeh look"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "clipped highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Canon EOS R5 C 45MP full-frame stills and 8K Cinema EOS hybrid signature with Dual Base ISO cleanliness and native RF optics."
+}

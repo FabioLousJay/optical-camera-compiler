@@ -1,0 +1,56 @@
+{
+  "profile_id": "sony_a7_v",
+  "title": "Sony Alpha 7 V Partially-Stacked Full-Frame Hybrid (ILCE-7M5)",
+  "schema_version": "2.0",
+  "purpose": "33.0MP Full-Frame Partially-Stacked CMOS mirrorless workhorse powered by BIONZ XR2 + AI Processing Unit, delivering 30fps blackout-free capture, minimal rolling shutter, and balanced 33MP resolution across Sony E/FE optics.",
+  "sensor_and_optics": {
+    "camera_system": "Sony Alpha 7 V 33.0MP Partially-Stacked Full-Frame (ILCE-7M5)",
+    "sensor_type": "35.9 x 23.9mm Full-Frame Partially-Stacked CMOS without low-pass filter (33.0MP, BIONZ XR2 + AI Processing Unit)",
+    "sensor_dimensions": "35.9x23.9mm full-frame partially-stacked sensor (33.0MP)",
+    "full_frame_equivalent": "35mm native full-frame E-mount",
+    "lens": "Sigma 28-70mm f/2.8 DG DN | C or Sony FE 24-70mm F2.8 GM II",
+    "aperture_sweet_spot": "f/4.0",
+    "iso_base": "ISO 100 base sensitivity",
+    "dynamic_range": "15 stops dynamic range with 14-bit uncompressed RAW",
+    "shutter": "10 fps mechanical / 30 fps blackout-free electronic shutter with 5-axis IBIS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Versatile natural daylight, golden hour, or studio flash with BIONZ XR2 balanced skin color science",
+    "light_transport": "AA-filter-less 33MP resolution with clean 15-stop highlight preservation and accurate dermal tones"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "AA-filter-less 33.0MP pixel acutance preserving natural skin texture, vellus hair, and environmental detail",
+      "Accurate BIONZ XR2 skin color rendering without oversaturated digital clipping",
+      "Clean high-ISO smoothness free of chroma blotching"
+    ],
+    "depth_and_optics": [
+      "AI Real-time Recognition AF keeping near eye sharp at 30 fps",
+      "Balanced f/4.0 editorial depth of field across full-frame E-mount zooms and primes",
+      "Clean rectilinear framing free of synthetic bokeh"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Sony Alpha 7 V (ILCE-7M5) 33.0MP partially-stacked full-frame BIONZ XR2 fidelity with crisp AA-filter-less acutance and 15-stop tonal latitude."
+}

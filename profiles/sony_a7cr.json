@@ -1,0 +1,56 @@
+{
+  "profile_id": "sony_a7cr",
+  "title": "Sony Alpha 7CR 61.0MP Compact Full-Frame High-Res (ILCE-7CR)",
+  "schema_version": "2.0",
+  "purpose": "Ultra-compact weather-sealed 61.0MP Full-Frame Exmor R BSI E-mount body combining medium-format-class resolving power with portable travel/environmental ergonomics and AI subject recognition.",
+  "sensor_and_optics": {
+    "camera_system": "Sony Alpha 7CR 61.0MP Compact Full-Frame (ILCE-7CR)",
+    "sensor_type": "35.7 x 23.8mm Full-Frame Exmor R BSI CMOS without optical low-pass filter (61.0MP, BIONZ XR + AI Processing Unit)",
+    "sensor_dimensions": "35.7x23.8mm full-frame compact high-res sensor (61.0MP)",
+    "full_frame_equivalent": "35mm native full-frame E-mount",
+    "lens": "Sigma 85mm f/1.4 DG DN Art or Sony FE 40mm F2.5 G",
+    "aperture_sweet_spot": "f/5.6",
+    "iso_base": "ISO 100 base sensitivity",
+    "dynamic_range": "15 stops dynamic range with Pixel Shift Multi Shooting support",
+    "shutter": "Compact rangefinder-style weather-sealed chassis with 7.0-stop 5-axis IBIS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Crisp directional travel sunlight, open shade, or window light revealing 61MP micro-texture",
+    "light_transport": "61.0MP BSI highlight latitude preserving natural skin tones, architectural detail, and deep shadow textures"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "61.0MP OLPF-less micro-acutance resolving ultra-fine pores, hair strands, and tactile surfaces",
+      "Zero moire and zero digital edge haloing",
+      "Portable full-frame unretouched tonal clarity"
+    ],
+    "depth_and_optics": [
+      "7.0-stop IBIS stabilizing tack-sharp handheld 61MP captures",
+      "AI subject recognition locking focus on the eye in street and travel frames",
+      "True rectilinear perspective without distortion"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Sony Alpha 7CR (ILCE-7CR) compact 61.0MP Exmor R full-frame resolving clarity with natural E-mount micro-contrast."
+}

@@ -195,6 +195,18 @@ PROFILE_DISPLAY_NAMES: dict[str, str] = {
     "canon_eos_850d": "Canon EOS 850D (Rebel T8i) DSLR",
     "canon_eos_250d": "Canon EOS 250D (Rebel SL3) DSLR",
     "pentax_k1_ii": "Pentax K-1 Mark II 36.4MP DSLR",
+    "sony_a6700": "Sony Alpha 6700 26.0MP APS-C (ILCE-6700)",
+    "sony_fx30": "Sony FX30 Super 35 Cinema (ILME-FX30)",
+    "sony_a9_iii": "Sony Alpha 9 III Global Shutter (ILCE-9M3)",
+    "sony_a7_v": "Sony Alpha 7 V 33.0MP (ILCE-7M5)",
+    "sony_a7cr": "Sony Alpha 7CR 61.0MP (ILCE-7CR)",
+    "canon_eos_r7": "Canon EOS R7 32.5MP APS-C Mirrorless",
+    "canon_eos_r3": "Canon EOS R3 24.1MP Stacked Flagship",
+    "canon_eos_r5_c": "Canon EOS R5 C 45MP & 8K Cinema RF",
+    "canon_eos_c80": "Canon EOS C80 Full-Frame RF Cinema",
+    "nikon_z8": "Nikon Z 8 45.7MP Stacked Flagship",
+    "nikon_z6_iii": "Nikon Z 6 III 24.5MP Partially Stacked",
+    "nikon_zf": "Nikon Z f 24.5MP Heritage Mirrorless",
 }
 
 # Default sweet spots for profiles
@@ -895,6 +907,150 @@ DEFAULT_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "angle": "eye-level rugged field perspective",
         "medium_type": "35mm_dslr_rugged",
     },
+    "sony_a6700": {
+        "lens": "Sigma 18-50mm f/2.8 DC DN | C",
+        "aperture": "f/4.0",
+        "dof": "26.0MP APS-C Exmor R BSI + AI Recognition AF precision with balanced 27-75mm equivalent depth",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "window_daylight",
+        "lighting": "Crisp Outdoor Daylight with Sony AI Subject Exposure & S-Cinetone Natural Skin Color",
+        "framing": "three-quarter travel & street editorial portrait",
+        "angle": "eye-level agile mirrorless",
+        "medium_type": "aps_c_mirrorless_sony",
+    },
+    "sony_fx30": {
+        "lens": "Sigma 18-50mm f/2.8 DC DN | C",
+        "aperture": "f/2.8",
+        "dof": "26.1MP Super 35 / APS-C 6K-oversampled cinematic depth with Dual Base ISO 800/2500 shadow purity",
+        "aspect_ratio": "16:9",
+        "film_stock": "arri_logc4",
+        "lighting_key": "window_daylight",
+        "lighting": "Moody Practical Dusk & Natural Daylight Calibrated for Super 35 Dual Base ISO 800/2500",
+        "framing": "cinematic Super 35 medium frame",
+        "angle": "eye-level handheld gimbal cinema",
+        "medium_type": "aps_c_cinema",
+    },
+    "sony_a9_iii": {
+        "lens": "Sony FE 50mm F1.2 GM",
+        "aperture": "f/2.8",
+        "dof": "Global Shutter zero-rolling-shutter clarity at 120 fps and 1/80,000s flash sync with razor AI Eye AF",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "strobe_para",
+        "lighting": "High-Speed 1/80,000s Global Shutter Flash Sync Overpowering Bright Midday Sun",
+        "framing": "decisive high-speed action portrait",
+        "angle": "dynamic sports & editorial eye-level",
+        "medium_type": "full_frame_global_shutter",
+    },
+    "sony_a7_v": {
+        "lens": "Sigma 28-70mm f/2.8 DG DN | C",
+        "aperture": "f/4.0",
+        "dof": "33.0MP OLPF-less Partially-Stacked Full-Frame micro-acutance with BIONZ XR2 skin color accuracy",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "window_daylight",
+        "lighting": "Balanced Available Daylight with 15-Stop Partially-Stacked Highlight Roll-Off",
+        "framing": "three-quarter hybrid editorial portrait",
+        "angle": "eye-level documentary precision",
+        "medium_type": "35mm_mirrorless_hybrid",
+    },
+    "sony_a7cr": {
+        "lens": "Sigma 85mm f/1.4 DG DN Art",
+        "aperture": "f/2.8",
+        "dof": "61.0MP OLPF-less Full-Frame resolving clarity inside a compact weather-sealed rangefinder-style chassis",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "window_daylight",
+        "lighting": "Crisp Directional Travel Sunlight Retaining 61MP Dermal & Architectural Detail",
+        "framing": "three-quarter high-res environmental portrait",
+        "angle": "eye-level compact street perspective",
+        "medium_type": "35mm_mirrorless_compact_hires",
+    },
+    "canon_eos_r7": {
+        "lens": "Sigma 18-50mm f/2.8 DC DN | C (RF mount)",
+        "aperture": "f/4.0",
+        "dof": "32.5MP APS-C RF high-density resolving power with 8-stop IBIS and Dual Pixel CMOS AF II tracking",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "window_daylight",
+        "lighting": "Natural Daylight & Golden Open Shade with Warm Signature Canon Skin Tones",
+        "framing": "three-quarter action & wildlife editorial frame",
+        "angle": "eye-level telephoto reach",
+        "medium_type": "aps_c_mirrorless_canon",
+    },
+    "canon_eos_r3": {
+        "lens": "Canon RF 85mm F1.2L USM",
+        "aperture": "f/2.0",
+        "dof": "24.1MP Stacked BSI Full-Frame smoothness with Eye Control AF and L-series shallow optical depth",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "golden_hour",
+        "lighting": "Luminous Editorial Light with Clean Stacked BSI Shadows & Flattering Canon Color",
+        "framing": "integrated-grip flagship editorial portrait",
+        "angle": "eye-level decisive portrait",
+        "medium_type": "35mm_stacked_flagship_canon",
+    },
+    "canon_eos_r5_c": {
+        "lens": "Canon RF 28-70mm f/2.8 IS STM",
+        "aperture": "f/4.0",
+        "dof": "45.0MP Stills & 8K Cinema EOS hybrid depth pairing high-res sharpness with Cinema Log 3 skin warmth",
+        "aspect_ratio": "16:9",
+        "film_stock": "arri_logc4",
+        "lighting_key": "window_daylight",
+        "lighting": "Cinematic Available Daylight & Dual Base ISO Interior Practicals",
+        "framing": "hybrid 8K cinema & stills medium portrait",
+        "angle": "eye-level production frame",
+        "medium_type": "35mm_cinema_hybrid_canon",
+    },
+    "canon_eos_c80": {
+        "lens": "Canon RF 24-70mm F2.8L IS USM",
+        "aperture": "f/2.8",
+        "dof": "19MP BSI Stacked Full-Frame cinema depth with Triple Base ISO (800/3200/12800) & internal ND shallow-DOF separation",
+        "aspect_ratio": "16:9",
+        "film_stock": "arri_logc4",
+        "lighting_key": "tungsten_candle",
+        "lighting": "16-Stop Canon Log 2 Cinema Daylight or Low-Light Practicals at Triple Base ISO",
+        "framing": "anamorphic-style 17:9 DCI cinema medium portrait",
+        "angle": "cinema dolly eye-level",
+        "medium_type": "35mm_cinema_canon",
+    },
+    "nikon_z8": {
+        "lens": "NIKKOR Z 24-70mm f/2.8 S II",
+        "aperture": "f/4.0",
+        "dof": "45.7MP Stacked Full-Frame ISO 64 clarity with EXPEED 7 deep-learning Eye-AF and S-Line edge acutance",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "window_daylight",
+        "lighting": "Neutral Precision Natural Daylight Anchored to ISO 64 Base Dynamic Range",
+        "framing": "three-quarter pro hybrid editorial portrait",
+        "angle": "eye-level balanced perspective",
+        "medium_type": "35mm_stacked_flagship_nikon",
+    },
+    "nikon_z6_iii": {
+        "lens": "NIKKOR Z 24-120mm f/4 S",
+        "aperture": "f/4.0",
+        "dof": "24.5MP Partially-Stacked EXPEED 7 sharpness with 8-stop Focus-Point VR and -10 EV low-light AF precision",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "window_daylight",
+        "lighting": "Low-Light Twilight & Natural Daylight Preserved by 8-Stop Focus-Point VR",
+        "framing": "three-quarter hybrid documentary portrait",
+        "angle": "eye-level agile handheld",
+        "medium_type": "35mm_partially_stacked_nikon",
+    },
+    "nikon_zf": {
+        "lens": "NIKKOR Z 40mm f/2 SE",
+        "aperture": "f/2.8",
+        "dof": "24.5MP BSI heritage Full-Frame warmth with tactile mechanical dial cadence and 8-stop Focus-Point IBIS",
+        "aspect_ratio": "3:2",
+        "film_stock": "classic_chrome",
+        "lighting_key": "window_daylight",
+        "lighting": "Available Street Daylight & Cozy Dim Interiors Stabilized at Slow Shutters",
+        "framing": "classic 40mm heritage street documentary portrait",
+        "angle": "eye-level candid street",
+        "medium_type": "35mm_heritage_mirrorless_nikon",
+    },
 }
 
 
@@ -1099,19 +1255,19 @@ class PromptIntelligenceEngine:
         if intent.primary_genre in ("portrait", "fashion", "documentary"):
             if profile_id in ("phase_one_iq4", "hasselblad_x2d_ii_100c", "fujifilm_gfx100ii"):
                 score += 35.0  # Flagship medium format resolves unmatched skin and fabric
-            elif profile_id in ("sony_a7r_vi", "nikon_d850", "canon_eos_5d_iv"):
-                score += 33.0  # 66.8MP Stacked Full-Frame & Flagship Full-Frame DSLRs
-            elif profile_id in ("canon_eos_r5_ii", "nikon_z9", "leica_sl3_p", "leica_m11", "leica_m11p_hammertone", "sony_a7c_ii", "canon_eos_5d_iii", "pentax_k1_ii", "nikon_d780"):
+            elif profile_id in ("sony_a7r_vi", "nikon_d850", "canon_eos_5d_iv", "nikon_z8", "sony_a7cr"):
+                score += 33.0  # High-Res Stacked & Flagship Full-Frame bodies
+            elif profile_id in ("canon_eos_r5_ii", "nikon_z9", "leica_sl3_p", "leica_m11", "leica_m11p_hammertone", "sony_a7c_ii", "canon_eos_5d_iii", "pentax_k1_ii", "nikon_d780", "sony_a7_v", "nikon_z6_iii", "canon_eos_r3"):
                 score += 25.0
             elif profile_id in ("pentax_67ii", "contax_645", "hasselblad_500cm", "mamiya_rz67", "leica_ma_hammertone"):
                 score += 30.0  # Analog character portraits
-            elif profile_id in ("panasonic_lumix_g97", "nikon_z50_ii", "fujifilm_x_e5", "canon_eos_250d", "nikon_d3500"):
-                score += 25.0  # Tactile artisan/travel/everyday documentary
+            elif profile_id in ("panasonic_lumix_g97", "nikon_z50_ii", "fujifilm_x_e5", "canon_eos_250d", "nikon_d3500", "sony_a6700", "canon_eos_r7", "nikon_zf"):
+                score += 25.0  # Tactile artisan/travel/APS-C/heritage documentary
 
         elif intent.primary_genre == "street":
-            if profile_id in ("leica_m11", "leica_m11p_hammertone", "leica_ma_hammertone", "leica_m6_analog", "ricoh_gr_iv", "fujifilm_gfx100rf", "fujifilm_x_e5"):
+            if profile_id in ("leica_m11", "leica_m11p_hammertone", "leica_ma_hammertone", "leica_m6_analog", "ricoh_gr_iv", "fujifilm_gfx100rf", "fujifilm_x_e5", "nikon_zf"):
                 score += 40.0
-            elif profile_id in ("contax_t2", "nikon_fm2", "leica_q3_monochrom", "canon_powershot_g7x_iii", "sony_a7c_ii", "nikon_z50_ii", "canon_eos_850d", "canon_eos_250d"):
+            elif profile_id in ("contax_t2", "nikon_fm2", "leica_q3_monochrom", "canon_powershot_g7x_iii", "sony_a7c_ii", "nikon_z50_ii", "canon_eos_850d", "canon_eos_250d", "sony_a6700", "sony_a7cr"):
                 score += 35.0
 
         elif intent.primary_genre == "architecture":
@@ -1121,19 +1277,19 @@ class PromptIntelligenceEngine:
                 score += 25.0
 
         elif intent.primary_genre in ("wildlife", "sports_action"):
-            if profile_id in ("sony_a1_ii", "canon_eos_r1", "nikon_z9", "nikon_d500", "nikon_d850", "sony_a7r_vi"):
+            if profile_id in ("sony_a1_ii", "sony_a9_iii", "canon_eos_r1", "canon_eos_r3", "nikon_z9", "nikon_z8", "nikon_d500", "nikon_d850", "sony_a7r_vi"):
                 score += 45.0
-            elif profile_id in ("canon_eos_r5_ii", "canon_eos_r6_iii", "canon_eos_90d"):
+            elif profile_id in ("canon_eos_r5_ii", "canon_eos_r6_iii", "canon_eos_r7", "canon_eos_90d", "sony_a6700"):
                 score += 30.0
 
         elif intent.primary_genre == "macro_detail":
-            if profile_id in ("panasonic_lumix_s1rii", "sony_a7r_vi", "sony_a7rv", "phase_one_iq4", "canon_eos_r5_ii", "nikon_d850"):
+            if profile_id in ("panasonic_lumix_s1rii", "sony_a7r_vi", "sony_a7rv", "sony_a7cr", "phase_one_iq4", "canon_eos_r5_ii", "nikon_d850", "nikon_z8"):
                 score += 45.0
             elif profile_id in ("mamiya_rz67", "om_system_om5_ii", "pentax_k1_ii"):
                 score += 35.0
 
         elif intent.primary_genre == "cinema":
-            if profile_id in ("arri_alexa_35", "arri_alexa_265", "sony_fx_series", "sony_burano", "sony_venice", "sony_fx5", "sony_fx6", "sony_fx9", "sony_fx3", "imax_msm_9802"):
+            if profile_id in ("arri_alexa_35", "arri_alexa_265", "sony_fx_series", "sony_burano", "sony_venice", "sony_fx5", "sony_fx6", "sony_fx9", "sony_fx3", "sony_fx30", "canon_eos_c80", "canon_eos_r5_c", "imax_msm_9802"):
                 score += 45.0
             elif profile_id == "hasselblad_xpan":
                 score += 30.0
@@ -1181,16 +1337,17 @@ class PromptIntelligenceEngine:
                 score += 60.0
 
         if intent.is_cinematic_intent:
-            if profile_id in ("arri_alexa_35", "arri_alexa_265", "sony_fx_series", "sony_burano", "sony_venice", "sony_fx5", "sony_fx6", "sony_fx9", "sony_fx3", "hasselblad_xpan"):
+            if profile_id in ("arri_alexa_35", "arri_alexa_265", "sony_fx_series", "sony_burano", "sony_venice", "sony_fx5", "sony_fx6", "sony_fx9", "sony_fx3", "sony_fx30", "canon_eos_c80", "canon_eos_r5_c", "hasselblad_xpan"):
                 score += 35.0
 
         if intent.is_action_intent:
-            if profile_id in ("sony_a1_ii", "canon_eos_r1", "nikon_z9"):
+            if profile_id in ("sony_a1_ii", "sony_a9_iii", "canon_eos_r1", "canon_eos_r3", "nikon_z9", "nikon_z8"):
                 score += 30.0
 
         # Specific hardware brand or model boost if explicitly requested in prompt
         camera_display = PROFILE_DISPLAY_NAMES.get(profile_id, "").lower()
-        if profile_id.replace("_", " ") in prompt_lower or (camera_display and camera_display in prompt_lower):
+        pid_words = profile_id.replace("_", " ")
+        if re.search(r"\b" + re.escape(pid_words) + r"\b", prompt_lower) or (camera_display and camera_display in prompt_lower):
             score += 50.0
         elif any(k in prompt_lower for k in ["x-e5", "xe5", "fujifilm x-e5", "fuji x-e5", "xf 27mm"]):
             if profile_id == "fujifilm_x_e5":
@@ -1241,6 +1398,9 @@ class PromptIntelligenceEngine:
         elif any(k in prompt_lower for k in ["sony fx5", "ilme-fx5", "fx5", "5k open gate", "triple base iso"]):
             if profile_id == "sony_fx5":
                 score += 60.0
+        elif any(k in prompt_lower for k in ["fx30", "ilme-fx30"]):
+            if profile_id == "sony_fx30":
+                score += 60.0
         elif any(k in prompt_lower for k in ["sony fx3", "ilme-fx3", "fx3", "fx3a"]):
             if profile_id == "sony_fx3":
                 score += 60.0
@@ -1261,6 +1421,39 @@ class PromptIntelligenceEngine:
                 score += 60.0
         elif any(k in prompt_lower for k in ["leica m11-p", "leica m-11p", "m11-p", "m-11p", "m-11 p", "triple resolution raw", "2.4m dot", "hammertone"]):
             if profile_id == "leica_m11p_hammertone":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["a6700", "alpha 6700", "ilce-6700"]):
+            if profile_id == "sony_a6700":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["a9 iii", "a9iii", "ilce-9m3", "global shutter", "1/80,000"]):
+            if profile_id == "sony_a9_iii":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["a7 v", "a7v", "ilce-7m5", "alpha 7 v"]):
+            if profile_id == "sony_a7_v":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["a7cr", "ilce-7cr", "alpha 7cr"]):
+            if profile_id == "sony_a7cr":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["eos r7", "canon r7", "rf-s"]):
+            if profile_id == "canon_eos_r7":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["eos r3", "canon r3", "eye control af"]):
+            if profile_id == "canon_eos_r3":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["r5 c", "r5c", "eos r5 c"]):
+            if profile_id == "canon_eos_r5_c":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["eos c80", "canon c80"]):
+            if profile_id == "canon_eos_c80":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["nikon z8", "nikon z 8", "8.3k n-raw"]):
+            if profile_id == "nikon_z8":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["nikon z6 iii", "nikon z 6 iii", "z6 iii", "z6iii"]):
+            if profile_id == "nikon_z6_iii":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["nikon zf", "nikon z f"]):
+            if profile_id == "nikon_zf":
                 score += 60.0
 
         return score

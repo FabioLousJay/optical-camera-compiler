@@ -1,0 +1,56 @@
+{
+  "profile_id": "nikon_zf",
+  "title": "Nikon Z f Full-Frame Heritage Tactile Mirrorless",
+  "schema_version": "2.0",
+  "purpose": "24.5MP Full-Frame BSI CMOS heritage mirrorless camera housing EXPEED 7 processing, machined brass dials, dedicated monochrome switch, 8-stop Focus-Point IBIS, and 96MP Pixel Shift inside an FM2-inspired Z-mount chassis.",
+  "sensor_and_optics": {
+    "camera_system": "Nikon Z f 24.5MP Heritage Full-Frame",
+    "sensor_type": "35.9 x 23.9mm Full-Frame Back-Illuminated CMOS sensor (24.5MP, EXPEED 7)",
+    "sensor_dimensions": "35.9x23.9mm full-frame BSI sensor (24.5MP / 96MP Pixel Shift)",
+    "full_frame_equivalent": "35mm native full-frame Z-mount",
+    "lens": "NIKKOR Z 40mm f/2 SE or NIKKOR Z 24-120mm f/4 S",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "ISO 100 base sensitivity",
+    "dynamic_range": "14.4 stops dynamic range with Rich Tone Portrait & Deep Tone Monochrome profiles",
+    "shutter": "14 fps mechanical shutter, machined brass dials, 8.0-stop Focus-Point VR IBIS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Available street daylight, overcast drizzle, or moody caf\u00e9 tungsten captured handheld at slow shutters via 8-stop IBIS",
+    "light_transport": "Classic Nikon tonal honesty pairing FM2 documentary aesthetic with modern Z-mount sharpness"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Rich 24.5MP BSI tonal gradation with organic film-like micro-contrast",
+      "Natural human skin texture rendered smoothly without plastic AI sheen",
+      "Clean 8-stop IBIS edge definition even in dim ambient scenes"
+    ],
+    "depth_and_optics": [
+      "Classic 40mm / 50mm documentary street perspective with circular Z-mount bokeh",
+      "Focus-Point VR tracking the subject's eyes accurately",
+      "True rectilinear optical accuracy"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Nikon Z f 24.5MP full-frame BSI tactile heritage precision with EXPEED 7 Focus-Point VR and NIKKOR Z optics."
+}

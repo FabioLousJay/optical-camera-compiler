@@ -1,0 +1,56 @@
+{
+  "profile_id": "nikon_z8",
+  "title": "Nikon Z 8 Stacked 45.7MP Pro Hybrid Full-Frame",
+  "schema_version": "2.0",
+  "purpose": "Compact D850-grade flagship sharing the Z 9's 45.7MP Stacked Full-Frame CMOS sensor and EXPEED 7 processor without an integrated grip \u2014 1/32,000s electronic shutter, zero blackout, 8.3K N-RAW, and NIKKOR Z S-Line resolution.",
+  "sensor_and_optics": {
+    "camera_system": "Nikon Z 8 45.7MP Stacked Full-Frame",
+    "sensor_type": "35.9 x 23.9mm Full-Frame Stacked BSI CMOS without mechanical shutter (45.7MP, EXPEED 7)",
+    "sensor_dimensions": "35.9x23.9mm full-frame stacked sensor (45.7MP)",
+    "full_frame_equivalent": "35mm native full-frame Z-mount",
+    "lens": "NIKKOR Z 24-70mm f/2.8 S II (Mark II Flagship) or NIKKOR Z 85mm f/1.2 S",
+    "aperture_sweet_spot": "f/4.0",
+    "iso_base": "ISO 64 base sensor sensitivity",
+    "dynamic_range": "14.8+ stops dynamic range with 14-bit High-Efficiency RAW",
+    "shutter": "Pure stacked electronic shutter up to 1/32,000s, 20 fps RAW, 6-stop 5-axis Synchro VR"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Precision directional daylight, dramatic chiaroscuro, or studio strobe anchored to ISO 64 base fidelity",
+    "light_transport": "45.7MP ISO 64 tonal depth retaining neutral skin honesty, deep shadows, and zero blown highlights"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Flagship 45.7MP stacked sensor micro-contrast resolving crisp pores, eyelashes, and fine textures",
+      "Pure ISO 64 cleanliness without noise-reduction smearing",
+      "Zero sharpening halos or synthetic color cast"
+    ],
+    "depth_and_optics": [
+      "Deep-learning EXPEED 7 Eye-AF locked onto the near iris",
+      "S-Line Z-mount corner-to-corner edge acutance and creamy circular bokeh",
+      "Clean rectilinear optical fidelity"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "plastic skin",
+      "airbrushed skin",
+      "computational bokeh",
+      "blown highlights"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "deformed facial features",
+      "wide angle"
+    ]
+  },
+  "execution_directive": "Enforce Nikon Z 8 45.7MP stacked full-frame EXPEED 7 clarity at ISO 64 base sensitivity with flagship NIKKOR Z S-Line optics."
+}
