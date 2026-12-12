@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
 import os
 import re
+import shutil
+import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Optional
+
+MAX_VLM_EDGE_PX = 1600
+MAX_OLLAMA_RAW_IMAGE_BYTES = 18 * 1024 * 1024
 
 from .compiler import OpticalCompiler
 from .intelligence import PromptIntelligenceEngine
@@ -78,18 +85,103 @@ def get_vision_status(ollama_url: str = DEFAULT_OLLAMA_URL, timeout: float = 2.5
         }
 
 
+def _resize_and_encode_for_vlm(
+    raw_bytes: bytes,
+    source_path: Optional[Path] = None,
+    max_edge: int = MAX_VLM_EDGE_PX,
+) -> bytes:
+    """Downscale and normalize reference images (e.g. 102MP PNG/TIFF) to compact sRGB JPEG for Ollama.
+
+    Prevents HTTP 413 Payload Too Large rejections and speeds up VLM vision encoding while
+    preserving crisp facial, wardrobe, lighting, and environment detail.
+    """
+    try:
+        from PIL import Image, ImageOps
+
+        Image.MAX_IMAGE_PIXELS = None
+        with Image.open(io.BytesIO(raw_bytes)) as opened:
+            im = ImageOps.exif_transpose(opened)
+            if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+                rgba = im.convert("RGBA")
+                bg = Image.new("RGB", rgba.size, (255, 255, 255))
+                bg.paste(rgba, mask=rgba.split()[3])
+                im = bg
+            elif im.mode != "RGB":
+                im = im.convert("RGB")
+
+            if max(im.size) > max_edge:
+                im.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
+
+            buf = io.BytesIO()
+            im.save(buf, format="JPEG", quality=92, optimize=True)
+            return buf.getvalue()
+    except ImportError:
+        pass
+    except Exception:
+        # Tiny non-image fixtures in unit tests or malformed headers fall through cleanly below
+        if len(raw_bytes) <= 256 * 1024:
+            return raw_bytes
+
+    sips_bin = shutil.which("sips")
+    if sips_bin:
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                in_file = source_path if (source_path and source_path.is_file()) else Path(tmpdir) / "input.img"
+                if in_file != source_path:
+                    in_file.write_bytes(raw_bytes)
+                out_file = Path(tmpdir) / "vlm_resized.jpg"
+                proc = subprocess.run(
+                    [
+                        sips_bin,
+                        "-Z",
+                        str(max_edge),
+                        "-s",
+                        "format",
+                        "jpeg",
+                        "-s",
+                        "formatOptions",
+                        "92",
+                        str(in_file),
+                        "--out",
+                        str(out_file),
+                    ],
+                    capture_output=True,
+                    check=False,
+                    timeout=30,
+                )
+                if proc.returncode == 0 and out_file.is_file() and out_file.stat().st_size > 0:
+                    return out_file.read_bytes()
+        except Exception:
+            pass
+
+    if len(raw_bytes) > MAX_OLLAMA_RAW_IMAGE_BYTES:
+        mb = len(raw_bytes) / (1024 * 1024)
+        raise RuntimeError(
+            f"Reference image is {mb:.1f} MB and could not be downscaled safely for Ollama "
+            "(missing Pillow/sips image decoder)."
+        )
+    return raw_bytes
+
+
 def _load_image_base64(
     *,
     image_path: Optional[str] = None,
     data_url: Optional[str] = None,
     repo_root: Optional[Path] = None,
+    max_edge: int = MAX_VLM_EDGE_PX,
 ) -> str:
-    """Resolve an uploaded file path or base64 data URL into a clean base64 payload."""
+    """Resolve an uploaded file path or base64 data URL into a VLM-ready compact base64 payload."""
     if data_url and data_url.strip():
         raw = data_url.strip()
-        if "," in raw and raw.lower().startswith("data:"):
-            return raw.split(",", 1)[1].strip()
-        return raw
+        b64_part = raw.split(",", 1)[1].strip() if ("," in raw and raw.lower().startswith("data:")) else raw
+        try:
+            decoded = base64.b64decode(b64_part, validate=False)
+            optimized = _resize_and_encode_for_vlm(decoded, max_edge=max_edge)
+            return base64.b64encode(optimized).decode("ascii")
+        except Exception:
+            if len(b64_part) > MAX_OLLAMA_RAW_IMAGE_BYTES * 4 // 3:
+                raise
+            return b64_part
 
     if image_path and image_path.strip():
         candidate = Path(image_path.strip())
@@ -99,7 +191,9 @@ def _load_image_base64(
                 candidate = rel_candidate
         if not candidate.is_file():
             raise FileNotFoundError(f"Reference image not found: {candidate}")
-        return base64.b64encode(candidate.read_bytes()).decode("ascii")
+        raw_bytes = candidate.read_bytes()
+        optimized = _resize_and_encode_for_vlm(raw_bytes, source_path=candidate, max_edge=max_edge)
+        return base64.b64encode(optimized).decode("ascii")
 
     raise ValueError("Attach a reference image first before running local Vision analysis.")
 
@@ -214,7 +308,12 @@ def analyze_reference_image(
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             ollama_data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as err:
-        detail = err.read().decode("utf-8", errors="ignore")
+        detail = err.read().decode("utf-8", errors="ignore").strip()
+        if err.code == 413:
+            raise RuntimeError(
+                f"Ollama rejected image payload as too large (HTTP 413, ~{len(req_body)/(1024*1024):.1f} MB). "
+                f"Detail: {detail or 'request entity too large'}"
+            ) from err
         raise RuntimeError(f"Ollama returned HTTP {err.code}: {detail}") from err
 
     raw_content = ((ollama_data.get("message") or {}).get("content") or "").strip()
@@ -224,7 +323,7 @@ def analyze_reference_image(
     # Combine transformed_scene + goal weather/mood cues for deterministic rig selection
     advisor_query = transformed_scene
     if goal_clean and goal_clean.lower() not in transformed_scene.lower():
-        advisor_query = f"{transformed_scene}. {goal_clean}"
+        advisor_query = f"{transformed_scene.rstrip('. ')}. {goal_clean}"
 
     target_engine = TargetEngine.from_str(target)
     recs = PromptIntelligenceEngine.recommend_rigs(

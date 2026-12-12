@@ -9,7 +9,12 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from optical_compiler.intelligence import PromptIntelligenceEngine
-from optical_compiler.vision_advisor import analyze_reference_image, get_vision_status
+from optical_compiler.vision_advisor import (
+    MAX_VLM_EDGE_PX,
+    _load_image_base64,
+    analyze_reference_image,
+    get_vision_status,
+)
 from optical_compiler.web import HTML_TEMPLATE, StudioAPIHandler
 
 
@@ -143,6 +148,23 @@ class VisionAdvisorSuiteTest(unittest.TestCase):
 
         code_bad, _ = call_handler("POST", "/api/vision/analyze", b'{"user_goal":"snow"}')
         self.assertEqual(code_bad, 400)
+
+    def test_large_rgba_image_is_downscaled_to_compact_rgb_jpeg(self) -> None:
+        import base64
+        import tempfile
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            big_png = Path(tmpdir) / "oversized_rgba.png"
+            Image.new("RGBA", (3200, 2400), (120, 140, 160, 255)).save(big_png, format="PNG")
+            b64_out = _load_image_base64(image_path=str(big_png))
+            decoded = base64.b64decode(b64_out)
+            with Image.open(io.BytesIO(decoded)) as out_im:
+                self.assertEqual(out_im.format, "JPEG")
+                self.assertEqual(out_im.mode, "RGB")
+                self.assertLessEqual(max(out_im.size), MAX_VLM_EDGE_PX)
+                self.assertEqual(out_im.size, (1600, 1200))
+            self.assertLess(len(decoded), 256 * 1024)
 
 
 if __name__ == "__main__":
