@@ -109,7 +109,7 @@ class FluxRawAdapter(BaseAdapter):
         sentences.append(
             "Captured in 16-bit raw mode without digital smoothing or computational beauty filters. "
             "Natural epidermal skin topography with visible micro-pores, fine vellus facial hairs, organic dermal blemishes, and accurate subsurface scattering. "
-            "Fabric weaves, textures, and material surfaces exhibit tangible micro-relief with uncompressed acutance."
+            "Surface details and physical textures exhibit tangible micro-relief with uncompressed acutance."
         )
 
         # 6. Hand Biomechanics

@@ -218,6 +218,22 @@ class VisionAdvisorSuiteTest(unittest.TestCase):
             compiled.positive_prompt,
         )
 
+    def test_zero_unrequested_modesty_or_wardrobe_constraints_across_all_targets(self) -> None:
+        from optical_compiler import compile_scene
+
+        for target in ("qwen_image", "flux", "sdxl", "imagen3", "firefly", "midjourney", "gpt_images", "humain"):
+            payload = compile_scene(
+                "Sensual barefoot portrait of an adult sitting on white sheets in soft morning sun",
+                profile="phase_one_iq4",
+                target=target,
+            )
+            pos_low = payload.positive_prompt.lower()
+            neg_low = payload.negative_prompt.lower()
+            for forbidden in ("dignified", "consistent wardrobe", "correct footwear", "fully clothed", "tasteful", "safe ethical"):
+                self.assertNotIn(forbidden, pos_low, f"{target} injected unrequested constraint '{forbidden}'")
+            for forbidden_neg in ("inconsistent clothing", "wrong shoes"):
+                self.assertNotIn(forbidden_neg, neg_low, f"{target} injected unrequested negative '{forbidden_neg}'")
+
 
 if __name__ == "__main__":
     unittest.main()

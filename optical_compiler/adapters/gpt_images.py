@@ -193,7 +193,7 @@ class GPTImagesAdapter(BaseAdapter):
             )) and not (scene.has_product_lock or ref_mode == ReferenceMode.PRODUCT_LOCK)
             has_explicit_rear = any(k in (scene.camera_angle or "").lower() for k in ("behind", "rear", "from back", "back view"))
             if is_portrait and not has_explicit_rear:
-                base_instr += " Gaze and posture: Facing camera with direct eye contact, natural dignified expression and posture."
+                base_instr += " Gaze and posture: Facing camera with direct eye contact."
                 if scene.has_body_morphology or any(k in scene.subject.lower() for k in ("obese", "overweight", "plus-size", "plus size", "heavyweight", "belly", "gut")):
                     base_instr += " Perspective & distance discipline: Natural perspective captured from sufficient camera distance to prevent optical barrel distortion or foreshortening. Keep full head and garments fully visible within the frame. Anatomically correct visible hands with five articulated digits."
             sections.append(base_instr)

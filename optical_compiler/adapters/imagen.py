@@ -170,7 +170,7 @@ class ImagenAdapter(BaseAdapter):
                 "model", "dancer", "worker", "craftsman", "people", "two", "face", "beauty", "editorial"
             )) and not is_product_lock and not is_recon_4x and not is_depixelate_v2
             has_explicit_rear = any(k in (scene.camera_angle or "").lower() for k in ("behind", "rear", "from back", "back view"))
-            gaze_clause = ", facing camera with direct eye contact, natural dignified expression and posture" if (is_portrait and not has_explicit_rear) else ""
+            gaze_clause = ", facing camera with direct eye contact" if (is_portrait and not has_explicit_rear) else ""
 
             if scene.framing:
                 scene_elements.append(f"A {scene.framing} of {scene.subject}{gaze_clause}")

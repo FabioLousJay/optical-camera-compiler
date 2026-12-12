@@ -29,8 +29,6 @@ PRO_ACUITY_NEGATIVES: tuple[str, ...] = (
     "extra limbs",
     "warped hands",
     "deformed anatomy",
-    "inconsistent clothing",
-    "wrong shoes",
     "distorted perspective",
     "wide angle",
     "fisheye",
@@ -41,8 +39,7 @@ WIDE_ANGLE_TOKENS: frozenset[str] = frozenset({"wide angle", "fisheye"})
 PRO_ACUITY_POSITIVE_DIRECTIVE = (
     "Professional Acuity Lock: tack-sharp critical focus on the subject with crisp lens micro-contrast "
     "and clean atmosphere, refined natural skin with visible pores and fine vellus hair (no smoothing, "
-    "no beauty filter), anatomically correct hands with five fingers each, consistent wardrobe and "
-    "correct footwear, true rectilinear perspective."
+    "no beauty filter), anatomically correct hands with five fingers each, true rectilinear perspective."
 )
 
 WARDROBE_TOKENS: frozenset[str] = frozenset({"inconsistent clothing", "inconsistent clothing folds", "wrong shoes"})

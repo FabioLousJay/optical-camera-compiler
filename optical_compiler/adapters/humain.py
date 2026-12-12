@@ -55,7 +55,7 @@ class HumainAdapter(BaseAdapter):
                 "model", "dancer", "worker", "craftsman", "people", "two", "face", "beauty", "editorial"
             ))
             has_explicit_rear = any(k in (scene.camera_angle or "").lower() for k in ("behind", "rear", "from back", "back view"))
-            gaze_clause = ", facing camera with direct eye contact, natural dignified expression and posture" if (is_portrait and not has_explicit_rear) else ""
+            gaze_clause = ", facing camera with direct eye contact" if (is_portrait and not has_explicit_rear) else ""
             clauses.append(f"{framing} of {scene.subject}{gaze_clause}.")
 
         # 2. Styling, Expression & Setting

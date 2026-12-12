@@ -125,7 +125,7 @@ class MidjourneyAdapter(BaseAdapter):
 
         has_explicit_rear_angle = any(k in (scene.camera_angle or "").lower() for k in ("behind", "rear", "from back", "back view"))
         if is_portrait and not has_explicit_rear_angle:
-            core_elements.append("facing camera, direct eye contact, natural dignified expression and posture")
+            core_elements.append("facing camera, direct eye contact")
 
         if scene.has_hand_lock:
             grip_desc = scene.grip_type.value.replace("_", " ") if scene.grip_type else "ergonomic grip"

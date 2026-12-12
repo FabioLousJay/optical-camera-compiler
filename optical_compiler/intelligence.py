@@ -202,7 +202,7 @@ DEFAULT_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
     "phase_one_iq4": {
         "lens": "Schneider Kreuznach 110mm LS f/2.8 Blue Ring",
         "aperture": "f/8.0",
-        "dof": "Deep focus sweet spot with extraordinary micro-contrast from eyelashes to textiles, crisp edge acuity and zero digital oversharpening",
+        "dof": "Deep focus sweet spot with extraordinary micro-contrast from eyelashes to fine surface micro-textures, crisp edge acuity and zero digital oversharpening",
         "aspect_ratio": "4:5",
         "film_stock": "digital_raw",
         "lighting_key": "strobe_para",
@@ -1333,24 +1333,14 @@ class PromptIntelligenceEngine:
             ]
         )
         if not has_gaze_cue and intent.primary_genre in ("portrait", "fashion", "documentary") and any(w in scene_lower for w in ["man", "woman", "person", "watchmaker", "tailor", "model", "face", "girl", "boy", "artisan", "elderly", "client", "worker"]):
-            gaze_anchor = ", facing camera with direct eye contact, natural dignified posture and expression"
-
-        is_unclothed = any(
-            w in scene_lower
-            for w in ("naked", "nude", "unclothed", "undressed", "shirtless", "no clothes", "no shorts")
-        )
-        micro_detail = (
-            "visible epidermal pores and natural bare skin micro-texture"
-            if is_unclothed
-            else "visible epidermal pores and fine textile weave"
-        )
+            gaze_anchor = ", facing camera with direct eye contact"
 
         if tier == 1:
             # Primary Optical Master: Maximum micro-relief and resolving authority
             return (
                 f"{clean_user_scene}{gaze_anchor}. "
                 f"Masterwork photographic capture on {camera_title} with {lens}. "
-                f"Tack-sharp focus on primary focal plane with natural micro-contrast and {micro_detail}. "
+                f"Tack-sharp focus on primary focal plane with natural micro-contrast and visible epidermal pores and authentic surface micro-texture. "
                 f"{lighting}. "
                 f"{dof}, preserving organic tonal gradation and unretouched authentic physical materiality."
             )
@@ -1593,7 +1583,7 @@ class PromptIntelligenceEngine:
                 ]
             )
             if not has_gaze_cue and intent.primary_genre in ("portrait", "fashion", "documentary") and any(w in scene_lower for w in ["man", "woman", "person", "watchmaker", "tailor", "model", "face", "girl", "boy", "artisan", "elderly", "client", "worker"]):
-                gaze_anchor = ", facing camera with direct eye contact, natural dignified posture and expression"
+                gaze_anchor = ", facing camera with direct eye contact"
             pure_scene = f"{clean_user_scene}{gaze_anchor}."
 
             # Create enhanced prompt with harmonized lighting

@@ -70,7 +70,7 @@ class FireflyAdapter(BaseAdapter):
         )) and not is_product_lock
 
         has_explicit_rear = any(k in (scene.camera_angle or "").lower() for k in ("behind", "rear", "from back", "back view"))
-        gaze_str = ", facing camera with direct eye contact, natural dignified expression and posture" if (is_portrait and not has_explicit_rear) else ""
+        gaze_str = ", facing camera with direct eye contact" if (is_portrait and not has_explicit_rear) else ""
 
         if is_outpaint:
             subject_sentence = (
@@ -127,11 +127,11 @@ class FireflyAdapter(BaseAdapter):
         if scene.human_skin_realism:
             texture_sentence = (
                 f"Tack-sharp focus on near eye, natural human skin realism with visible fine pores, authentic subsurface scattering, "
-                f"realistic uncompressed fabric weave, natural color grading.{hand_phrase}"
+                f"uncompressed natural micro-textures, natural color grading.{hand_phrase}"
             )
         else:
             texture_sentence = (
-                f"Tack-sharp focus on near eye, crisp unretouched micro-textures, authentic fabric weave, "
+                f"Tack-sharp focus on near eye, crisp unretouched micro-textures, authentic physical surface detail, "
                 f"clean optical acutance, natural commercial color grading.{hand_phrase}"
             )
 

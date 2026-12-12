@@ -151,9 +151,13 @@ class QwenImageAdapter(BaseAdapter):
                 k in (scene.camera_angle or "").lower()
                 for k in ("behind", "rear", "from back", "back view")
             )
+            has_expr_cues = has_expr_change or any(
+                k in subj_clean.lower()
+                for k in ("eye contact", "facing camera", "faces the camera", "facing the camera", "looking at camera", "pose", "erotic", "sensual")
+            )
             gaze_clause = (
-                ", facing the camera with natural eye contact and authentic un-posed expression"
-                if (is_portrait and not has_explicit_rear)
+                ", facing the camera"
+                if (is_portrait and not has_explicit_rear and not has_expr_cues)
                 else ""
             )
             if scene.framing:
@@ -212,7 +216,7 @@ class QwenImageAdapter(BaseAdapter):
             "Unretouched 16-bit optical sensor rendering: authentic human skin micro-relief with resolved pores, fine vellus hair, "
             "and realistic subsurface scattering without plastic smoothing or waxy AI artifacts."
         )
-        if not is_unclothed:
+        if scene.wardrobe and not is_unclothed:
             surface_sentence += " Fabric weave and surface materials show crisp physical texture."
         sentences.append(surface_sentence)
 

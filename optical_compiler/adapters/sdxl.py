@@ -142,7 +142,7 @@ class SDXLAdapter(BaseAdapter):
         )) and not is_product_lock and not is_recon_4x and not is_depixelate_v2
         has_explicit_rear = any(k in (scene.camera_angle or "").lower() for k in ("behind", "rear", "from back", "back view"))
         if is_portrait and not has_explicit_rear:
-            pos_chunks.append("facing camera, direct eye contact, natural dignified expression and posture")
+            pos_chunks.append("facing camera, direct eye contact")
 
         if scene.has_copy_space:
             if scene.copy_space and scene.copy_space != CopySpace.NONE:
