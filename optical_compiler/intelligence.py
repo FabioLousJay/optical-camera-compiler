@@ -183,6 +183,7 @@ PROFILE_DISPLAY_NAMES: dict[str, str] = {
     "fujifilm_x_e5": "Fujifilm X-E5 40.2MP",
     "nikon_z50_ii": "Nikon Z50 II 20.9MP",
     "om_system_om5_ii": "OM System OM-5 Mark II",
+    "om_system_om3": "OM System OM-3 (Creative Dial)",
     "panasonic_lumix_g97": "Panasonic Lumix G97 Hybrid",
     "sony_a7c_ii": "Sony Alpha 7C II 33MP",
     "nikon_d850": "Nikon D850 45.7MP FX DSLR",
@@ -763,6 +764,18 @@ DEFAULT_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "angle": "eye-level rugged expedition",
         "medium_type": "mft_weatherproof",
     },
+    "om_system_om3": {
+        "lens": "M.Zuiko Digital ED 17mm f/1.8 II",
+        "aperture": "f/2.8",
+        "dof": "20.4MP Stacked BSI Live MOS TruePic X street acutance with Creative Dial Monochrome Profile Control and tactile film grain",
+        "aspect_ratio": "4:3",
+        "film_stock": "tri_x_400",
+        "lighting_key": "window_daylight",
+        "lighting": "Crisp Street Documentary Daylight & Contrast-Rich Overcast Urban Shadows",
+        "framing": "34mm-equivalent street documentary portrait",
+        "angle": "eye-level candid street perspective",
+        "medium_type": "mft_heritage_monochrome",
+    },
     "panasonic_lumix_g97": {
         "lens": "Leica DG Vario-Elmarit 12-60mm f/2.8-4.0 ASPH POWER O.I.S.",
         "aperture": "f/4.0",
@@ -1265,7 +1278,7 @@ class PromptIntelligenceEngine:
                 score += 25.0  # Tactile artisan/travel/APS-C/heritage documentary
 
         elif intent.primary_genre == "street":
-            if profile_id in ("leica_m11", "leica_m11p_hammertone", "leica_ma_hammertone", "leica_m6_analog", "ricoh_gr_iv", "fujifilm_gfx100rf", "fujifilm_x_e5", "nikon_zf"):
+            if profile_id in ("leica_m11", "leica_m11p_hammertone", "leica_ma_hammertone", "leica_m6_analog", "ricoh_gr_iv", "fujifilm_gfx100rf", "fujifilm_x_e5", "nikon_zf", "om_system_om3"):
                 score += 40.0
             elif profile_id in ("contax_t2", "nikon_fm2", "leica_q3_monochrom", "canon_powershot_g7x_iii", "sony_a7c_ii", "nikon_z50_ii", "canon_eos_850d", "canon_eos_250d", "sony_a6700", "sony_a7cr"):
                 score += 35.0
@@ -1329,7 +1342,7 @@ class PromptIntelligenceEngine:
                 score += 40.0
 
         if intent.is_monochrome_intent:
-            if profile_id in ("leica_q3_monochrom", "imax_msm_9802", "deardorff_8x10", "antique_view_8x10", "leica_m6_analog"):
+            if profile_id in ("leica_q3_monochrom", "om_system_om3", "imax_msm_9802", "deardorff_8x10", "antique_view_8x10", "leica_m6_analog"):
                 score += 40.0
 
         if intent.is_aerial_intent:
@@ -1454,6 +1467,9 @@ class PromptIntelligenceEngine:
                 score += 60.0
         elif any(k in prompt_lower for k in ["nikon zf", "nikon z f"]):
             if profile_id == "nikon_zf":
+                score += 60.0
+        elif any(k in prompt_lower for k in ["om system om-3", "om system om3", "om-3", "om3", "fomapan", "monochrome profile control", "creative dial"]):
+            if profile_id == "om_system_om3":
                 score += 60.0
 
         return score

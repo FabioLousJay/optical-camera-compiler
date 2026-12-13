@@ -1278,6 +1278,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <option value="cam_sony_a6700_sigma1850">Sony Alpha 6700 26.0MP // Sigma 18-50mm f/2.8 DC DN | C (APS-C AI Recognition Hybrid)</option>
             <option value="cam_canon_r7_apsc">Canon EOS R7 32.5MP // Sigma 18-50mm f/2.8 DC DN (RF) (Flagship APS-C 8-Stop IBIS)</option>
             <option value="cam_nikon_zf_heritage">Nikon Z f 24.5MP // NIKKOR Z 40mm f/2 SE (Heritage Brass-Dial Full-Frame Mirrorless)</option>
+            <option value="cam_om_system_om3_fomapan400">OM System OM-3 20.4MP // M.Zuiko 17mm f/1.8 II (Creative Dial Mono — Fomapan 400 Aesthetic)</option>
           </optgroup>
 
           <optgroup label="🌲 Weather-Sealed Adventure & Hybrid Documentary">
@@ -3126,6 +3127,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         "NIKKOR Z 50mm f/1.2 S (Reference S-Line Standard Prime)",
         "NIKKOR Z 85mm f/1.8 S (Lightweight Portrait Prime)",
         "NIKKOR Z 26mm f/2.8 (Ultra-Slim FX Street Pancake Prime)"
+      ],
+      om_system_om3: [
+        "M.Zuiko Digital ED 17mm f/1.8 II (34mm equivalent Compact Weather-Sealed Street Prime)",
+        "M.Zuiko Digital ED 17mm f/1.2 PRO (34mm equivalent Feathered Bokeh Street Flagship)",
+        "M.Zuiko Digital ED 25mm f/1.2 PRO (50mm equivalent Reference Normal Documentary Prime)",
+        "M.Zuiko Digital ED 45mm f/1.2 PRO (90mm equivalent Portrait & Subject Separation Prime)",
+        "M.Zuiko Digital ED 12-40mm f/2.8 PRO II (24-80mm equivalent Weatherproof Standard)"
       ]
     };
 
@@ -4501,6 +4509,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         lighting: "window_daylight",
         filmStock: "classic_chrome",
         aspectRatio: "3:2"
+      },
+      cam_om_system_om3_fomapan400: {
+        profile: "om_system_om3",
+        lens: "M.Zuiko Digital ED 17mm f/1.8 II (34mm equivalent Compact Weather-Sealed Street Prime)",
+        aperture: "f/2.8",
+        subject: "Everyday street and documentary black-and-white photograph capturing weathered cobblestones, café awning shadows, and an unposed pedestrian walking past stone archways, traditional Fomapan 400 negative rendering and tactile monochrome grain",
+        framing: "34mm-equivalent heritage street documentary",
+        environment: "Central European historic cobblestone street with dramatic overcast shadows and textured plastered walls",
+        wardrobe: "classic wool overcoat and worn leather satchel",
+        mood: "OM System OM-3 Creative Dial Monochrome Profile Control emulating Fomapan 400 film grain, deep blacks, and rich analog midtones",
+        timeWeather: "overcast",
+        lighting: "window_daylight",
+        filmStock: "tri_x_400",
+        aspectRatio: "4:3"
       }
     };
 

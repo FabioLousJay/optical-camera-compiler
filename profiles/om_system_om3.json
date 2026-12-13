@@ -1,0 +1,61 @@
+{
+  "profile_id": "om_system_om3",
+  "title": "OM System OM-3 Stacked Heritage Street & Monochrome Camera",
+  "schema_version": "2.0",
+  "purpose": "Vintage all-metal SLR-styled Micro Four Thirds flagship combining the 20.4MP Stacked BSI Live MOS Quad Pixel sensor and TruePic X processor with a dedicated front Creative Dial (Color / Monochrome Profile Control with color filter effects, contrast/highlight/shadow tuning, and selectable film grain emulating Fomapan 400 street negatives) plus IP53 sealing.",
+  "sensor_and_optics": {
+    "camera_system": "OM System OM-3 (20.4MP Stacked BSI Live MOS)",
+    "sensor_type": "20.4MP Stacked BSI Live MOS Quad Pixel Micro Four Thirds sensor (TruePic X dual quad-core processor, no low-pass filter)",
+    "sensor_dimensions": "17.4x13.0mm Stacked Micro Four Thirds sensor (2.0x crop factor)",
+    "full_frame_equivalent": "34mm / 50mm / 90mm equivalent street documentary prime & 24-80mm PRO zoom field of view",
+    "lens": "M.Zuiko Digital ED 17mm f/1.8 II (34mm equiv. Compact IP53 Street Prime)",
+    "aperture_sweet_spot": "f/2.8",
+    "iso_base": "ISO 200 base sensitivity (Low 80 \u2013 102,400)",
+    "dynamic_range": "13.3 stops dynamic range with Monochrome Profile Control (Fomapan 400 tonal & grain calibration) and 4 Color Film Profiles",
+    "shutter": "Mechanical shutter to 1/8000s, blackout-free stacked electronic shutter to 1/32,000s (50 fps C-AF / 120 fps S-AF), up to 7.5-stop Sync IS"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Unscripted street documentary daylight, directional urban shadows, rain-washed sidewalks, or gritty high-contrast overcast street light",
+    "light_transport": "Creative Dial Monochrome Profile Control with optical yellow/orange/red color-filter luminance response, sculpted highlight/shadow curves, and organic silver-halide grain reminiscent of Fomapan 400 negatives"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Traditional black-and-white street photography tonal rendering calibrated around classic Fomapan 400 monochrome negative density and distinct fine silver-halide grain",
+      "Tactile Creative Dial Monochrome Profile Control separating midtone skin grays, deep street shadows, and crisp bright highlights without muddy clipping",
+      "Unretouched 20.4MP OLPF-less M.Zuiko acutance preserving skin texture, weathered clothing, brick, and pavement without plastic digital smoothing"
+    ],
+    "depth_and_optics": [
+      "Crisp 34mm-equivalent street storytelling perspective (M.Zuiko 17mm f/1.8 II / f/1.2 PRO) keeping subject expressions tightly connected to urban context",
+      "Stacked Quad Pixel Cross-Type AI Subject Detection AF locked sharply onto candid faces and eyes",
+      "IP53 splashproof metal chassis stability at slow shutter speeds via up to 7.5-stop Sync IS"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "illustration",
+      "digital sharpening halos",
+      "over-smoothed denoise",
+      "compression artifacts",
+      "chromatic aberration",
+      "synthetic glow"
+    ],
+    "skin_and_lighting_drift": [
+      "airbrushed skin",
+      "plastic poreless skin",
+      "artificial HDR halo",
+      "computational bokeh",
+      "blown out highlights",
+      "crushed muddy shadows"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "fused limbs",
+      "asymmetrical pupil dilation",
+      "deformed facial features"
+    ]
+  },
+  "execution_directive": "Enforce OM System OM-3 20.4MP Stacked BSI Live MOS Micro Four Thirds heritage SLR character with front Creative Dial Monochrome Profile Control (Fomapan 400 silver-halide tonal balance and tactile grain), IP53 street durability, and M.Zuiko optical clarity."
+}

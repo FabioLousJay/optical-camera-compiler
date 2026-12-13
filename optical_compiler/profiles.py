@@ -738,6 +738,21 @@ CAMERA_ROUTER_RULES: list[tuple[str, list[str]]] = [
         ],
     ),
     (
+        "om_system_om3",
+        [
+            "om system om-3",
+            "om system om3",
+            "om-3",
+            "om3",
+            "fomapan 400",
+            "fomapan",
+            "monochrome profile control",
+            "creative dial monochrome",
+            "creative dial",
+            "m.zuiko 17mm f/1.8 ii",
+        ],
+    ),
+    (
         "panasonic_lumix_g97",
         [
             "panasonic lumix g97",
@@ -1215,6 +1230,12 @@ def auto_select_profile(scene: Union[str, SceneInput]) -> str:
         "z6 iii",
         "nikon zf",
         "nikon z f",
+        "om system om-3",
+        "om system om3",
+        "om-3",
+        "om3",
+        "fomapan 400",
+        "monochrome profile control",
     }
 
     best_profile: Optional[str] = None
@@ -1516,6 +1537,12 @@ def load_profile(
         "om5": "om_system_om5_ii",
         "olympus_om5": "om_system_om5_ii",
         "olympus_om_5": "om_system_om5_ii",
+        "om_system_om3": "om_system_om3",
+        "om_system_om_3": "om_system_om3",
+        "om_3": "om_system_om3",
+        "om3": "om_system_om3",
+        "olympus_om3": "om_system_om3",
+        "olympus_om_3": "om_system_om3",
         "panasonic_lumix_g97": "panasonic_lumix_g97",
         "panasonic_g97": "panasonic_lumix_g97",
         "lumix_g97": "panasonic_lumix_g97",
