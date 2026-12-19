@@ -1,0 +1,69 @@
+{
+  "profile_id": "leica_q3_43_monochrom",
+  "title": "Leica Q3 43 Monochrom 60.3MP Filterless Apochromatic Full-Frame",
+  "schema_version": "2.0",
+  "purpose": "Dedicated 60.3MP filterless pure-luminance monochrome full-frame compact ($8,500) pairing zero Bayer/AA filter sensitivity (~1 extra stop low-light SNR advantage) with the apochromatic Leica APO-Summicron 43mm f/2 ASPH normal lens matching the 35mm sensor diagonal with zero highlight halos.",
+  "sensor_and_optics": {
+    "camera_system": "Leica Q3 43 Monochrom Full-Frame Compact (Maestro IV Processor)",
+    "sensor_type": "36.0x24.0mm Full-Frame BSI CMOS Monochrome Sensor (60.3MP), Bayer Color Filter Array and Anti-Aliasing filter completely stripped for pure-luminance photon capture",
+    "sensor_dimensions": "36.0x24.0mm full-frame filterless monochrome sensor (60.3MP)",
+    "full_frame_equivalent": "43mm natural normal field of view matching the 35mm full-frame diagonal (zero wide-angle facial distortion; digital crop modes up to 60mm / 75mm / 90mm)",
+    "lens": "Leica APO-Summicron 43mm f/2 ASPH (Apochromatic fixed lens eliminating highlight halos and chromatic fringing; integrated OIS & close-focus macro mode)",
+    "aperture_sweet_spot": "f/2.0 - f/2.8",
+    "iso_base": "ISO 125 base sensor sensitivity (~1 stop extra real luminance sensitivity vs Bayer sensors; leading mid-to-high ISO signal-to-noise ratio)",
+    "dynamic_range": "15+ stops pure-luminance monochrome dynamic range with 14-bit uncompressed DNG raw",
+    "shutter": "Leaf shutter up to 1/2000s flash sync, electronic shutter up to 1/16000s, pure-luminance AF capped at 4 fps continuous"
+  },
+  "lighting_and_exposure": {
+    "primary_lighting": "Low-light available window light, dim interior tungsten, or stark natural directional daylight prioritizing mid-to-high ISO tonal depth and highlight-halo-free contrast",
+    "light_transport": "Direct panchromatic luminance capture (~1 stop sensitivity gain without Bayer absorption), silky silver-halide highlight shoulder, deep uncrushed charcoal blacks, and razor-clean APO midtone separation"
+  },
+  "micro_detail_and_physics": {
+    "surface_rendering": [
+      "Full 60.3MP direct-luminance spatial resolution without Bayer demosaicing or color interpolation",
+      "Apochromatic 43mm f/2.0 rendition eliminating bright edge bloom and highlight halos around window frames, specular skin sheen, and glasses",
+      "Clean low-light mid-to-high ISO luminance micro-grain preserving fine facial pores, eyebrow strands, mustache hairs, and fabric weave"
+    ],
+    "depth_and_optics": [
+      "True 43mm diagonal perspective delivering natural human facial and torso proportions without 28mm wide-angle perspective stretch or telephoto flattening",
+      "Leica APO-Summicron 43mm f/2 ASPH micro-contrast pop right at f/2.0–f/2.8 with smooth, natural out-of-focus background falloff",
+      "Consistent edge-to-edge optical correction and near-zero geometric distortion"
+    ]
+  },
+  "negative_embeddings": {
+    "render_defects": [
+      "CGI",
+      "3D render",
+      "illustration",
+      "highlight halos",
+      "bloom artifacts",
+      "digital sharpening halos",
+      "chromatic aberration",
+      "color noise",
+      "demosaicing artifacts",
+      "plastic denoise smearing",
+      "compression artifacts"
+    ],
+    "skin_and_lighting_drift": [
+      "color cast",
+      "color tint",
+      "sepia",
+      "selective color",
+      "airbrushed skin",
+      "plastic poreless skin",
+      "glamour retouching",
+      "computational bokeh",
+      "beauty filter glow",
+      "blown highlights",
+      "crushed blacks"
+    ],
+    "anatomical_drift": [
+      "mutated hands",
+      "extra digits",
+      "fused limbs",
+      "asymmetrical eyes",
+      "deformed facial features"
+    ]
+  },
+  "execution_directive": "Enforce Leica Q3 43 Monochrom 60.3MP filterless pure-luminance monochrome physics with the apochromatic APO-Summicron 43mm f/2 ASPH lens: true 35mm-diagonal normal perspective, zero highlight halos, ~1-stop low-light sensitivity gain, clean mid-to-high ISO luminance grain, and rich silver-halide tonal depth."
+}

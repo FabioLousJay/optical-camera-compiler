@@ -161,6 +161,7 @@ PROFILE_DISPLAY_NAMES: dict[str, str] = {
     "leica_ma_hammertone": "Leica M-A Hammertone",
     "leica_m11p_hammertone": "Leica M11-P Hammertone 60MP",
     "leica_m6_analog": "Leica M6 Classic 35mm",
+    "leica_q3_43_monochrom": "Leica Q3 43 Monochrom (APO 43mm f/2)",
     "leica_q3_monochrom": "Leica Q3 Monochrom",
     "leica_sl2": "Leica SL2",
     "leica_sl3_p": "Leica SL3-P 45MP",
@@ -511,6 +512,18 @@ DEFAULT_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "framing": "candid street documentary frame",
         "angle": "eye-level spontaneous",
         "medium_type": "35mm_rangefinder_analog",
+    },
+    "leica_q3_43_monochrom": {
+        "lens": "Leica APO-Summicron 43mm f/2 ASPH",
+        "aperture": "f/2.0",
+        "dof": "60.3MP filterless pure-luminance sensor (+1 stop sensitivity, high-ISO SNR) with apochromatic 43mm diagonal perspective and zero highlight halos",
+        "aspect_ratio": "3:2",
+        "film_stock": "tri_x_400",
+        "lighting_key": "window_daylight",
+        "lighting": "Low-Light Available Window Illumination with Silky Silver-Halide Highlight Roll-off",
+        "framing": "43mm-diagonal natural monochrome portrait",
+        "angle": "eye-level candid normal perspective",
+        "medium_type": "35mm_monochrome_apo_compact",
     },
     "leica_q3_monochrom": {
         "lens": "Leica Summilux 28mm f/1.7 ASPH",
@@ -1274,13 +1287,13 @@ class PromptIntelligenceEngine:
                 score += 25.0
             elif profile_id in ("pentax_67ii", "contax_645", "hasselblad_500cm", "mamiya_rz67", "leica_ma_hammertone"):
                 score += 30.0  # Analog character portraits
-            elif profile_id in ("panasonic_lumix_g97", "nikon_z50_ii", "fujifilm_x_e5", "canon_eos_250d", "nikon_d3500", "sony_a6700", "canon_eos_r7", "nikon_zf"):
-                score += 25.0  # Tactile artisan/travel/APS-C/heritage documentary
+            elif profile_id in ("leica_q3_43_monochrom", "panasonic_lumix_g97", "nikon_z50_ii", "fujifilm_x_e5", "canon_eos_250d", "nikon_d3500", "sony_a6700", "canon_eos_r7", "nikon_zf"):
+                score += 25.0  # Tactile artisan/travel/APO-monochrome/APS-C/heritage documentary
 
         elif intent.primary_genre == "street":
             if profile_id in ("leica_m11", "leica_m11p_hammertone", "leica_ma_hammertone", "leica_m6_analog", "ricoh_gr_iv", "fujifilm_gfx100rf", "fujifilm_x_e5", "nikon_zf", "om_system_om3"):
                 score += 40.0
-            elif profile_id in ("contax_t2", "nikon_fm2", "leica_q3_monochrom", "canon_powershot_g7x_iii", "sony_a7c_ii", "nikon_z50_ii", "canon_eos_850d", "canon_eos_250d", "sony_a6700", "sony_a7cr"):
+            elif profile_id in ("contax_t2", "nikon_fm2", "leica_q3_43_monochrom", "leica_q3_monochrom", "canon_powershot_g7x_iii", "sony_a7c_ii", "nikon_z50_ii", "canon_eos_850d", "canon_eos_250d", "sony_a6700", "sony_a7cr"):
                 score += 35.0
 
         elif intent.primary_genre == "architecture":
@@ -1342,7 +1355,7 @@ class PromptIntelligenceEngine:
                 score += 40.0
 
         if intent.is_monochrome_intent:
-            if profile_id in ("leica_q3_monochrom", "om_system_om3", "imax_msm_9802", "deardorff_8x10", "antique_view_8x10", "leica_m6_analog"):
+            if profile_id in ("leica_q3_43_monochrom", "leica_q3_monochrom", "om_system_om3", "imax_msm_9802", "deardorff_8x10", "antique_view_8x10", "leica_m6_analog"):
                 score += 40.0
 
         if intent.is_aerial_intent:
@@ -1471,6 +1484,9 @@ class PromptIntelligenceEngine:
         elif any(k in prompt_lower for k in ["om system om-3", "om system om3", "om-3", "om3", "fomapan", "monochrome profile control", "creative dial"]):
             if profile_id == "om_system_om3":
                 score += 60.0
+        elif any(k in prompt_lower for k in ["leica q3 43", "q3 43", "apo-summicron 43mm", "43mm f/2"]):
+            if profile_id == "leica_q3_43_monochrom":
+                score += 65.0
 
         return score
 

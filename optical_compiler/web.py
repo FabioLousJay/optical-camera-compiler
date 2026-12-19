@@ -1221,6 +1221,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <option value="cam_leica_m11_noctilux">Leica M11 60MP // Noctilux-M 50mm f/0.95 (Jazz Club The King of Light)</option>
             <option value="cam_leica_m6_analog_trix">Leica M6 Classic 35mm // Summicron-M 50mm f/2 (Kodak Tri-X 400 Street)</option>
             <option value="cam_leica_m6_cinestill_800t">Leica M6 // Summilux-M 35mm f/1.4 @ CineStill 800T (Tungsten Neon Halation Night)</option>
+            <option value="cam_leica_q3_43_monochrom">Leica Q3 43 Monochrom 60.3MP // APO-Summicron 43mm f/2 ASPH (Filterless Low-Light)</option>
             <option value="cam_leica_q3_monochrom">Leica Q3 Monochrom 60.3MP // Summilux 28mm f/1.7 ASPH (Zero-CFA Archival)</option>
             <option value="cam_leica_sl2_motion_blur">Leica SL2 47.3MP // Summilux-SL 50mm f/1.4 @ f/2.8 (Stationary Subject vs Motion Trails)</option>
             <option value="cam_leica_sl3_p_apo">Leica SL3-P 44MP // APO-Summicron-SL 50mm f/2 (Foreign Dispatch Reportage)</option>
@@ -2835,10 +2836,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         "Hasselblad XCD 135mm f/2.8 with 1.7x Converter"
       ],
       fujifilm_gfx100rf: [
-        "Fujinon GF 45mm f/2.8 R WR (Compact Documentary Prime)",
-        "Fujinon GF 63mm f/2.8 R WR (Standard Rangefinder Normal)",
-        "Fujinon GF 110mm f/2 R LM WR (Reference Portrait Prime)",
-        "Fujinon GF 30mm f/3.5 R WR (Wide Street Architecture)"
+        "Fixed Fujinon 35mm f/4 (28mm equiv., Leaf Shutter — Native Archival)",
+        "Fixed Fujinon 35mm f/4 (45mm Digital Crop Mode)",
+        "Fixed Fujinon 35mm f/4 (63mm Digital Crop Mode)",
+        "Fixed Fujinon 35mm f/4 (80mm Digital Crop Mode)"
       ],
       canon_eos_r1: [
         "Canon RF 85mm F1.2L USM (Reference Portrait & Decisive Action)",
@@ -2855,6 +2856,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         "Leica APO-Summicron-SL 90mm f/2 ASPH (Benchmark Telephoto Acutance)",
         "Leica APO-Summicron-SL 35mm f/2 ASPH (Environmental Documentary)",
         "Leica Super-Vario-Elmar-SL 16-35mm f/3.5-4.5 ASPH"
+      ],
+      leica_q3_43_monochrom: [
+        "Leica APO-Summicron 43mm f/2 ASPH (Fixed Apochromatic Normal Prime — 35mm Diagonal)",
+        "Leica APO-Summicron 43mm f/2 ASPH @ Macro Mode (26.5cm Close Focus)",
+        "Leica APO-Summicron 43mm f/2 ASPH (60mm Crop Mode)",
+        "Leica APO-Summicron 43mm f/2 ASPH (75mm Crop Mode)",
+        "Leica APO-Summicron 43mm f/2 ASPH (90mm Crop Mode)",
+        "Leica APO-Summicron 43mm f/2 ASPH (120mm Crop Mode)"
       ],
       leica_q3_monochrom: [
         "Leica Summilux 28mm f/1.7 ASPH (Fixed Integrated Lens with Macro Mode)",
@@ -3292,7 +3301,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       },
       cam_fujifilm_gfx100rf_street: {
         profile: "fujifilm_gfx100rf",
-        lens: "Fujinon GF 45mm f/2.8 R WR",
+        lens: "Fixed Fujinon 35mm f/4 (28mm equiv., Leaf Shutter — Native Archival)",
         aperture: "f/5.6",
         subject: "Documentary photographer standing watchful on rain-slicked city crossing, camera resting at hip",
         framing: "environmental street portrait",
@@ -3390,6 +3399,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         timeWeather: "night_city",
         lighting: "neon",
         filmStock: "cinestill_800t",
+        aspectRatio: "3:2"
+      },
+      cam_leica_q3_43_monochrom: {
+        profile: "leica_q3_43_monochrom",
+        lens: "Leica APO-Summicron 43mm f/2 ASPH",
+        aperture: "f/2.0",
+        subject: "Low-light black-and-white portrait of a weathered stage actor seated beside a frosted window at dusk, crisp natural skin pores, unretouched facial lines, and quiet gaze",
+        framing: "natural 43mm-diagonal three-quarter monochrome portrait",
+        environment: "dim historic rehearsal room lit solely by fading twilight through tall wooden windowpanes",
+        wardrobe: "heavy dark wool turtleneck sweater",
+        mood: "filterless 60.3MP pure-luminance tonal depth, +1 stop low-light SNR cleanliness, and zero highlight halos",
+        timeWeather: "blue_hour",
+        lighting: "window_daylight",
+        filmStock: "digital_raw",
         aspectRatio: "3:2"
       },
       cam_leica_q3_monochrom: {

@@ -379,6 +379,19 @@ CAMERA_ROUTER_RULES: list[tuple[str, list[str]]] = [
         ],
     ),
     (
+        "leica_q3_43_monochrom",
+        [
+            "leica q3 43 monochrom",
+            "q3 43 monochrom",
+            "leica q3 43",
+            "q3 43",
+            "apo-summicron 43mm",
+            "43mm f/2",
+            "43mm f2",
+            "filterless monochrome",
+        ],
+    ),
+    (
         "leica_q3_monochrom",
         [
             "leica q3 monochrom",
@@ -1236,6 +1249,13 @@ def auto_select_profile(scene: Union[str, SceneInput]) -> str:
         "om3",
         "fomapan 400",
         "monochrome profile control",
+        "leica q3 43 monochrom",
+        "q3 43 monochrom",
+        "leica q3 43",
+        "q3 43",
+        "apo-summicron 43mm",
+        "43mm f/2",
+        "43mm f2",
     }
 
     best_profile: Optional[str] = None
@@ -1424,6 +1444,12 @@ def load_profile(
         "sony_a1_ii": "sony_a1_ii",
         "a1_ii": "sony_a1_ii",
         "a1m2": "sony_a1_ii",
+        "leica_q3_43_monochrom": "leica_q3_43_monochrom",
+        "leica_q3_43": "leica_q3_43_monochrom",
+        "q3_43_monochrom": "leica_q3_43_monochrom",
+        "q3_43": "leica_q3_43_monochrom",
+        "q343": "leica_q3_43_monochrom",
+        "q343m": "leica_q3_43_monochrom",
         "leica_q3_monochrom": "leica_q3_monochrom",
         "leica_q3": "leica_q3_monochrom",
         "q3_monochrom": "leica_q3_monochrom",
