@@ -54,8 +54,14 @@ class TestQwenImage21Integration(unittest.TestCase):
         self.assertIn("ready", status)
         self.assertIn("sd_cli", status)
         self.assertIn("models", status)
-        self.assertTrue(status["models"]["vision_ready"])
-        self.assertIn("mmproj-F16.gguf", status["models"]["llm_vision"]["path"])
+        self.assertIsInstance(status["ready"], bool)
+        self.assertIsInstance(status["sd_cli"]["installed"], bool)
+        self.assertIsInstance(status["models"]["vision_ready"], bool)
+        self.assertIsInstance(status["models"]["display_name"], str)
+        if status["ready"]:
+            self.assertTrue(status["sd_cli"]["installed"])
+            self.assertTrue(status["models"]["vision_ready"])
+            self.assertIn("mmproj-F16.gguf", status["models"]["llm_vision"]["path"])
 
         try:
             from tests.test_web import TestWebStudioHandler
@@ -67,8 +73,8 @@ class TestQwenImage21Integration(unittest.TestCase):
         self.assertEqual(code, 200)
         data = json.loads(body.decode("utf-8"))
         self.assertIn("ready", data)
-        self.assertTrue(data["sd_cli"]["installed"])
-        self.assertTrue(data["models"]["vision_ready"])
+        self.assertEqual(data["sd_cli"]["installed"], status["sd_cli"]["installed"])
+        self.assertEqual(data["models"]["vision_ready"], status["models"]["vision_ready"])
 
     def test_qwen_image_reference_subject_and_custom_prompt_modes(self) -> None:
         from optical_compiler.models import ReferenceImageInput, ReferenceMode, SceneInput

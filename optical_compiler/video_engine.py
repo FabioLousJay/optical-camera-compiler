@@ -332,15 +332,19 @@ def run_video_generation_local(
     extend_from_video: str | Path | None = None,
 ) -> dict[str, Any]:
     """Execute local Apple Metal video generation (`wan22` or `ltx23`) via PyTorch MPS Diffusers + `ffmpeg`."""
+    engine_key = engine.strip().lower()
+    if engine_key not in ("wan22", "ltx23"):
+        raise ValueError(f"Unsupported video engine '{engine}'. Expected 'wan22' or 'ltx23'.")
+    if engine_key == "wan22" and not init_image_path and not extend_from_video:
+        raise ValueError(
+            "Wan2.2-I2V requires an attached start photo (or Extend Clip). Switch to LTX-2.3 for text-only generation."
+        )
+
     status = get_video_engine_status()
     if not status["mps_python_installed"]:
         raise RuntimeError("qwen-image-2.1-engine PyTorch MPS environment (.venv/bin/python) is missing.")
     if not status["ffmpeg_ready"]:
         raise RuntimeError("ffmpeg is required for MP4/audio muxing and was not found on PATH.")
-
-    engine_key = engine.strip().lower()
-    if engine_key not in ("wan22", "ltx23"):
-        raise ValueError(f"Unsupported video engine '{engine}'. Expected 'wan22' or 'ltx23'.")
     if engine_key == "wan22" and not status["wan22_ready"]:
         raise RuntimeError(f"Wan2.2-I2V-A14B weights are not ready yet: {status['models']['wan22']}")
     if engine_key == "ltx23" and not status["ltx23_ready"]:

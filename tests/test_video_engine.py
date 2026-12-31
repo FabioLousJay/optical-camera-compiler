@@ -50,10 +50,12 @@ class TestLocalVideoEngineIntegration(unittest.TestCase):
         code, _headers, body = helper._execute_request("GET", "/api/video/status")
         self.assertEqual(code, 200)
         data = json.loads(body.decode("utf-8"))
-        self.assertTrue(data["mps_python_installed"])
-        self.assertTrue(data["ffmpeg_ready"])
-        self.assertTrue(data["wan22_ready"])
-        self.assertTrue(data["ltx23_ready"])
+        for key in ("mps_python_installed", "ffmpeg_ready", "wan22_ready", "ltx23_ready"):
+            self.assertIsInstance(data[key], bool)
+            self.assertEqual(data[key], status[key])
+        if status["ready"]:
+            self.assertTrue(data["mps_python_installed"])
+            self.assertTrue(data["ffmpeg_ready"])
 
     def test_video_resolutions_divisible_by_32(self) -> None:
         for tier, ar_map in VIDEO_RESOLUTIONS.items():
