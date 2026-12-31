@@ -24,6 +24,8 @@ from .models import SceneInput, TargetEngine
 
 DEFAULT_OLLAMA_URL = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 PREFERRED_VISION_MODELS = (
+    "muse-glimmer-1.5-uncensored-vision:30b-q6",
+    "muse-glimmer",
     "qwen3-vl:30b",
     "qwen3-vl:32b",
     "qwen2.5vl:32b",
@@ -34,7 +36,7 @@ PREFERRED_VISION_MODELS = (
     "gemma3",
     "llava",
 )
-VISION_NAME_TOKENS = ("vl", "vision", "minicpm-v", "llava", "gemma3", "pixtral", "moondream")
+VISION_NAME_TOKENS = ("muse-glimmer", "vl", "vision", "minicpm-v", "llava", "gemma3", "pixtral", "moondream")
 
 
 def _is_vision_model(name: str) -> bool:
@@ -70,6 +72,7 @@ def get_vision_status(ollama_url: str = DEFAULT_OLLAMA_URL, timeout: float = 2.5
             "vision_models": ordered_vision,
             "recommended_model": ordered_vision[0] if ordered_vision else None,
             "preferred_default": PREFERRED_VISION_MODELS[0],
+            "preferred_display_name": "Muse-Glimmer 1.5 Uncensored Vision (30B Q6)",
             "ready": bool(ordered_vision),
         }
     except Exception as err:
@@ -80,6 +83,7 @@ def get_vision_status(ollama_url: str = DEFAULT_OLLAMA_URL, timeout: float = 2.5
             "vision_models": [],
             "recommended_model": None,
             "preferred_default": PREFERRED_VISION_MODELS[0],
+            "preferred_display_name": "Muse-Glimmer 1.5 Uncensored Vision (30B Q6)",
             "ready": False,
             "error": str(err),
         }
@@ -250,8 +254,8 @@ def analyze_reference_image(
 ) -> dict[str, Any]:
     """Inspect a reference photo via local Ollama VLM and generate a prompt + 3 camera rigs.
 
-    Passes ``"keep_alive": 0`` to Ollama so the ~20 GB model is evicted from unified RAM
-    immediately after returning, leaving all 48 GB free for Qwen-Image-2.1 / Video engines.
+    Passes ``"keep_alive": 0`` to Ollama so the ~26 GB model is evicted from unified RAM
+    immediately after returning, leaving all 48 GB free for Qwen-Image-2.1-Turbo / Video engines.
     """
     status = get_vision_status(ollama_url=ollama_url)
     if not status["ollama_reachable"]:

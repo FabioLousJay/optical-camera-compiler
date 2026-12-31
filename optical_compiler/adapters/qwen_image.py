@@ -1,4 +1,4 @@
-"""Adapter for Alibaba Qwen-Image-2.1 / Qwen-Image-2.1-Turbo (7B Single-Stream DiT + Qwen3-VL-8B)."""
+"""Adapter for Alibaba Qwen-Image-2.1-Turbo (7B Single-Stream DiT Q8_0 + Qwen3-VL-8B)."""
 
 from __future__ import annotations
 
@@ -30,11 +30,13 @@ QWEN_ASPECT_RESOLUTIONS: dict[str, tuple[int, int]] = {
 
 
 class QwenImageAdapter(BaseAdapter):
-    """Compiles prompts optimized for Qwen-Image-2.1 & Qwen-Image-2.1-Turbo (Unsloth GGUF / Diffusers)."""
+    """Compiles prompts optimized for Qwen-Image-2.1-Turbo (Unsloth Q8_0 GGUF / Apple Metal)."""
 
     target_engine = TargetEngine.QWEN_IMAGE
 
     def compile(self, scene: SceneInput, profile: CameraProfile) -> CompiledPayload:
+        if scene.lean_mode:
+            return self._compile_lean(scene, profile)
         optics = profile.sensor_and_optics
         lighting = profile.lighting_and_exposure
         shield = profile.negative_embeddings
@@ -272,9 +274,75 @@ class QwenImageAdapter(BaseAdapter):
                 "aspect_ratio": scene.aspect_ratio,
             },
             metadata={
-                "model_family": "qwen_image_2_1",
-                "model_name": "Qwen-Image-2.1 (7B DiT + Qwen3-VL-8B)",
+                "model_family": "qwen_image_2_1_turbo",
+                "model_name": "Qwen-Image-2.1-Turbo (7B DiT Q8_0 + Qwen3-VL-8B)",
                 "quantization": "Unsloth Dynamic 2.0 Q8_0 (INT8)",
                 "local_metal_ready": True,
+            },
+        )
+
+    def _compile_lean(self, scene: SceneInput, profile: CameraProfile) -> CompiledPayload:
+        """Compile a crisp, front-loaded prompt tuned for 8-step Qwen-Image-2.1-Turbo (cfg_scale=1.0)."""
+        optics = profile.sensor_and_optics
+        lighting = profile.lighting_and_exposure
+        ref = scene.reference
+
+        subj_clean = scene.subject.strip().rstrip(".")
+        is_transform_adapt = bool(ref and ref.mode == ReferenceMode.TRANSFORM_ADAPT)
+        is_outpaint = bool(ref and ref.mode == ReferenceMode.OUTPAINT_FULL_BODY)
+        is_ref = bool(ref and ref.mode != ReferenceMode.NONE)
+
+        parts: List[str] = []
+        if is_outpaint:
+            parts.append(f"Extend the attached photo to a full-body photograph of {subj_clean}.")
+        elif is_transform_adapt:
+            parts.append(f"Edit the attached photo while keeping the person's identity, face, and build: {subj_clean}.")
+        elif is_ref:
+            parts.append(f"Using the subject from the attached photo, capture {subj_clean}.")
+        elif scene.framing:
+            parts.append(f"{scene.framing.strip()} of {subj_clean}.")
+        else:
+            parts.append(f"{subj_clean}.")
+
+        if scene.environment:
+            parts.append(f"Environment: {scene.environment}.")
+        if scene.wardrobe:
+            parts.append(f"Wearing {scene.wardrobe}.")
+        if scene.mood:
+            parts.append(f"Mood: {scene.mood}.")
+
+        clean_camera = optics.camera_system.split("(")[0].strip()
+        clean_lens = (scene.lens or optics.lens).split("(")[0].strip()
+        aperture = scene.aperture or optics.aperture_sweet_spot
+        light_raw = (scene.lighting or lighting.primary_lighting or "").split(".")[0].strip()
+        parts.append(f"Shot on {clean_camera}, {clean_lens} at {aperture}, {light_raw}.")
+        if scene.human_skin_realism:
+            parts.append("Authentic natural skin pores, fine vellus hair, zero smoothing.")
+
+        w_px, h_px = QWEN_ASPECT_RESOLUTIONS.get(scene.aspect_ratio, (1024, 1024))
+        return CompiledPayload(
+            target_engine=self.target_engine,
+            positive_prompt=" ".join(parts),
+            negative_prompt="",
+            parameters={
+                "engine": "Qwen-Image-2.1-Turbo (Unsloth Q8_0 GGUF / Apple Metal)",
+                "diffusion_model": "qwen-image-2.1-turbo-Q8_0.gguf",
+                "llm": "Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf",
+                "vae": "qwen_image_2.1_vae_bf16.safetensors",
+                "steps": 8,
+                "cfg_scale": 1.0,
+                "sampling_method": "euler",
+                "sigmas": "qwen-image-2.1-turbo",
+                "width": w_px,
+                "height": h_px,
+                "aspect_ratio": scene.aspect_ratio,
+                "lean_mode": True,
+            },
+            metadata={
+                "model_family": "qwen_image_2_1_turbo",
+                "model_name": "Qwen-Image-2.1-Turbo (7B DiT Q8_0 + Qwen3-VL-8B)",
+                "quantization": "Unsloth Dynamic 2.0 Q8_0 (INT8)",
+                "local_metal_ready": True,
+                "lean_mode": True,
             },
         )

@@ -1,4 +1,4 @@
-"""Local Apple Silicon Metal runner bridge for Qwen-Image-2.1 / Qwen-Image-2.1-Turbo (Unsloth GGUF via stable-diffusion.cpp)."""
+"""Local Apple Silicon Metal runner bridge for Qwen-Image-2.1-Turbo (Unsloth Q8_0 GGUF via stable-diffusion.cpp)."""
 
 from __future__ import annotations
 
@@ -69,6 +69,7 @@ def get_qwen_engine_status() -> dict[str, Any]:
             "metal_backend": "MTL0 (Apple Silicon Metal / Unified Memory)",
         },
         "models": {
+            "display_name": "Qwen-Image-2.1-Turbo (Q8_0 Metal)" if (active_denoiser and "turbo" in active_denoiser.name.lower()) else "Qwen-Image-2.1 (Metal)",
             "active_denoiser": str(active_denoiser) if active_denoiser else None,
             "is_turbo": bool(active_denoiser and "turbo" in active_denoiser.name.lower()),
             "denoiser_turbo_q8": _file_info(denoiser_turbo_q8),

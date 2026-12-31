@@ -22,8 +22,32 @@ class TestQwenImage21Integration(unittest.TestCase):
         self.assertEqual(payload.parameters["diffusion_model"], "qwen-image-2.1-turbo-Q8_0.gguf")
         self.assertEqual(payload.parameters["llm"], "Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf")
         self.assertEqual(payload.parameters["steps"], 8)
+        self.assertEqual(payload.metadata["model_name"], "Qwen-Image-2.1-Turbo (7B DiT Q8_0 + Qwen3-VL-8B)")
         self.assertEqual(payload.parameters["width"], 1024)
         self.assertEqual(payload.parameters["height"], 1280)
+
+    def test_qwen_image_lean_mode_and_web_catalog_sync(self) -> None:
+        from optical_compiler.models import ReferenceImageInput, ReferenceMode, SceneInput
+        from optical_compiler.presets import LENS_CATALOG
+        from optical_compiler.web import HTML_TEMPLATE
+
+        lean_payload = compile_scene(
+            SceneInput(
+                subject="Remove his olive-gray trousers completely so he stands naked in the shower",
+                framing="full body",
+                environment="steam-filled tiled shower",
+                lean_mode=True,
+                reference=ReferenceImageInput(filename="ref.jpg", mode=ReferenceMode.TRANSFORM_ADAPT),
+            ),
+            profile="sony_a1_ii",
+            target="qwen_image",
+        )
+        self.assertIn("Remove his olive-gray trousers completely", lean_payload.positive_prompt)
+        self.assertLess(len(lean_payload.positive_prompt.split()), 75)
+        self.assertIn("Qwen-Image-2.1-Turbo (Local Metal)", HTML_TEMPLATE)
+        self.assertIn("Muse-Glimmer 1.5 Uncensored Vision", HTML_TEMPLATE)
+        for pid in LENS_CATALOG:
+            self.assertIn(f"{pid}: [", HTML_TEMPLATE, f"{pid} missing from web.py JS LENS_CATALOG")
 
     def test_qwen_engine_status_and_web_endpoint(self) -> None:
         status = get_qwen_engine_status()

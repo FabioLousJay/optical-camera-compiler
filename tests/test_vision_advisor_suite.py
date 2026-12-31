@@ -67,8 +67,26 @@ class VisionAdvisorSuiteTest(unittest.TestCase):
         self.assertEqual(st["vision_models"], ["qwen3-vl:30b", "qwen3-vl:8b"])
         self.assertNotIn("qwen3-vl:235b-cloud", st["vision_models"])
 
+    def test_get_vision_status_ranks_muse_glimmer_above_qwen3_vl(self) -> None:
+        fake_tags = {
+            "models": [
+                {"name": "qwen3-vl:30b"},
+                {"name": "muse-glimmer-1.5-uncensored-vision:30b-q6"},
+                {"name": "llama3.2:latest"},
+            ]
+        }
+        with patch("urllib.request.urlopen", return_value=_FakeHTTPResponse(fake_tags)):
+            st = get_vision_status()
+        self.assertTrue(st["ollama_reachable"])
+        self.assertTrue(st["ready"])
+        self.assertEqual(st["recommended_model"], "muse-glimmer-1.5-uncensored-vision:30b-q6")
+        self.assertEqual(
+            st["vision_models"],
+            ["muse-glimmer-1.5-uncensored-vision:30b-q6", "qwen3-vl:30b"],
+        )
+
     def test_analyze_reference_image_returns_prompt_and_3_compiled_rigs(self) -> None:
-        fake_tags = {"models": [{"name": "qwen3-vl:30b"}]}
+        fake_tags = {"models": [{"name": "muse-glimmer-1.5-uncensored-vision:30b-q6"}]}
         fake_chat = {
             "message": {
                 "content": json.dumps({
@@ -101,7 +119,7 @@ class VisionAdvisorSuiteTest(unittest.TestCase):
                 num_recommendations=3,
             )
 
-        self.assertEqual(res["model_used"], "qwen3-vl:30b")
+        self.assertEqual(res["model_used"], "muse-glimmer-1.5-uncensored-vision:30b-q6")
         self.assertEqual(res["keep_alive"], 0)
         self.assertEqual(captured_chat_reqs[0]["keep_alive"], 0)
         self.assertEqual(len(res["recommendations"]), 3)
@@ -141,10 +159,18 @@ class VisionAdvisorSuiteTest(unittest.TestCase):
             code = int(head.decode("utf-8").split("\r\n")[0].split(" ")[1])
             return code, content
 
-        with patch("optical_compiler.vision_advisor.get_vision_status", return_value={"ollama_reachable": True, "ready": True, "vision_models": ["qwen3-vl:30b"], "recommended_model": "qwen3-vl:30b"}):
+        with patch(
+            "optical_compiler.vision_advisor.get_vision_status",
+            return_value={
+                "ollama_reachable": True,
+                "ready": True,
+                "vision_models": ["muse-glimmer-1.5-uncensored-vision:30b-q6"],
+                "recommended_model": "muse-glimmer-1.5-uncensored-vision:30b-q6",
+            },
+        ):
             code, content = call_handler("GET", "/api/vision/status")
         self.assertEqual(code, 200)
-        self.assertEqual(json.loads(content)["recommended_model"], "qwen3-vl:30b")
+        self.assertEqual(json.loads(content)["recommended_model"], "muse-glimmer-1.5-uncensored-vision:30b-q6")
 
         code_bad, _ = call_handler("POST", "/api/vision/analyze", b'{"user_goal":"snow"}')
         self.assertEqual(code_bad, 400)

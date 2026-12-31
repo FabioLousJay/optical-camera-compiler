@@ -250,7 +250,7 @@ DEFAULT_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "medium_type": "medium_format_digital",
     },
     "fujifilm_gfx100rf": {
-        "lens": "Fujinon GF 45mm f/2.8 R WR",
+        "lens": "Fixed Fujinon 35mm f/4",
         "aperture": "f/5.6",
         "dof": "Deep architectural and street documentary focus with 102MP medium format micro-relief",
         "aspect_ratio": "4:5",
@@ -548,6 +548,30 @@ DEFAULT_HARDWARE_SPECS: dict[str, dict[str, Any]] = {
         "framing": "three-quarter editorial portrait",
         "angle": "eye-level refined",
         "medium_type": "35mm_flagship_digital",
+    },
+    "leica_sl2": {
+        "lens": "Leica Summilux-SL 50mm f/1.4 ASPH",
+        "aperture": "f/2.8",
+        "dof": "47.3MP full-frame Leica L-mount micro-contrast with organic motion separation",
+        "aspect_ratio": "3:2",
+        "film_stock": "digital_raw",
+        "lighting_key": "window_daylight",
+        "lighting": "Natural Available Daylight with Restrained Leica Tonal Gradation",
+        "framing": "environmental full-frame portrait",
+        "angle": "eye-level documentary",
+        "medium_type": "35mm_flagship_digital",
+    },
+    "hasselblad_h6d": {
+        "lens": "Hasselblad HC 100mm f/2.2",
+        "aperture": "f/4.0",
+        "dof": "100MP 53.4x40.0mm medium-format studio separation with 16-bit HNCS skin depth",
+        "aspect_ratio": "4:3",
+        "film_stock": "digital_raw",
+        "lighting_key": "strobe_para",
+        "lighting": "Soft Commercial Key with Controlled Medium-Format Shadow Fill",
+        "framing": "three-quarter couture studio portrait",
+        "angle": "eye-level commercial authority",
+        "medium_type": "medium_format_digital",
     },
     "panasonic_lumix_s1rii": {
         "lens": "Lumix S 100mm f/2.8 Macro",
@@ -1221,13 +1245,16 @@ class PromptIntelligenceEngine:
         # Extract Lighting cues
         lighting_cues = []
         light_keywords = [
-            "golden hour", "sunset", "dusk", "dawn", "sunlight", "sunbeam", "sun", "afternoon",
-            "evening", "twilight", "window", "strobe", "flash", "neon", "candle", "tungsten",
-            "overcast", "fog", "foggy", "snow", "snowing", "snowfall", "rain", "dark", "shadow",
-            "chiaroscuro", "high-key", "low-key"
+            "golden hour", "sunset", "dusk", "dawn", "sunlight", "sunbeam", "sunlit", "sun",
+            "afternoon", "evening", "twilight", "window", "strobe", "flash", "neon", "candle",
+            "tungsten", "overcast", "fog", "foggy", "snow", "snowing", "snowfall", "rain",
+            "dark", "shadow", "chiaroscuro", "high-key", "low-key"
         ]
         for lk in light_keywords:
-            if lk in text:
+            if lk == "rain":
+                if re.search(r"\brain\b", text):
+                    lighting_cues.append(lk)
+            elif lk in text:
                 lighting_cues.append(lk)
 
         # Depth & Scale preference

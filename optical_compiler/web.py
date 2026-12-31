@@ -1784,17 +1784,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div id="refControls" style="display: none; flex-direction: column; gap: 0.75rem; margin-top: 0.15rem;">
           <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 0.7rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem;">
-              <strong style="font-size: 0.75rem; color: var(--accent-green); font-family: var(--font-mono);">👁️ LOCAL VISION PROMPT ADVISOR (OLLAMA • UNRESTRICTED)</strong>
+              <strong style="font-size: 0.75rem; color: var(--accent-green); font-family: var(--font-mono);">👁️ LOCAL VISION PROMPT ADVISOR (MUSE-GLIMMER 1.5 / OLLAMA • UNRESTRICTED)</strong>
               <span id="visionAdvisorStatusBadge" style="font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-muted);">Checking local Ollama...</span>
             </div>
             <div style="font-size: 0.69rem; color: var(--text-secondary); margin-bottom: 0.5rem; line-height: 1.35;">
-              Reads your attached photo locally (zero cloud filters) + applies your desired outcome below to write the scene prompt and generate <strong>3 different calibrated camera options</strong>. Auto-unloads RAM immediately after answering.
+              Reads your attached photo locally with <strong>Muse-Glimmer 1.5 Uncensored Vision (30B Q6)</strong> (zero cloud filters) + applies your desired outcome below to write the scene prompt and generate <strong>3 different calibrated camera options</strong>. Auto-unloads RAM immediately after answering.
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.45rem;">
               <input type="text" class="custom-input" id="visionGoalInput" placeholder="Desired outcome from photo (optional): e.g. Man in the photo in a snowing day, fog evening..." style="font-size: 0.75rem;">
               <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
                 <select id="visionModelSelect" style="flex: 1; min-width: 170px; background: var(--bg-input); border: 1px solid var(--border-subtle); color: #fff; padding: 0.38rem 0.5rem; border-radius: 5px; font-size: 0.71rem; font-family: var(--font-mono);">
-                  <option value="">Auto (Best Installed Vision Model)</option>
+                  <option value="">Auto (Muse-Glimmer 1.5 Uncensored Vision / Best Installed)</option>
                 </select>
                 <button type="button" id="btnRunVisionAdvisor" onclick="runVisionPromptAdvisor()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: 1px solid rgba(52, 211, 153, 0.6); color: #fff; padding: 0.42rem 0.85rem; border-radius: 6px; font-size: 0.73rem; font-family: var(--font-mono); font-weight: 700; cursor: pointer;">
                   <span id="btnVisionAdvisorText">👁️ Analyze Photo → Prompt + 3 Cameras</span>
@@ -1804,7 +1804,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
           </div>
           <div style="background: rgba(139, 92, 246, 0.12); border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 6px; padding: 0.5rem 0.65rem; font-size: 0.7rem; color: #ddd6fe; line-height: 1.35;">
-            <strong style="color: #fff;">Subject Reference + Custom Prompt Workflow:</strong> Attach your subject photo here + type your custom scene in <strong>02. Scene Creative Intent</strong> &rarr; click <strong>Generate Locally (Qwen-Image-2.1)</strong>. Select <strong>🎯 Subject + Prompt</strong> below to lock facial identity/body build while changing the pose, outfit, or setting.
+            <strong style="color: #fff;">Subject Reference + Custom Prompt Workflow:</strong> Attach your subject photo here + type your custom scene in <strong>02. Scene Creative Intent</strong> &rarr; click <strong>Generate Image Locally (Qwen-Image-2.1-Turbo M5 Metal)</strong>. Select <strong>🎯 Subject + Prompt</strong> below to lock facial identity/body build while changing the pose, outfit, or setting.
           </div>
           <div class="field-group">
             <label>Reference Workflow Mode</label>
@@ -2420,7 +2420,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="tabs">
           <button class="tab active" onclick="setTarget('gpt_images')">🤖 GPT Images (ChatGPT)</button>
           <button class="tab" onclick="setTarget('imagen')">♊ Gemini Images (Imagen 3)</button>
-          <button class="tab" onclick="setTarget('qwen_image')">🟣 Qwen-Image-2.1 (Local Metal)</button>
+          <button class="tab" onclick="setTarget('qwen_image')">🟣 Qwen-Image-2.1-Turbo (Local Metal)</button>
           <button class="tab" onclick="setTarget('firefly')">🔴 Adobe Firefly 5</button>
           <button class="tab" onclick="setTarget('flux_raw')">⚡ FLUX1.1 Ultra Raw</button>
           <button class="tab" onclick="setTarget('runway')">🎬 Runway Gen-4</button>
@@ -2472,8 +2472,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <option value="1" selected>1X Native Clean Resolution (Recommended)</option>
             <option value="4">⚡ 4X Pro Camera SR + Skin Retouch (16–21 MP)</option>
           </select>
-          <button type="button" onclick="runLocalQwenGeneration()" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border: 1px solid rgba(167, 139, 250, 0.6); color: #fff; padding: 0.42rem 0.95rem; border-radius: 6px; font-size: 0.74rem; font-family: var(--font-mono); font-weight: 700; cursor: pointer;" title="Generate this compiled optical prompt locally on your M5 Pro via Qwen-Image-2.1 Unsloth GGUF">
-            <span>🟣 Generate Image Locally (Qwen-Image-2.1 M5 Metal)</span>
+          <button type="button" onclick="runLocalQwenGeneration()" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border: 1px solid rgba(167, 139, 250, 0.6); color: #fff; padding: 0.42rem 0.95rem; border-radius: 6px; font-size: 0.74rem; font-family: var(--font-mono); font-weight: 700; cursor: pointer;" title="Generate this compiled optical prompt locally on your M5 Pro via Qwen-Image-2.1-Turbo Unsloth Q8_0 GGUF (8 steps, cfg_scale=1.0)">
+            <span>🟣 Generate Image Locally (Qwen-Image-2.1-Turbo M5 Metal)</span>
           </button>
         </div>
         <div id="localQwenResultBox" style="display: none; margin-top: 0.65rem; padding: 0.7rem; border-radius: 6px; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.35); font-family: var(--font-mono); font-size: 0.73rem;"></div>
@@ -3143,6 +3143,33 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         "M.Zuiko Digital ED 25mm f/1.2 PRO (50mm equivalent Reference Normal Documentary Prime)",
         "M.Zuiko Digital ED 45mm f/1.2 PRO (90mm equivalent Portrait & Subject Separation Prime)",
         "M.Zuiko Digital ED 12-40mm f/2.8 PRO II (24-80mm equivalent Weatherproof Standard)"
+      ],
+      canon_powershot_g7x_iii: [
+        "Integrated 8.8-36.8mm f/1.8-2.8 IS Lens @ 24mm f/1.8 equiv (Fast Wide Snapshot)",
+        "Integrated 8.8-36.8mm f/1.8-2.8 IS Lens @ 50mm f/2.5 equiv (Documentary Standard)",
+        "Integrated 8.8-36.8mm f/1.8-2.8 IS Lens @ 85mm f/2.8 equiv (Intimate Portrait)",
+        "Integrated 8.8-36.8mm f/1.8-2.8 IS Lens @ 100mm f/2.8 equiv with Built-in ND (Close-Up Macro)"
+      ],
+      fujifilm_x_e5: [
+        "FUJINON XF 27mm f/2.8 R WR (41mm equivalent Pancake Street Prime)",
+        "FUJINON XF 23mm f/2 R WR (35mm equivalent Reportage Prime)",
+        "FUJINON XF 35mm f/1.4 R (53mm equivalent Classic Character Prime)",
+        "FUJINON XF 56mm f/1.2 R WR (85mm equivalent Portrait Separation)",
+        "FUJINON XF 18-55mm f/2.8-4 R LM OIS (Versatile Walkaround Standard)"
+      ],
+      om_system_om5_ii: [
+        "M.Zuiko Digital ED 12-40mm f/2.8 PRO II (24-80mm equivalent Weatherproof Standard)",
+        "M.Zuiko Digital ED 20mm f/1.4 PRO (40mm equivalent Compact High-Speed Outdoor Prime)",
+        "M.Zuiko Digital ED 60mm f/2.8 Macro (120mm equivalent 1:1 Extreme Detail Macro)",
+        "M.Zuiko Digital ED 40-150mm f/4.0 PRO (80-300mm equivalent Compact Telephoto)",
+        "M.Zuiko Digital ED 8-25mm f/4.0 PRO (16-50mm equivalent Ultra-Wide Expedition Zoom)"
+      ],
+      panasonic_lumix_g97: [
+        "Leica DG Vario-Elmarit 12-60mm f/2.8-4.0 ASPH POWER O.I.S. (24-120mm equivalent Travel Standard)",
+        "Leica DG Summilux 25mm f/1.4 II ASPH (50mm equivalent Tactile Natural Prime)",
+        "Leica DG Nocticron 42.5mm f/1.2 ASPH POWER O.I.S. (85mm equivalent Legendary Portrait Prime)",
+        "Lumix G 20mm f/1.7 II ASPH (40mm equivalent Pancake Street Prime)",
+        "Lumix G Vario 14-140mm f/3.5-5.6 II ASPH POWER O.I.S. (All-in-One Documentary Zoom)"
       ]
     };
 
@@ -6291,7 +6318,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const badgeMap = {
         gpt_images: "GPT IMAGES // MASTER EXECUTION PROMPT",
         imagen: "GEMINI IMAGES // IMAGEN 3 PROSE",
-        qwen_image: "QWEN-IMAGE-2.1 // 7B DIT + QWEN3-VL-8B LOCAL METAL GGUF",
+        qwen_image: "QWEN-IMAGE-2.1-TURBO (8-STEP Q8_0) // 7B DIT + QWEN3-VL-8B LOCAL METAL",
         firefly: "ADOBE FIREFLY // IMAGE 5 / IMAGE 4 ULTRA PHOTOGRAPHY",
         flux_raw: "FLUX1.1 [PRO] ULTRA RAW // RAW=TRUE SENSOR FIDELITY",
         runway: "RUNWAY GEN-4 IMAGE // CINEMATIC PRODUCTION STILL",
@@ -6845,12 +6872,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           clearInterval(qwenRenderTimer);
           qwenRenderTimer = null;
         }
-        if (!res.ok) throw new Error(data.error || 'Local Qwen-Image-2.1 generation failed');
+        if (!res.ok) throw new Error(data.error || 'Local Qwen-Image-2.1-Turbo generation failed');
         const encPath = encodeURIComponent(data.output_path || '');
         const dims = (data.output_dimensions || []).join('x');
         box.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">
-            <strong style="color: var(--accent-green);">✅ QWEN-IMAGE-2.1 LOCAL METAL RENDER COMPLETE (${dims} px in ${data.elapsed_seconds}s)</strong>
+            <strong style="color: var(--accent-green);">✅ QWEN-IMAGE-2.1-TURBO LOCAL METAL RENDER COMPLETE (${dims} px in ${data.elapsed_seconds}s)</strong>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
               <button type="button" onclick="sendQwenRenderToLaplacianLab(decodeURIComponent('${encPath}'))" style="background:rgba(139,92,246,0.22); border:1px solid #a78bfa; color:#c4b5fd; padding:2px 8px; border-radius:4px; font-size:0.68rem; font-family:var(--font-mono); cursor:pointer; font-weight:700;">🔺 Send to 4X Laplacian Lab</button>
               <a href="/api/photonqc/file?path=${encPath}&t=${Date.now()}" target="_blank" style="background:rgba(16,185,129,0.18); border:1px solid var(--accent-green); color:var(--accent-green); padding:2px 8px; border-radius:4px; font-size:0.68rem; text-decoration:none; font-weight:700;">👁️ View Full PNG</a>
@@ -6859,7 +6886,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           </div>
           <div style="font-size:0.68rem; color:var(--text-secondary);">Model: <code>${data.denoiser}</code> + <code>${data.llm_encoder}</code> • Saved on Mac: <code>${data.output_path}</code></div>
           <div style="margin-top:0.5rem; text-align:center;">
-            <img src="/api/photonqc/file?path=${encPath}&t=${Date.now()}" style="max-width:100%; max-height:420px; border-radius:6px; border:1px solid var(--border-subtle);" alt="Qwen-Image-2.1 Local Output">
+            <img src="/api/photonqc/file?path=${encPath}&t=${Date.now()}" style="max-width:100%; max-height:420px; border-radius:6px; border:1px solid var(--border-subtle);" alt="Qwen-Image-2.1-Turbo Local Output">
           </div>
         `;
       } catch (err) {

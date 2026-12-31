@@ -28,5 +28,5 @@ Whenever the user pastes a prompt (from Vision Advisor, the 3 Best Camera cards,
      4. **03. Optical Aperture & Depth of Field** (`Aperture Ring`, `Glass & Optical Filter`, `Frame Aspect Ratio & Resolution`)
      5. **04. Light Transport & Color Science** (`Lighting Rig & Modifiers`, `Skin & Texture Lighting Modifier`, `Film Stock / Sensor Profile`, `Shutter & Motion`)
      6. **09. Shields Check** (confirm `Policy-Safe` stays UNCHECKED unless requested; confirm `Lean Mode` setting if relevant)
-     7. **Final Generate Action** (`1X Native Clean Resolution` vs `4X` -> click `🟣 Generate Image Locally (Qwen-Image-2.1 M5 Metal)`)
+     7. **Final Generate Action** (`1X Native Clean Resolution` vs `4X` -> click `🟣 Generate Image Locally (Qwen-Image-2.1-Turbo M5 Metal)`)
    - Do NOT edit repository files unless the user explicitly asks for code changes.
